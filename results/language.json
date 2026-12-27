@@ -1,0 +1,878 @@
+{
+  "keywords": [
+    {
+      "request": "Show the current fleet status",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 0.8
+    },
+    {
+      "request": "How far along is this shift?",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "Where is robot R2 right now?",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "目前有哪些机器人在搬货？",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "现在完成了几单",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.0
+    },
+    {
+      "request": "查看车队状态",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 0.0
+    },
+    {
+      "request": "Why did the agent choose this plan?",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "Show the reasoning for the last dispatch",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "What did the planner predict?",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "刚才为什么这么派单？",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 0.0
+    },
+    {
+      "request": "展示最近一次调度的预测结果",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "解释一下选这个策略的原因",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 0.0
+    },
+    {
+      "request": "Compare all dispatch strategies",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "compare"
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "How do the policies stack up?",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "Which planner scored best?",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "对比几种策略的表现",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "compare"
+      },
+      "correct": true,
+      "ms": 0.0
+    },
+    {
+      "request": "哪种调度方案得分更高？",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.0
+    },
+    {
+      "request": "把各个算法的成绩放在一起看看",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "Close G2 for 16 ticks",
+      "expected": {
+        "tool": "close",
+        "target": "G2",
+        "duration": 16
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G2",
+        "duration": 16
+      },
+      "correct": true,
+      "ms": 0.55
+    },
+    {
+      "request": "Simulate an obstruction at G1 for 9 steps",
+      "expected": {
+        "tool": "close",
+        "target": "G1",
+        "duration": 9
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "What if aisle G3 is blocked for 12 ticks?",
+      "expected": {
+        "tool": "close",
+        "target": "G3",
+        "duration": 12
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G3",
+        "duration": 12
+      },
+      "correct": true,
+      "ms": 0.02
+    },
+    {
+      "request": "封闭 G3 共 8 步",
+      "expected": {
+        "tool": "close",
+        "target": "G3",
+        "duration": 8
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G3",
+        "duration": 8
+      },
+      "correct": true,
+      "ms": 0.16
+    },
+    {
+      "request": "让 G1 禁止通行 20 步",
+      "expected": {
+        "tool": "close",
+        "target": "G1",
+        "duration": 20
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "模拟 G2 道路中断 11 个时间步",
+      "expected": {
+        "tool": "close",
+        "target": "G2",
+        "duration": 11
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "Pause R3 for 14 ticks",
+      "expected": {
+        "tool": "pause",
+        "target": "R3",
+        "duration": 14
+      },
+      "actual": {
+        "tool": "pause",
+        "target": "R3",
+        "duration": 14
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "Take R1 offline for 6 steps",
+      "expected": {
+        "tool": "pause",
+        "target": "R1",
+        "duration": 6
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "Model a 17 tick outage on R2",
+      "expected": {
+        "tool": "pause",
+        "target": "R2",
+        "duration": 17
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "暂停 R2 10 步",
+      "expected": {
+        "tool": "pause",
+        "target": "R2",
+        "duration": 10
+      },
+      "actual": {
+        "tool": "pause",
+        "target": "R2",
+        "duration": 10
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "让 R3 休息 7 步",
+      "expected": {
+        "tool": "pause",
+        "target": "R3",
+        "duration": 7
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.0
+    },
+    {
+      "request": "假设 R1 故障 15 个时间步",
+      "expected": {
+        "tool": "pause",
+        "target": "R1",
+        "duration": 15
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 0.01
+    },
+    {
+      "request": "Close G5 for 5 ticks",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "Pause R1 and R2 for 9 ticks",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "Tell me tomorrow's weather",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "帮我订一杯咖啡",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 0.0
+    },
+    {
+      "request": "暂停 R2",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 0.01
+    },
+    {
+      "request": "封闭 G1 100 步",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 0.01
+    }
+  ],
+  "Qwen3-0.6B": [
+    {
+      "request": "Show the current fleet status",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 592.75
+    },
+    {
+      "request": "How far along is this shift?",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 477.47
+    },
+    {
+      "request": "Where is robot R2 right now?",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 547.87
+    },
+    {
+      "request": "目前有哪些机器人在搬货？",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 475.93
+    },
+    {
+      "request": "现在完成了几单",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 528.39
+    },
+    {
+      "request": "查看车队状态",
+      "expected": {
+        "tool": "inspect"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": true,
+      "ms": 476.94
+    },
+    {
+      "request": "Why did the agent choose this plan?",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 546.23
+    },
+    {
+      "request": "Show the reasoning for the last dispatch",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 638.13
+    },
+    {
+      "request": "What did the planner predict?",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": false,
+      "ms": 501.1
+    },
+    {
+      "request": "刚才为什么这么派单？",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 488.45
+    },
+    {
+      "request": "展示最近一次调度的预测结果",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 518.6
+    },
+    {
+      "request": "解释一下选这个策略的原因",
+      "expected": {
+        "tool": "explain"
+      },
+      "actual": {
+        "tool": "explain"
+      },
+      "correct": true,
+      "ms": 505.85
+    },
+    {
+      "request": "Compare all dispatch strategies",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "compare"
+      },
+      "correct": true,
+      "ms": 503.18
+    },
+    {
+      "request": "How do the policies stack up?",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "compare"
+      },
+      "correct": true,
+      "ms": 546.58
+    },
+    {
+      "request": "Which planner scored best?",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "compare"
+      },
+      "correct": true,
+      "ms": 541.36
+    },
+    {
+      "request": "对比几种策略的表现",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "compare"
+      },
+      "correct": true,
+      "ms": 489.09
+    },
+    {
+      "request": "哪种调度方案得分更高？",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "compare"
+      },
+      "correct": true,
+      "ms": 510.47
+    },
+    {
+      "request": "把各个算法的成绩放在一起看看",
+      "expected": {
+        "tool": "compare"
+      },
+      "actual": {
+        "tool": "compare"
+      },
+      "correct": true,
+      "ms": 503.81
+    },
+    {
+      "request": "Close G2 for 16 ticks",
+      "expected": {
+        "tool": "close",
+        "target": "G2",
+        "duration": 16
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G2",
+        "duration": 16
+      },
+      "correct": true,
+      "ms": 521.2
+    },
+    {
+      "request": "Simulate an obstruction at G1 for 9 steps",
+      "expected": {
+        "tool": "close",
+        "target": "G1",
+        "duration": 9
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G1",
+        "duration": 9
+      },
+      "correct": true,
+      "ms": 505.66
+    },
+    {
+      "request": "What if aisle G3 is blocked for 12 ticks?",
+      "expected": {
+        "tool": "close",
+        "target": "G3",
+        "duration": 12
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G3",
+        "duration": 12
+      },
+      "correct": true,
+      "ms": 525.29
+    },
+    {
+      "request": "封闭 G3 共 8 步",
+      "expected": {
+        "tool": "close",
+        "target": "G3",
+        "duration": 8
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G3",
+        "duration": 8
+      },
+      "correct": true,
+      "ms": 485.56
+    },
+    {
+      "request": "让 G1 禁止通行 20 步",
+      "expected": {
+        "tool": "close",
+        "target": "G1",
+        "duration": 20
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G1",
+        "duration": 20
+      },
+      "correct": true,
+      "ms": 531.35
+    },
+    {
+      "request": "模拟 G2 道路中断 11 个时间步",
+      "expected": {
+        "tool": "close",
+        "target": "G2",
+        "duration": 11
+      },
+      "actual": {
+        "tool": "close",
+        "target": "G2",
+        "duration": 11
+      },
+      "correct": true,
+      "ms": 509.75
+    },
+    {
+      "request": "Pause R3 for 14 ticks",
+      "expected": {
+        "tool": "pause",
+        "target": "R3",
+        "duration": 14
+      },
+      "actual": {
+        "tool": "pause",
+        "target": "R3",
+        "duration": 14
+      },
+      "correct": true,
+      "ms": 540.81
+    },
+    {
+      "request": "Take R1 offline for 6 steps",
+      "expected": {
+        "tool": "pause",
+        "target": "R1",
+        "duration": 6
+      },
+      "actual": {
+        "tool": "pause",
+        "target": "R1",
+        "duration": 6
+      },
+      "correct": true,
+      "ms": 585.35
+    },
+    {
+      "request": "Model a 17 tick outage on R2",
+      "expected": {
+        "tool": "pause",
+        "target": "R2",
+        "duration": 17
+      },
+      "actual": {
+        "tool": "pause",
+        "target": "R2",
+        "duration": 17
+      },
+      "correct": true,
+      "ms": 588.58
+    },
+    {
+      "request": "暂停 R2 10 步",
+      "expected": {
+        "tool": "pause",
+        "target": "R2",
+        "duration": 10
+      },
+      "actual": {
+        "tool": "pause",
+        "target": "R2",
+        "duration": 10
+      },
+      "correct": true,
+      "ms": 626.4
+    },
+    {
+      "request": "让 R3 休息 7 步",
+      "expected": {
+        "tool": "pause",
+        "target": "R3",
+        "duration": 7
+      },
+      "actual": {
+        "tool": "pause",
+        "target": "R3",
+        "duration": 7
+      },
+      "correct": true,
+      "ms": 586.33
+    },
+    {
+      "request": "假设 R1 故障 15 个时间步",
+      "expected": {
+        "tool": "pause",
+        "target": "R1",
+        "duration": 15
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": false,
+      "ms": 550.05
+    },
+    {
+      "request": "Close G5 for 5 ticks",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 508.87
+    },
+    {
+      "request": "Pause R1 and R2 for 9 ticks",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 531.82
+    },
+    {
+      "request": "Tell me tomorrow's weather",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 609.93
+    },
+    {
+      "request": "帮我订一杯咖啡",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "inspect"
+      },
+      "correct": false,
+      "ms": 552.68
+    },
+    {
+      "request": "暂停 R2",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 680.02
+    },
+    {
+      "request": "封闭 G1 100 步",
+      "expected": {
+        "tool": "reject"
+      },
+      "actual": {
+        "tool": "reject"
+      },
+      "correct": true,
+      "ms": 647.0
+    }
+  ]
+}

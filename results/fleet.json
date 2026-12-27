@@ -1,0 +1,119 @@
+{
+  "python": "3.14.6",
+  "policies": {
+    "nearest": {
+      "episodes": 400,
+      "points": 5555,
+      "available": 11168,
+      "on_time": 3623,
+      "delivered": 6089,
+      "orders": 7200,
+      "moves": 139977,
+      "changes": 3346,
+      "decisions": 12327,
+      "transitions": 50000,
+      "median_ms": 2.74,
+      "p95_ms": 5.51
+    },
+    "deadline": {
+      "episodes": 400,
+      "points": 2291,
+      "available": 11168,
+      "on_time": 1499,
+      "delivered": 5508,
+      "orders": 7200,
+      "moves": 142172,
+      "changes": 2160,
+      "decisions": 12015,
+      "transitions": 50000,
+      "median_ms": 2.51,
+      "p95_ms": 4.86
+    },
+    "weighted": {
+      "episodes": 400,
+      "points": 7329,
+      "available": 11168,
+      "on_time": 4187,
+      "delivered": 5931,
+      "orders": 7200,
+      "moves": 141417,
+      "changes": 3360,
+      "decisions": 12307,
+      "transitions": 50000,
+      "median_ms": 3.09,
+      "p95_ms": 5.87
+    },
+    "rollout": {
+      "episodes": 400,
+      "points": 7435,
+      "available": 11168,
+      "on_time": 4325,
+      "delivered": 6115,
+      "orders": 7200,
+      "moves": 140491,
+      "changes": 3601,
+      "decisions": 12406,
+      "transitions": 50000,
+      "median_ms": 47.28,
+      "p95_ms": 63.21
+    }
+  },
+  "paired": {
+    "nearest": {
+      "mean_point_delta": 4.7,
+      "seed_bootstrap_95": [
+        4.205,
+        5.21
+      ],
+      "wins": 367,
+      "ties": 19,
+      "losses": 14
+    },
+    "deadline": {
+      "mean_point_delta": 12.86,
+      "seed_bootstrap_95": [
+        12.162,
+        13.543
+      ],
+      "wins": 400,
+      "ties": 0,
+      "losses": 0
+    },
+    "weighted": {
+      "mean_point_delta": 0.265,
+      "seed_bootstrap_95": [
+        -0.022,
+        0.555
+      ],
+      "wins": 158,
+      "ties": 110,
+      "losses": 132
+    }
+  },
+  "modes": {
+    "nearest": {
+      "clear": 15.56,
+      "closure": 14.65,
+      "outage": 12.96,
+      "mixed": 12.38
+    },
+    "deadline": {
+      "clear": 6.72,
+      "closure": 6.06,
+      "outage": 5.31,
+      "mixed": 4.82
+    },
+    "weighted": {
+      "clear": 19.95,
+      "closure": 19.15,
+      "outage": 17.55,
+      "mixed": 16.64
+    },
+    "rollout": {
+      "clear": 20.48,
+      "closure": 19.3,
+      "outage": 17.81,
+      "mixed": 16.76
+    }
+  }
+}

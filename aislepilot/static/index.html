@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AislePilot · Dispatch lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#ff5f32" />
+            <path d="M6 27 16 8h5L11 27zm10 0 7-13 7 13h-5l-2-4-2 4z" fill="white" /></svg
+          >AislePilot
+        </div>
+        <nav>
+          <a href="#lab">Replay lab</a><a href="#compare">Results</a><a href="#orders">Orders</a>
+        </nav>
+        <div class="status"><i></i> Local simulator</div>
+        <button id="export" class="plain"><span data-icon="download"></span> Export trace</button>
+      </div>
+    </header>
+    <main class="wrap" id="lab">
+      <section class="heading row">
+        <div>
+          <div class="eyebrow">WAREHOUSE 01 &nbsp; / &nbsp; 3 ROBOTS &nbsp; / &nbsp; 18 ORDERS</div>
+          <h1>Dispatch replay</h1>
+        </div>
+        <div class="settings row">
+          <label
+            >Scenario<select id="mode">
+              <option value="mixed">Mixed incidents</option>
+              <option value="outage">Robot outages</option>
+              <option value="closure">Gate closures</option>
+              <option value="clear">No incidents</option>
+            </select></label
+          >
+          <label>Seed<input type="number" id="seed" value="1000" min="0" max="999999" /></label>
+          <label
+            >Dispatcher<select id="policy">
+              <option value="rollout">Rollout agent</option>
+              <option value="weighted">Weighted</option>
+              <option value="nearest">Nearest</option>
+              <option value="deadline">Deadline</option>
+            </select></label
+          >
+          <button id="reset" class="plain" title="Reset replay and remove all edits">
+            <span data-icon="reset"></span> Reset
+          </button>
+        </div>
+      </section>
+      <div id="notice" hidden role="alert"></div>
+      <div class="grid">
+        <section class="card player">
+          <div class="board">
+            <div class="row board-top">
+              <div class="maptitle"><span data-icon="layers"></span> Floor map</div>
+              <span id="incident"></span>
+              <div class="tick" id="tick"></div>
+            </div>
+            <svg
+              id="map"
+              role="img"
+              aria-label="Warehouse map with robots, travel history, drop docks and closed gates"
+              viewBox="0 0 800 448"
+            ></svg>
+            <div class="legend">
+              <span><b class="trail"></b> Past route</span><span><b class="target"></b> Target</span
+              ><span><b class="gate"></b> Closed</span><span><b class="dock"></b> Dock</span>
+            </div>
+          </div>
+          <div class="controls row">
+            <button id="play" aria-label="Play replay" class="play"></button>
+            <button id="next" class="icon" title="Next decision" aria-label="Next decision">
+              <span data-icon="next"></span>
+            </button>
+            <div class="track">
+              <input id="slider" aria-label="Replay tick" type="range" min="0" max="125" value="12" />
+              <div id="markers"></div>
+            </div>
+            <button id="speed" class="plain">1×</button>
+          </div>
+        </section>
+        <div class="side">
+          <section class="card choices">
+            <div class="row">
+              <h2>Dispatch decision</h2>
+              <span class="tag" id="at"></span>
+            </div>
+            <div id="reason"></div>
+            <div id="forecasts"></div>
+            <div class="note" id="horizon"></div>
+            <div id="activity"></div>
+          </section>
+          <section class="card fleet">
+            <div class="row">
+              <h2>Robot fleet</h2>
+              <span id="online" class="note"></span>
+            </div>
+            <div id="robots"></div>
+          </section>
+        </div>
+      </div>
+      <section class="card console">
+        <div class="row">
+          <h2><span data-icon="prompt"></span> Ask the agent</h2>
+          <span class="tag" id="router"></span>
+        </div>
+        <form id="ask" class="row">
+          <input
+            id="request"
+            aria-label="Simulation question"
+            maxlength="200"
+            placeholder="Try ‘Pause R2 for 12 ticks’ or ‘封闭 G1 10 步’"
+            required
+          /><button class="primary">Run <span data-icon="arrow"></span></button>
+        </form>
+        <div class="row chips">
+          <button>Pause R2 for 12 ticks</button><button>Close G3 for 20 ticks</button
+          ><button>Why this plan?</button><button>Compare policies</button
+          ><button id="undo" hidden>Undo incident</button>
+        </div>
+        <div id="answer" aria-live="polite" hidden></div>
+      </section>
+      <div class="bottom">
+        <section class="card details" id="compare">
+          <div class="row">
+            <h2>Shift results</h2>
+            <span class="tag">FULL REPLAY</span>
+          </div>
+          <p>Priority points earned on time. Standard orders earn 1 point and rush orders earn 3.</p>
+          <div id="scores"></div>
+          <div id="checks" class="note"></div>
+        </section>
+        <section class="card details" id="orders">
+          <div class="row">
+            <h2>Order analysis</h2>
+            <select id="order" aria-label="Select order"></select>
+          </div>
+          <p>
+            Remove one incident at a time and replay the same shift. How does the delivery time change?
+          </p>
+          <div id="diagnosis" aria-live="polite"></div>
+          <button class="plain" id="recover">
+            Find minimum outage reduction <span data-icon="arrow"></span>
+          </button>
+          <div id="recovery" aria-live="polite"></div>
+        </section>
+      </div>
+      <footer>AislePilot &nbsp; / &nbsp; Discrete simulation · Each tick is one joint move.</footer>
+    </main>
+  </body>
+</html>
