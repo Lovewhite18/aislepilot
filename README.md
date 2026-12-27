@@ -1,14 +1,53 @@
-# AislePilot
+# AislePilot · Can you trust the replay?
 
-**A dispatch agent and incident replay lab for a simulated warehouse fleet.**
+**Two controllers reproduce all 61 frames of a robot fleet log. Prevent the same outage and one scores 9 points, the other 15. The observed score was 12.**
 
-Order J01 is due at tick 31. A gate closes at tick 12 and the robot carrying the order stalls at tick 23. J01 arrives ten ticks late. Which incident mattered? How much downtime could the fleet tolerate?
+This is a research prototype for auditing an agent's what-if claims. AislePilot finds every compatible controller in a finite family, returns executable examples of conflicting predictions, then selects up to two simulated tests to settle the direction of the effect. When the evidence still disagrees, it abstains.
 
-AislePilot schedules three robots, records the decisions behind each movement, and lets an operator test a different history. The local language model selects an analysis tool. A deterministic planner makes the dispatch decisions.
+[Research report](docs/identification.md) · [中文研究导读](docs/twins.zh.md) · [Offline interactive demo](docs/twin-lab.html) · [Raw experiments](results/twins) · [MCP tools](docs/mcp.md)
 
-[中文导览](docs/guide.zh.md) · [Design & evaluation](docs/evaluation.md) · [MCP setup](docs/mcp.md) · [Per-episode results](results/episodes.csv)
+![Two controllers fit the same evidence but disagree when the first pause is removed](docs/twins.png)
+
+## Try the experiment in 60 seconds
+
+Open **[docs/twin-lab.html](docs/twin-lab.html)** locally after cloning or downloading the file. It contains five bilingual examples with replay data embedded. For a new simulation, run `python -m aislepilot serve --open` and choose **Twin audit**.
+
+1. Choose **Observed log**. Three robots score 12 points. Two different profiles reproduce the history exactly.
+2. Select **Remove pause** and **First split**. At T31, R3 goes west in one replay and south in the other. The two outcomes imply opposite signs.
+3. Click **Run simulated test**. The agent asks R3 which of two equally ranked moves it prefers. The answer resolves the sign while 45 profiles remain possible.
+4. Choose **Inconclusive · 20672**. Two tests leave conflicting evidence. The agent declines to guess.
+
+### Findings from controlled simulations
+
+| Question | Result |
+| --- | --- |
+| How often does a matching replay leave the sign unclear? | 108 of 1,000 weighted T60 logs. 36 admit both a strict gain and a strict loss. |
+| Can targeted calibration help? | At most two noiseless tests resolve 107 of 108 sampled cases. Sign information gain resolves 106. Waiting for the remaining 65 ticks resolves 69. |
+| What does path grouping save? | 96,321 compatible controller instances collapse to 5,137 intervention paths, **94.7% fewer replays** than testing every survivor. |
+| What if controller preferences change? | With a known T30 update, the two-version method resolves 796 of 1,000 fresh cases correctly and abstains on the other 204. |
+
+The method assumes known dynamics and unrecorded tie preferences. The controlled experiment varies the physical execution simulator's local preferences while keeping the dispatcher fixed. The local LLM is optional and plays no role in these certification results.
+
+```bash
+python -m aislepilot.evidence --seed 8
+python -m aislepilot.evidence --seed 20845 --simulate-switch 30
+python -m aislepilot.evidence --seed 20845 --simulate-switch 30 --update 30
+python -m bench.check_twins
+```
+
+The last two audits of seed 20845 use the same log. Assuming fixed preferences gives a wrong, confident prediction. Supplying the version boundary exposes the disagreement. See the [method, proofs, baselines and limitations](docs/identification.md).
+
+## The dispatch simulator
+
+The original lab schedules three robots, records the decisions behind each movement, and lets an operator test a different history with a known controller. A local language model selects an analysis tool. A deterministic planner makes the dispatch decisions.
+
+[中文导览](docs/guide.zh.md) · [Dispatch evaluation](docs/evaluation.md) · [Per-episode results](results/episodes.csv)
+
+<details><summary>View the original dispatch dashboard</summary>
 
 ![Replay of seed 1000 with a closed gate, dispatch forecasts and order recovery analysis](docs/replay.png)
+
+</details>
 
 ## Run the lab
 
@@ -96,12 +135,14 @@ python -m playwright install chromium
 python -m bench.browser
 ```
 
-Regenerate the artifacts with `python -m bench.fleet`, `python -m bench.recovery` and, after model setup, `python -m bench.language .models/qwen3-0.6b`. Timings are machine-dependent. [Run the six MCP tools](docs/mcp.md) with a local client or use the integration test.
+Regenerate the dispatch artifacts with `python -m bench.fleet`, `python -m bench.recovery` and, after model setup, `python -m bench.language .models/qwen3-0.6b`. Timings are machine-dependent. [Run the eight MCP tools](docs/mcp.md) with a local client or use the integration test.
 
 ## Source map
 
 | Area | Entry points |
 | --- | --- |
+| Counterfactual identification | [Constraint extraction](aislepilot/twins.py), [version changes](aislepilot/epochs.py) |
+| Active tests and witnesses | [Probe selection](aislepilot/probes.py), [evidence](aislepilot/evidence.py) |
 | Shift generation & replay | [world.py](aislepilot/world.py), [simulation.py](aislepilot/simulation.py) |
 | Planning & validation | [dispatch.py](aislepilot/dispatch.py), [traffic.py](aislepilot/traffic.py) |
 | Operator tools | [tools.py](aislepilot/tools.py), [language.py](aislepilot/language.py), [mcp_server.py](aislepilot/mcp_server.py) |

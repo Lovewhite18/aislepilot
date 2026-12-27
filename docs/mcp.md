@@ -20,7 +20,13 @@ The server waits for an MCP client. Configure your host with its absolute interp
 }
 ```
 
-## Operator workflow
+## Counterfactual audit workflow
+
+The two research tools use a **weighted** synthetic shift with hidden controller preferences. Start with `audit_counterfactual` and arguments `{"seed":8,"end":60,"budget":2}`. Read the two witness IDs, signs and `calibration` tree. When a node contains a test, pass its three entries to `compare_directions` with the same seed, for example `{"seed":8,"robot":"R3","a":"S","b":"W"}`. Follow the returned letter in `answers`. At a leaf, issue a verdict only when exactly one sign remains. Otherwise report ambiguity.
+
+The comparator simulates a diagnostic interface. The budget constrains the returned tree. The stateless server does not enforce quotas across separate calls. For an abstention example use seed 20672. Simulator exports from the original UI can be inspected with the local command `python -m aislepilot.evidence --log trace.json`.
+
+## Original operator workflow
 
 Ask the host to investigate J01 on seed 1000 with mixed incidents. Require evidence from each tool before proposing any change.
 
@@ -42,4 +48,4 @@ python -m pip install -e ".[dev,mcp]"
 python -m pytest tests/test_mcp.py -q
 ```
 
-The test opens a real subprocess, negotiates a session, lists and invokes all six tools, checks the recovery response, and sends an invalid gate ID. It does not require an LLM or a cloud account.
+The test opens a real subprocess, negotiates a session, lists and invokes all eight tools, checks the recovery and audit responses, and sends an invalid gate ID. It does not require an LLM or a cloud account.
