@@ -23,6 +23,8 @@ def test_stdio():
                 "diagnose_order": {"order": "J01"},
                 "simulate_incident": {"tick": 12, "target": "R2", "kind": "pause", "duration": 12},
                 "find_recovery": {"order": "J01"},
+                "audit_counterfactual": {"seed": 8},
+                "compare_directions": {"robot": "R3", "a": "S", "b": "W", "seed": 8},
             }
             assert {tool.name for tool in tools.tools} == set(calls)
             for name, args in calls.items():
@@ -30,6 +32,10 @@ def test_stdio():
                 assert not result.isError and result.structuredContent
                 if name == "find_recovery":
                     assert result.structuredContent["solution"]["cut"] == 10
+                if name == "audit_counterfactual":
+                    assert result.structuredContent["matching"] == 60
+                if name == "compare_directions":
+                    assert result.structuredContent["answer"] == "S"
             bad = await client.call_tool(
                 "simulate_incident", {"tick": 12, "target": "G9", "kind": "close", "duration": 30}
             )

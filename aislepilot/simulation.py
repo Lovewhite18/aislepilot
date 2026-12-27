@@ -3,7 +3,7 @@
 from dataclasses import asdict, replace
 
 from .dispatch import HORIZON, POLICIES, dispatch
-from .traffic import advance
+from .traffic import advance, plan_moves
 from .world import BAYS, DOCKS, FLOOR, GATES, SHELVES, Incident, Shift, State, scenario
 
 
@@ -43,14 +43,18 @@ def metrics(s, shift):
     }
 
 
-def run(shift: Shift, policy="rollout", trace=True):
+def run(shift: Shift, policy="rollout", trace=True, *, motion=plan_moves, until=None):
+    """Stop logging at 'until' without shortening the dispatcher's horizon."""
+    end = shift.limit if until is None else until
+    if type(end) is not int or not 0 <= end <= shift.limit:
+        raise ValueError("Invalid observation horizon")
     if policy not in POLICIES:
         raise ValueError("Unknown policy")
     s = State()
     history = []
     events = []
     decisions = 0
-    while s.tick <= shift.limit:
+    while s.tick <= end:
         t = s.tick
         decision = None
         if t < shift.limit:
@@ -86,12 +90,12 @@ def run(shift: Shift, policy="rollout", trace=True):
                 decisions += 1
         if trace:
             history.append(snapshot(s, events, decision))
-        if t == shift.limit:
+        if t == end:
             break
-        events = advance(s)
+        events = advance(s, motion)
     stats = metrics(s, shift)
     stats["decisions"] = decisions
-    result = {"seed": shift.seed, "policy": policy, "summary": stats, "limit": shift.limit}
+    result = {"seed": shift.seed, "policy": policy, "summary": stats, "limit": end}
     if trace:
         result.update(
             frames=history,

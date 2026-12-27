@@ -7,7 +7,7 @@ class MotionError(RuntimeError):
     """Rejected joint action, before positions or order state have changed."""
 
 
-def plan_moves(s: State) -> dict[str, Cell]:
+def choices(s: State):
     closed = s.blocked
 
     def priority(r):
@@ -21,16 +21,22 @@ def plan_moves(s: State) -> dict[str, Cell]:
         )
 
     order = sorted(s.robots, key=priority)
-    chosen = {}
-    edges = set()
     options = {}
+    ranks = {}
     for r in order:
         here = r.pos
         possible = [here]
         if r.resume <= s.tick:
             possible.extend(p for p in NEIGHBORS[here] if p not in closed)
         costs = distances(r.goal, closed)
-        options[r.name] = sorted(possible, key=lambda p: (costs.get(p, INF), p != here))
+        ranks[r.name] = {p: (costs.get(p, INF), p != here) for p in possible}
+        options[r.name] = sorted(possible, key=ranks[r.name].__getitem__)
+    return order, options, ranks
+
+
+def joint_move(order, options) -> dict[str, Cell]:
+    chosen = {}
+    edges = set()
 
     def search(i):
         if i == len(order):
@@ -52,6 +58,11 @@ def plan_moves(s: State) -> dict[str, Cell]:
     return chosen
 
 
+def plan_moves(s: State) -> dict[str, Cell]:
+    order, options, _ = choices(s)
+    return joint_move(order, options)
+
+
 def validate(s: State, action: dict[str, Cell]):
     if set(action) != {r.name for r in s.robots}:
         raise MotionError("Missing or unknown robot")
@@ -70,8 +81,8 @@ def validate(s: State, action: dict[str, Cell]):
         edges.add((r.pos, p))
 
 
-def advance(s: State):
-    action = plan_moves(s)
+def advance(s: State, motion=plan_moves):
+    action = motion(s)
     validate(s, action)
     events = []
     for r in s.robots:

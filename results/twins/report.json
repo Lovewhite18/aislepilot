@@ -1,0 +1,685 @@
+{
+  "weighted_60": {
+    "logs": 1000,
+    "ambiguous": 108,
+    "strict_reversals": 36,
+    "modal_errors": 39,
+    "wait_resolved": 69,
+    "worlds": 96321,
+    "paths": 5137,
+    "median_worlds": 48.0,
+    "median_paths": 4.0,
+    "drift": {
+      "contradiction": 740,
+      "correct": 221,
+      "ambiguous": 34,
+      "wrong": 5
+    },
+    "balanced_1": {
+      "resolved": 20,
+      "expected": 0.178704,
+      "paired_gap_95": [
+        0.585494,
+        0.507253,
+        0.662809
+      ],
+      "probes": 108
+    },
+    "balanced_2": {
+      "resolved": 43,
+      "expected": 0.378549,
+      "paired_gap_95": [
+        0.581867,
+        0.509722,
+        0.654167
+      ],
+      "probes": 196
+    },
+    "information_1": {
+      "resolved": 83,
+      "expected": 0.762346,
+      "paired_gap_95": [
+        0.001852,
+        0.0,
+        0.005556
+      ],
+      "probes": 108
+    },
+    "information_2": {
+      "resolved": 106,
+      "expected": 0.955478,
+      "paired_gap_95": [
+        0.004938,
+        0.0,
+        0.012963
+      ],
+      "probes": 133
+    },
+    "ec2_1": {
+      "resolved": 78,
+      "expected": 0.73858,
+      "paired_gap_95": [
+        0.025617,
+        0.010957,
+        0.043519
+      ],
+      "probes": 108
+    },
+    "ec2_2": {
+      "resolved": 100,
+      "expected": 0.907253,
+      "paired_gap_95": [
+        0.053164,
+        0.021219,
+        0.091744
+      ],
+      "probes": 138
+    },
+    "myopic_1": {
+      "resolved": 83,
+      "expected": 0.764198,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 108
+    },
+    "myopic_2": {
+      "resolved": 104,
+      "expected": 0.947145,
+      "paired_gap_95": [
+        0.013272,
+        0.0,
+        0.030556
+      ],
+      "probes": 133
+    },
+    "targeted_1": {
+      "resolved": 83,
+      "expected": 0.764198,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 108
+    },
+    "targeted_2": {
+      "resolved": 107,
+      "expected": 0.960417,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 133
+    }
+  },
+  "weighted_125": {
+    "logs": 1000,
+    "ambiguous": 97,
+    "strict_reversals": 44,
+    "modal_errors": 27,
+    "wait_resolved": 0,
+    "worlds": 14618,
+    "paths": 3049,
+    "median_worlds": 8.0,
+    "median_paths": 2.0,
+    "drift": {},
+    "balanced_1": {
+      "resolved": 16,
+      "expected": 0.169072,
+      "paired_gap_95": [
+        0.708935,
+        0.630584,
+        0.782818
+      ],
+      "probes": 97
+    },
+    "balanced_2": {
+      "resolved": 42,
+      "expected": 0.422108,
+      "paired_gap_95": [
+        0.563345,
+        0.482188,
+        0.641867
+      ],
+      "probes": 178
+    },
+    "information_1": {
+      "resolved": 85,
+      "expected": 0.876289,
+      "paired_gap_95": [
+        0.001718,
+        0.0,
+        0.005155
+      ],
+      "probes": 97
+    },
+    "information_2": {
+      "resolved": 94,
+      "expected": 0.971707,
+      "paired_gap_95": [
+        0.013746,
+        0.001718,
+        0.02921
+      ],
+      "probes": 109
+    },
+    "ec2_1": {
+      "resolved": 84,
+      "expected": 0.869416,
+      "paired_gap_95": [
+        0.008591,
+        0.0,
+        0.020619
+      ],
+      "probes": 97
+    },
+    "ec2_2": {
+      "resolved": 93,
+      "expected": 0.971993,
+      "paired_gap_95": [
+        0.013459,
+        0.001718,
+        0.028351
+      ],
+      "probes": 110
+    },
+    "myopic_1": {
+      "resolved": 85,
+      "expected": 0.878007,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 97
+    },
+    "myopic_2": {
+      "resolved": 93,
+      "expected": 0.968843,
+      "paired_gap_95": [
+        0.016609,
+        0.003436,
+        0.032646
+      ],
+      "probes": 109
+    },
+    "targeted_1": {
+      "resolved": 85,
+      "expected": 0.878007,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 97
+    },
+    "targeted_2": {
+      "resolved": 95,
+      "expected": 0.985452,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 111
+    }
+  },
+  "nearest_60": {
+    "logs": 300,
+    "ambiguous": 40,
+    "strict_reversals": 7,
+    "modal_errors": 10,
+    "wait_resolved": 28,
+    "worlds": 23358,
+    "paths": 1467,
+    "median_worlds": 40.0,
+    "median_paths": 3.0,
+    "drift": {},
+    "balanced_1": {
+      "resolved": 6,
+      "expected": 0.120833,
+      "paired_gap_95": [
+        0.766875,
+        0.6575,
+        0.865625
+      ],
+      "probes": 40
+    },
+    "balanced_2": {
+      "resolved": 15,
+      "expected": 0.368333,
+      "paired_gap_95": [
+        0.625417,
+        0.5025,
+        0.74125
+      ],
+      "probes": 74
+    },
+    "information_1": {
+      "resolved": 35,
+      "expected": 0.887708,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 40
+    },
+    "information_2": {
+      "resolved": 39,
+      "expected": 0.9875,
+      "paired_gap_95": [
+        0.00625,
+        0.0,
+        0.01875
+      ],
+      "probes": 45
+    },
+    "ec2_1": {
+      "resolved": 34,
+      "expected": 0.881458,
+      "paired_gap_95": [
+        0.00625,
+        0.0,
+        0.01875
+      ],
+      "probes": 40
+    },
+    "ec2_2": {
+      "resolved": 39,
+      "expected": 0.98125,
+      "paired_gap_95": [
+        0.0125,
+        0.0,
+        0.03125
+      ],
+      "probes": 46
+    },
+    "myopic_1": {
+      "resolved": 35,
+      "expected": 0.887708,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 40
+    },
+    "myopic_2": {
+      "resolved": 39,
+      "expected": 0.9875,
+      "paired_gap_95": [
+        0.00625,
+        0.0,
+        0.01875
+      ],
+      "probes": 45
+    },
+    "targeted_1": {
+      "resolved": 35,
+      "expected": 0.887708,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 40
+    },
+    "targeted_2": {
+      "resolved": 40,
+      "expected": 0.99375,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 45
+    }
+  },
+  "nearest_125": {
+    "logs": 300,
+    "ambiguous": 26,
+    "strict_reversals": 10,
+    "modal_errors": 5,
+    "wait_resolved": 0,
+    "worlds": 4536,
+    "paths": 897,
+    "median_worlds": 8.0,
+    "median_paths": 2.0,
+    "drift": {},
+    "balanced_1": {
+      "resolved": 10,
+      "expected": 0.3,
+      "paired_gap_95": [
+        0.509295,
+        0.353205,
+        0.657051
+      ],
+      "probes": 26
+    },
+    "balanced_2": {
+      "resolved": 16,
+      "expected": 0.484872,
+      "paired_gap_95": [
+        0.471859,
+        0.334359,
+        0.608141
+      ],
+      "probes": 42
+    },
+    "information_1": {
+      "resolved": 20,
+      "expected": 0.802885,
+      "paired_gap_95": [
+        0.00641,
+        0.0,
+        0.019231
+      ],
+      "probes": 26
+    },
+    "information_2": {
+      "resolved": 23,
+      "expected": 0.935897,
+      "paired_gap_95": [
+        0.020833,
+        0.0,
+        0.05609
+      ],
+      "probes": 32
+    },
+    "ec2_1": {
+      "resolved": 20,
+      "expected": 0.793269,
+      "paired_gap_95": [
+        0.016026,
+        0.0,
+        0.041667
+      ],
+      "probes": 26
+    },
+    "ec2_2": {
+      "resolved": 23,
+      "expected": 0.939103,
+      "paired_gap_95": [
+        0.017628,
+        0.0,
+        0.048077
+      ],
+      "probes": 32
+    },
+    "myopic_1": {
+      "resolved": 20,
+      "expected": 0.809295,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 26
+    },
+    "myopic_2": {
+      "resolved": 23,
+      "expected": 0.942308,
+      "paired_gap_95": [
+        0.014423,
+        0.0,
+        0.043269
+      ],
+      "probes": 32
+    },
+    "targeted_1": {
+      "resolved": 20,
+      "expected": 0.809295,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 26
+    },
+    "targeted_2": {
+      "resolved": 23,
+      "expected": 0.956731,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 32
+    }
+  },
+  "rollout_60": {
+    "logs": 100,
+    "ambiguous": 9,
+    "strict_reversals": 1,
+    "modal_errors": 5,
+    "wait_resolved": 4,
+    "worlds": 8033,
+    "paths": 440,
+    "median_worlds": 60.0,
+    "median_paths": 3.0,
+    "drift": {},
+    "balanced_1": {
+      "resolved": 2,
+      "expected": 0.166667,
+      "paired_gap_95": [
+        0.594444,
+        0.338889,
+        0.844444
+      ],
+      "probes": 9
+    },
+    "balanced_2": {
+      "resolved": 3,
+      "expected": 0.366667,
+      "paired_gap_95": [
+        0.633333,
+        0.394444,
+        0.85
+      ],
+      "probes": 16
+    },
+    "information_1": {
+      "resolved": 7,
+      "expected": 0.761111,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 9
+    },
+    "information_2": {
+      "resolved": 9,
+      "expected": 1.0,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 11
+    },
+    "ec2_1": {
+      "resolved": 7,
+      "expected": 0.738889,
+      "paired_gap_95": [
+        0.022222,
+        0.0,
+        0.066667
+      ],
+      "probes": 9
+    },
+    "ec2_2": {
+      "resolved": 9,
+      "expected": 0.962963,
+      "paired_gap_95": [
+        0.037037,
+        0.0,
+        0.111111
+      ],
+      "probes": 11
+    },
+    "myopic_1": {
+      "resolved": 7,
+      "expected": 0.761111,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 9
+    },
+    "myopic_2": {
+      "resolved": 9,
+      "expected": 1.0,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 11
+    },
+    "targeted_1": {
+      "resolved": 7,
+      "expected": 0.761111,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 9
+    },
+    "targeted_2": {
+      "resolved": 9,
+      "expected": 1.0,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 11
+    }
+  },
+  "rollout_125": {
+    "logs": 100,
+    "ambiguous": 9,
+    "strict_reversals": 5,
+    "modal_errors": 4,
+    "wait_resolved": 0,
+    "worlds": 1450,
+    "paths": 269,
+    "median_worlds": 8.0,
+    "median_paths": 2.0,
+    "drift": {},
+    "balanced_1": {
+      "resolved": 1,
+      "expected": 0.333333,
+      "paired_gap_95": [
+        0.527778,
+        0.277778,
+        0.777778
+      ],
+      "probes": 9
+    },
+    "balanced_2": {
+      "resolved": 4,
+      "expected": 0.638889,
+      "paired_gap_95": [
+        0.361111,
+        0.166667,
+        0.564815
+      ],
+      "probes": 17
+    },
+    "information_1": {
+      "resolved": 7,
+      "expected": 0.861111,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 9
+    },
+    "information_2": {
+      "resolved": 9,
+      "expected": 1.0,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 11
+    },
+    "ec2_1": {
+      "resolved": 7,
+      "expected": 0.861111,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 9
+    },
+    "ec2_2": {
+      "resolved": 9,
+      "expected": 1.0,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 11
+    },
+    "myopic_1": {
+      "resolved": 7,
+      "expected": 0.861111,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 9
+    },
+    "myopic_2": {
+      "resolved": 9,
+      "expected": 1.0,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 11
+    },
+    "targeted_1": {
+      "resolved": 7,
+      "expected": 0.861111,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 9
+    },
+    "targeted_2": {
+      "resolved": 9,
+      "expected": 1.0,
+      "paired_gap_95": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes": 11
+    }
+  },
+  "direct_check": {
+    "worlds": 3127,
+    "paths": 145,
+    "partition_seconds": 0.43246579985134304,
+    "direct_seconds": 4.874086100142449
+  }
+}

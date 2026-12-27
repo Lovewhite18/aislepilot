@@ -1,0 +1,46 @@
+{
+  "stress": {
+    "pairs": 355167476,
+    "paths": 22059,
+    "certified": 793,
+    "known_new_certified": 927,
+    "correct": [
+      221,
+      201
+    ],
+    "wrong": [
+      5,
+      0
+    ],
+    "contradiction": [
+      740,
+      592
+    ],
+    "ambiguous": [
+      34,
+      0
+    ]
+  },
+  "replication": {
+    "pairs": 324677658,
+    "paths": 23008,
+    "certified": 796,
+    "known_new_certified": 945,
+    "correct": [
+      221,
+      202
+    ],
+    "wrong": [
+      2,
+      0
+    ],
+    "contradiction": [
+      735,
+      594
+    ],
+    "ambiguous": [
+      42,
+      0
+    ]
+  }
+}

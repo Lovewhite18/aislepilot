@@ -12,12 +12,21 @@ from .tools import compare, invoke, replay
 ROOT = Path(__file__).parent / "static"
 ASSETS = {
     "/": ("index.html", "text/html"),
+    "/twins": ("twins.html", "text/html"),
+    "/twins.js": ("twins.js", "text/javascript"),
+    "/twins.css": ("twins.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
     "/style.css": ("style.css", "text/css"),
 }
 
 
 def api(body, router=rules):
+    if body["action"] == "twins":
+        from .evidence import demonstrate
+
+        if type(body["end"]) is not int or body["end"] not in (60, 125):
+            raise ValueError("Choose 60 or 125 ticks")
+        return demonstrate(body["seed"], body["end"])
     params = {k: body[k] for k in ("seed", "mode", "policy", "edits")}
     shift = manifest(params["seed"], params["mode"], params["edits"])
     if body["action"] == "replay":

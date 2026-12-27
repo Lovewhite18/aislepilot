@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aislepilot"
-version = "0.1.0"
-description = "Counterfactual dispatch and incident replay for simulated robot fleets"
+version = "0.2.0"
+description = "Counterfactual identification and active calibration for simulated robot fleets"
 requires-python = ">=3.11"
 dependencies = []
 

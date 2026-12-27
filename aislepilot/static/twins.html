@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AislePilot · Twin audit</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/twins.css">
+</head><body>
+<header><div class="wrap bar">
+<strong class="brand"><svg viewBox="0 0 36 36" width="32" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ff5f32"/><path d="M6 27 16 8h5L11 27zm10 0 7-13 7 13h-5l-2-4-2 4z" fill="white"/></svg>AislePilot</strong>
+<span class="section" data-zh="反事实实验室">Counterfactual lab</span>
+<a id="back" href="/" data-zh="返回调度台">Dispatch replay</a>
+<button id="lang">中文</button><button id="export" data-zh="下载证据 ↓">Evidence ↓</button>
+</div></header>
+<main class="wrap">
+<div class="heading bar"><div><small id="eyebrow"></small>
+<h1 id="title"></h1><p id="question"></p></div>
+<div><label for="cases" data-zh="选择实验">Experiment</label><select id="cases"></select></div></div>
+<form id="custom" hidden><label for="seed">Seed</label><input id="seed" type="number" min="0" max="999999" value="8" required><select aria-label="Horizon" id="end"><option>60</option><option>125</option></select><button data-zh="运行实验">Run audit</button></form>
+<div id="error" role="alert"></div>
+<section class="card stage">
+<div class="bar switches"><div class="tabs"><button id="history" data-zh="原始记录">Observed log</button><button id="change" data-zh="移除停机">Remove pause</button></div><span id="proof"></span><button id="jump"></button></div>
+<div class="screens">
+<div class="screen"><div class="bar"><strong id="leftName"></strong><span class="outcome" id="leftScore"></span></div><svg id="left" viewBox="0 0 620 378"></svg><div id="leftRules" class="orders"></div></div>
+<div class="screen"><div class="bar"><strong id="rightName"></strong><span class="outcome" id="rightScore"></span></div><svg id="right" viewBox="0 0 620 378"></svg><div id="rightRules" class="orders"></div></div>
+</div>
+<div class="bar scrub"><button id="play" aria-label="Play">▶</button><input type="range" id="time" min="0" max="60" aria-label="Replay time"><output id="tick"></output></div>
+<div class="caption" id="explanation"></div>
+</section>
+<div class="lower">
+<section class="card data"><small data-zh="01　/　证据能确定什么？">01　/　What the log permits</small>
+<div class="numbers" id="numbers"></div>
+<div class="distribution" id="distribution"></div><div id="legend"></div>
+<p id="meaning"></p></section>
+<section class="card data"><small data-zh="02　/　让智能体选择测试">02　/　Active calibration</small>
+<h2 id="prompt"></h2><p id="answers" aria-live="polite"></p>
+<div class="bar"><button id="probe"></button><button id="again" data-zh="重置">Reset</button></div>
+</section>
+</div>
+<details class="card"><summary data-zh="方法、读图说明与限制">Reading the maps · assumptions and limitations</summary>
+<div id="notes"></div></details>
+<footer> AislePilot　 /　 <span data-zh="离散仿真 · 不连接真实设备">Synthetic traces · No hardware commands</span></footer>
+</main>
+<!-- snapshots -->
+<script src="/twins.js"></script></body></html>

@@ -15,10 +15,10 @@ from playwright.sync_api import expect, sync_playwright
 from aislepilot.simulation import audit
 
 
-def exercise(port, screenshot, model):
+def exercise(port, screenshot, model, twin_screenshot=None):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_BIN"))
-        page = browser.new_page(viewport={"width": 1440, "height": 1040})
+        page = browser.new_page(viewport={"width": 1440, "height": 1040}, locale="en-US")
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
@@ -72,6 +72,42 @@ def exercise(port, screenshot, model):
         for width in (1280, 1024, 768, 390, 360):
             page.set_viewport_size({"width": width, "height": 920})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        for source in (
+            f"http://127.0.0.1:{port}/twins",
+            Path("docs/twin-lab.html").resolve().as_uri(),
+        ):
+            page.set_viewport_size({"width": 1400, "height": 1070})
+            page.goto(source)
+            expect(el("#tick")).to_contain_text("T31")
+            expect(el("#leftScore")).to_contain_text("9 pts")
+            expect(el("#rightScore")).to_contain_text("15 pts")
+            if twin_screenshot and source.startswith("file:"):
+                page.screenshot(path=twin_screenshot, full_page=True)
+            el("#history").click()
+            expect(el("#leftScore")).to_contain_text("12 pts")
+            expect(el("#rightScore")).to_contain_text("12 pts")
+            el("#jump").click()
+            el("#probe").click()
+            expect(el("#prompt")).to_contain_text("higher")
+            el("#again").click()
+            expect(el("#probe")).to_be_enabled()
+            el("#cases").select_option("4")
+            expect(el("#eyebrow")).to_contain_text("20672")
+            el("#probe").click()
+            el("#probe").click()
+            expect(el("#prompt")).to_contain_text("Abstain")
+            el("#lang").click()
+            expect(el("#prompt")).to_contain_text("仍有分歧")
+            if source.startswith("http:"):
+                el("#cases").select_option("5")
+                expect(el("#eyebrow")).to_contain_text("SEED 8")
+                el("#seed").fill("31")
+                el("#end").select_option("125")
+                el("#custom button").click()
+                expect(el("#eyebrow")).to_contain_text("SEED 31")
+            for width in (1280, 768, 390, 360):
+                page.set_viewport_size({"width": width, "height": 920})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         assert not errors, errors
         browser.close()
         print("Replay, branch, undo, download, questions, diagnosis and 5 viewport checks passed.")
@@ -80,6 +116,7 @@ def exercise(port, screenshot, model):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshot")
+    parser.add_argument("--twin-screenshot")
     parser.add_argument("--model")
     args = parser.parse_args()
     with socket.socket() as sock:
@@ -100,7 +137,7 @@ def main():
             time.sleep(0.1)
         else:
             raise TimeoutError("Server failed to start")
-        exercise(port, args.screenshot, args.model)
+        exercise(port, args.screenshot, args.model, args.twin_screenshot)
     finally:
         process.terminate()
         process.wait(timeout=10)

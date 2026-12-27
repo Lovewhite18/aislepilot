@@ -18,5 +18,7 @@ jobs:
       - run: ruff check . && ruff format --check .
       - run: python -m pytest -q
       - run: python -m bench.verify --replay
+      - run: python -m bench.check_twins
+      - run: python -m bench.exhaustive
       - run: python -m playwright install --with-deps chromium
       - run: python -m bench.browser
