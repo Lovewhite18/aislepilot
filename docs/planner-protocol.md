@@ -1,0 +1,17 @@
+# Before looking at the six evaluation games
+
+This is a development lock, not an external preregistration. The first three RoboCup extracts were available for development. One pilot on game 3 revealed premature final answers, so planning and verdict generation now use separate action spaces. A subsequent pilot repeated the tentative suffix even when the observation changed. The second decision now sees the evidence and omits that suffix. One difficult development case still returned stable for an edge-sensitive disagreement.
+
+## Question
+
+Does asking Qwen3-4B-Instruct-2507 Q4_K_M to choose again after its first observation yield more **correct, evidenced decisions** on the same alert than committing to its initial tool plan? Does either exceed a domain-specific controller? A zero-tool answer can match a label by chance but cannot pass the evidence requirement.
+
+## Locked design
+
+- Use the next six chronological 2024 Division B group-phase files, games 4–9. Each 16 MiB prefix covers 188 seconds. After the same 10-second clock calibration, use 35 non-overlapping five-second windows starting at 10.5 s. This shorter horizon keeps every match in the comparison. ER-FORCE is primary. The second tracker is TIGERs.
+- Main sample per match: for each of 0.20, 0.30 and 0.50 m in order, take two unused pair-windows closest to that threshold under the primary trace only. Ties follow the deterministic queue order. No secondary screening. The 36 tasks measure the boundary-focused workload, not the full distribution of play.
+- Separately, take up to two other observed disagreements per game in chronological order, using the first differing threshold above. This diagnostic selection sees the second source and must not enter main estimates.
+- An investigator initially knows the threshold and primary side/distance. A call to peer returns the other side or missing. A call to clock checks stability on both tracks under ±50 ms by the existing nine-probe bound. A call to trim reports sides after removing 50 ms from both edges. Two high-level tools maximum. The model may stop. No tool receives further model-supplied arguments. The operator fixes the specific pair and window.
+- Every supported answer requires peer. For absent coverage the target is missing. When nominal sides match, require clock, then return stable for two invariant decisions or escalate otherwise. When they differ, require trim, then report edge for equal trimmed sides or persistent otherwise. These are operational review labels derived from numeric measurements. Neither a true physical collision nor the best human decision is labeled.
+- Compare fixed peer then clock, an adaptive hand-coded policy, a no-tool model, an open-loop model executing its two-tool plan, and a feedback model sharing the exact initial plan but reassessing the outstanding call. Score the feedback decisions again with a verifier that can only withhold a claim. All model requests use a local runtime with greedy constrained decoding, seed 42. The full scoring record is generated outside the model context.
+- Report raw label matches, required evidence acquired, grounded correctness, unsupported definitive claims, abstentions, tool and token costs, median local decision time, paired transitions and per-match counts. Warm prompt caching is on. Shared initial calls are charged to both arms. Pair-windows are correlated. Use descriptive results only. Retain failures and do not tune on these six games.

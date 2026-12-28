@@ -1,0 +1,128 @@
+[
+  {
+    "game": 4,
+    "name": "2024-07-18_12-01_GROUP_PHASE_TurtleRabbit-vs-UBC_Thunderbots",
+    "prefix_sha256": "930d8b8af7dbeef600c1f8e6de843598afc4f83985ad17e3920dc776de686321",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 208742,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000514,
+        "residual_p95_ms": 0.552,
+        "duplicate_frames": 17800
+      },
+      "TIGERs": {
+        "rows": 145178,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -533.954581,
+        "residual_p95_ms": 7.456,
+        "duplicate_frames": 1923
+      }
+    }
+  },
+  {
+    "game": 5,
+    "name": "2024-07-18_13-03_GROUP_PHASE_ITAndroids-vs-A-Team",
+    "prefix_sha256": "33c622e0cb777f7495bf276b292e621f12ad6ba0c650ed8ab86f5cb0020f5866",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 142199,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000351,
+        "residual_p95_ms": 0.573,
+        "duplicate_frames": 17800
+      },
+      "TIGERs": {
+        "rows": 98767,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -535.585179,
+        "residual_p95_ms": 7.767,
+        "duplicate_frames": 1889
+      }
+    }
+  },
+  {
+    "game": 6,
+    "name": "2024-07-18_14-14_GROUP_PHASE_RoboJackets-vs-NAMeC",
+    "prefix_sha256": "7fbd90f8fd4ca9b97843263a26e6df7fcc3815d28f8105136dbd508b0d3e9bcb",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 193782,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000451,
+        "residual_p95_ms": 0.58,
+        "duplicate_frames": 17800
+      },
+      "TIGERs": {
+        "rows": 135056,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -533.868254,
+        "residual_p95_ms": 7.971,
+        "duplicate_frames": 1894
+      }
+    }
+  },
+  {
+    "game": 7,
+    "name": "2024-07-18_15-01_GROUP_PHASE_Ri-one-vs-Delft_Mercurians",
+    "prefix_sha256": "c8c4c879b53187454cf8772a1292ab49cd169e291bcb4b0e6a853a839a17d760",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 206220,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000427,
+        "residual_p95_ms": 0.525,
+        "duplicate_frames": 17800
+      },
+      "TIGERs": {
+        "rows": 143243,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -535.511289,
+        "residual_p95_ms": 7.17,
+        "duplicate_frames": 1874
+      }
+    }
+  },
+  {
+    "game": 8,
+    "name": "2024-07-18_16-01_GROUP_PHASE_RoboFEI-vs-ITAndroids",
+    "prefix_sha256": "f9317813e7ee2f509b97e4e047fe52c99e5b2cdfb8eecad2abd5e2677b5fb526",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 141763,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000457,
+        "residual_p95_ms": 0.544,
+        "duplicate_frames": 17800
+      },
+      "TIGERs": {
+        "rows": 98518,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -533.794453,
+        "residual_p95_ms": 7.929,
+        "duplicate_frames": 1882
+      }
+    }
+  },
+  {
+    "game": 9,
+    "name": "2024-07-18_17-04_GROUP_PHASE_NAMeC-vs-UBC_Thunderbots",
+    "prefix_sha256": "9f731f44ff14f31b7cf836eda74cef2a18c09b470849681d854320c1f9b485f5",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 127080,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000386,
+        "residual_p95_ms": 0.558,
+        "duplicate_frames": 17797
+      },
+      "TIGERs": {
+        "rows": 88145,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -535.432182,
+        "residual_p95_ms": 7.237,
+        "duplicate_frames": 1888
+      }
+    }
+  }
+]

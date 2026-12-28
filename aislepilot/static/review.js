@@ -158,6 +158,6 @@ function reviewEngine(engine) {
     const { queue, ...meta } = planData;
     return { ...meta, eligible: queue.length, sources: [primary.meta, secondary.meta], selected };
   }
-  return { options, plan, review, compare, stable, challenge };
+  return { options, plan, review, compare, stable, challenge, windowAt };
 }
 if (typeof module !== "undefined") module.exports = reviewEngine(require("./audit.js"));

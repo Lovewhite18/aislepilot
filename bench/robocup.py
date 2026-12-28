@@ -67,7 +67,7 @@ def fetch(name, digest, download):
     return path
 
 
-def frames(path):
+def frames(path, stop=195):
     packet = tracker_type()
     origin = None
     with gzip.open(path, "rb") as stream:
@@ -78,7 +78,7 @@ def frames(path):
             if origin is None:
                 origin = stamp
             received = (stamp - origin) / 1e9
-            if received > 195:
+            if received > stop:
                 break
             if not 0 <= length <= 2**20:
                 raise ValueError("Unexpected message length")
@@ -93,7 +93,7 @@ def frames(path):
             yield received, origin / 1e9, rec
 
 
-def convert(path, game):
+def convert(path, game, stop=195):
     offsets, ids, residuals = defaultdict(list), defaultdict(set), defaultdict(list)
     bias, files, outputs, counts, repeated = {}, {}, {}, defaultdict(int), defaultdict(int)
     seen = {src: set() for src in SOURCES}
@@ -103,7 +103,7 @@ def convert(path, game):
             files[src] = dest.open("w", encoding="utf8", newline="")
             outputs[src] = csv.writer(files[src], lineterminator="\n")
             outputs[src].writerow(["time", "robot_id", "x", "y"])
-        for received, origin, rec in frames(path):
+        for received, origin, rec in frames(path, stop):
             src = rec.source
             ids[src].add(rec.uuid)
             lag = received - (rec.frame.timestamp - origin)
