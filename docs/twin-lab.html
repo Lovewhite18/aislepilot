@@ -1,716 +1,1996 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AislePilot · Twin audit</title>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AislePilot · 机器人轨迹审计</title>
 <link rel="icon" href="data:,"><style>* {
   box-sizing: border-box;
 }
 :root {
-  --fg: #18293a;
-  --muted: #55687c;
-  --edge: #dce2e8;
-  --mono: "Cascadia Mono", Consolas, monospace;
+  --ink: #14273c;
+  --muted: #607185;
+  --line: #dce3e9;
+  --red: #eb5426;
+  --green: #087963;
+  --blue: #1554b6;
 }
 body {
   margin: 0;
-  background: #f4f6f8;
-  color: var(--fg);
+  background: #f3f5f7;
+  color: var(--ink);
   font:
-    15px/1.52 "Segoe UI",
+    14px/1.6 Inter,
+    "Segoe UI",
     "Microsoft YaHei",
+    system-ui,
     sans-serif;
-}
-.wrap {
-  width: min(1160px, 94%);
-  margin: auto;
-}
-header {
-  background: white;
-  border-bottom: 1px solid var(--edge);
-}
-.bar,
-.brand,
-.tabs,
-.numbers,
-.distribution,
-#legend,
-form {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-header .bar {
-  height: 66px;
-}
-.brand {
-  font-size: 21px;
-  letter-spacing: -0.9px;
-  gap: 9px;
-}
-.section {
-  border-left: 1px solid #b6c0c9;
-  padding-left: 16px;
-  margin-right: auto;
-  color: var(--muted);
-}
-a,
-button,
-input,
-select {
-  font-family: inherit;
-  color: inherit;
-}
-a {
-  color: #46607b;
-  text-decoration: none;
-  margin-right: 10px;
-}
-button,
-select,
-input {
-  font:
-    600 14px "Segoe UI",
-    "Microsoft YaHei",
-    sans-serif;
-  background: white;
-  cursor: pointer;
-  padding: 9px 14px;
-  border: 1px solid #cdd6e0;
-  border-radius: 8px;
-}
-button:hover {
-  background: #ebf1f7;
-}
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid #56b4f7;
-}
-button:disabled {
-  opacity: 0.48;
-  cursor: default;
-}
-.heading {
-  justify-content: space-between;
-  padding: 24px 0 18px;
-}
-small,
-label {
-  font: 600 12px var(--mono);
-  color: #52647a;
-  letter-spacing: 0.35px;
-  display: block;
-}
-label {
-  margin-bottom: 6px;
-}
-h1,
-h2 {
-  margin: 6px 0;
-  line-height: 1.18;
-  letter-spacing: -0.9px;
-}
-h1 {
-  font-size: clamp(27px, 3vw, 37px);
-}
-h2 {
-  font-size: 21px;
-  margin: 16px 0 10px;
-}
-p {
-  margin: 4px 0;
-  color: var(--muted);
-}
-.card {
-  border: 1px solid var(--edge);
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 3px 8px #15263a05;
-  overflow: hidden;
-}
-.switches {
-  padding: 13px 20px;
-}
-.tabs {
-  background: #edf0f4;
-  border-radius: 10px;
-  padding: 4px;
-  gap: 4px;
-}
-.tabs button {
-  border: none;
-  background: transparent;
-  color: #647286;
-  padding: 8px 14px;
-}
-.tabs button.active {
-  color: var(--fg);
-  background: white;
-  box-shadow: 0 1px 4px #2334481c;
-}
-#jump {
-  margin-left: auto;
-  color: #116284;
-  border: 0;
-}
-#proof {
-  font-size: 14px;
-  color: var(--muted);
-}
-.screens,
-.lower {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.screens {
-  background: #122438;
-  color: #f1f7fd;
-  gap: 1px;
-}
-.screen {
-  padding: 15px 24px;
-  background: #142b40;
-}
-.screen + .screen {
-  border-left: 1px solid #3b5064;
-}
-.screen .bar {
-  justify-content: space-between;
-}
-.screen svg {
-  width: 100%;
-  max-height: 302px;
-  display: block;
-  margin: 7px auto;
-}
-.outcome {
-  font: 600 15px var(--mono);
-}
-.orders {
-  display: flex;
-  justify-content: center;
-  gap: 7%;
-  font: 14px var(--mono);
-  color: #bdd1e3;
-}
-.orders b {
-  color: #ffc083;
-}
-.scrub {
-  padding: 13px 24px 9px;
-  gap: 20px;
-}
-#play {
-  border: 0;
-  border-radius: 50%;
-  background: #fb5a2c;
-  color: white;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-}
-#time {
-  accent-color: #f45c2e;
-  min-width: 0;
-  flex: 1;
-  padding: 0;
-}
-#tick {
-  font: 600 15px var(--mono);
-}
-.caption {
-  font-size: 14px;
-  padding: 0 24px 14px 80px;
-  color: var(--muted);
-}
-.lower {
-  gap: 16px;
-  margin: 16px 0;
-}
-.data,
-details {
-  padding: 20px 24px;
-}
-.data .bar {
-  margin-top: 16px;
-}
-.numbers {
-  justify-content: space-between;
-  margin: 10px 0 14px;
-}
-.numbers strong {
-  font-size: 26px;
-  display: block;
-}
-.numbers span,
-#legend {
-  font-size: 13px;
-}
-.distribution {
-  gap: 0;
-  height: 8px;
-  overflow: hidden;
-  border-radius: 6px;
-}
-.distribution i {
-  height: 100%;
-}
-#legend {
-  justify-content: space-between;
-  margin: 7px 0;
-}
-#meaning {
-  font-size: 14px;
-}
-#probe {
-  color: white;
-  background: #15665f;
-  border-color: #15665f;
-}
-#probe:hover {
-  background: #0a4e48;
-}
-summary {
-  cursor: pointer;
-  font-weight: bold;
-}
-details p {
-  margin: 14px 0;
-}
-footer {
-  text-align: center;
-  padding: 22px;
-  color: var(--muted);
-  font-size: 12px;
-}
-form {
-  margin-bottom: 15px;
-  justify-content: flex-end;
-}
-form label {
-  margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 [hidden] {
   display: none !important;
 }
-@media (max-width: 850px) {
-  .section,
-  #proof {
-    display: none;
-  }
-  .brand {
-    margin-right: auto;
-  }
-  .heading {
-    align-items: start;
-    flex-direction: column;
-  }
-  .screen {
-    padding: 12px;
-  }
-  .orders {
-    font-size: 11px;
-  }
-  .lower {
-    grid-template-columns: 1fr;
-  }
+.wrap {
+  width: min(1480px, 94%);
+  margin: auto;
 }
-@media (max-width: 620px) {
-  .screens {
-    grid-template-columns: 1fr;
+.row,
+header,
+nav,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row {
+  justify-content: space-between;
+  min-width: 0;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.top {
+  height: 72px;
+  justify-content: flex-start;
+  gap: 34px;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+nav {
+  gap: 26px;
+  height: 100%;
+}
+nav b {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-bottom: 3px solid var(--red);
+  padding-top: 3px;
+}
+a {
+  text-decoration: none;
+  color: var(--muted);
+}
+.local {
+  margin-left: auto;
+  color: var(--green);
+  font-size: 13px;
+}
+.local i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #15ab89;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(24px, 2.15vw, 34px);
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 17px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+h3 {
+  font-size: 17px;
+  margin: 12px 0 7px;
+}
+p,
+.note,
+footer,
+.footnote {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.eyebrow,
+small {
+  display: block;
+  color: var(--muted);
+  font:
+    bold 11px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 1.1px;
+  overflow-wrap: anywhere;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #cbd5df;
+  border-radius: 8px;
+  padding: 8px 13px;
+  min-width: 0;
+  max-width: 100%;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  font-weight: 600;
+  line-height: 1.5;
+  transition: 0.15s;
+}
+button:hover:not(:disabled) {
+  border-color: #728a9d;
+  background: #eef3f8;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #4891eb;
+  outline-offset: 2px;
+}
+button.primary,
+.dark {
+  border: 0;
+  color: white;
+  padding: 11px 19px;
+}
+button.primary {
+  background: #e94c1d;
+}
+button.primary:hover:not(:disabled) {
+  background: #c13912;
+}
+button.dark {
+  background: var(--ink);
+}
+button.dark:hover:not(:disabled) {
+  background: #304862;
+}
+button.link {
+  color: #285986;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-size: 13px;
+}
+button.link:hover:not(:disabled),
+a:hover {
+  color: var(--red);
+  background: none;
+}
+.full {
+  width: 100%;
+}
+.intro,
+.onboard,
+.dashboard,
+.analysis,
+.fields {
+  display: grid;
+  gap: 18px;
+}
+.intro {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin: 4vh 0 22px;
+  grid-template-columns: 1.08fr 1fr;
+  padding: clamp(25px, 4vw, 72px);
+  align-items: center;
+  gap: 4%;
+}
+.pitch h1 {
+  font-size: clamp(32px, 3.45vw, 58px);
+  line-height: 1.23;
+  margin: 20px 0;
+  letter-spacing: -0.04em;
+}
+.pitch span,
+.pitch .eyebrow {
+  color: var(--red);
+}
+.pitch p {
+  max-width: 485px;
+  line-height: 1.9;
+  font-size: 16px;
+}
+.actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.pitch .actions {
+  margin: 28px 0 16px;
+}
+.footnote,
+footer,
+.note,
+details,
+p.warn {
+  font-size: 12px;
+}
+.art {
+  position: relative;
+  background: #14263b;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 15px 28px #10254014;
+}
+.art svg {
+  display: block;
+  width: 100%;
+}
+.art span {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  color: #9badbf;
+  font-size: 11px;
+}
+.onboard {
+  grid-template-columns: repeat(3, 1fr);
+}
+.onboard p {
+  margin-bottom: 16px;
+}
+.card {
+  min-width: 0;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 2px 4px #22364c03;
+}
+.pad {
+  padding: 22px;
+}
+.heading {
+  margin: 24px 0 18px;
+}
+#summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-bottom: 18px;
+  padding: 16px 0;
+}
+.metric {
+  padding: 0 22px;
+  border-right: 1px solid var(--line);
+}
+.metric:last-child {
+  border: 0;
+}
+.metric strong {
+  font-size: 26px;
+  display: block;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+.metric span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.dashboard {
+  grid-template-columns: minmax(212px, 18.5%) minmax(0, 1fr) minmax(268px, 23%);
+}
+.config.pad {
+  padding: 18px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  color: #3d5369;
+  margin-top: 12px;
+  font-weight: 500;
+}
+label span {
+  color: var(--muted);
+  float: right;
+}
+label input,
+label select {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  padding: 6px 10px;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 14px;
+}
+form .primary {
+  margin: 16px 0 4px;
+}
+#presets,
+details {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+#presets button {
+  padding: 6px 4px;
+  font-size: 13px;
+  margin-top: 7px;
+}
+details p {
+  margin-top: 8px;
+}
+.strip {
+  padding: 15px 18px;
+  min-height: 61px;
+}
+.strip select,
+.controls select {
+  padding: 5px 7px;
+  font-size: 12px;
+  max-width: 55%;
+}
+#view {
+  background: #13263a;
+  color: #fff;
+  height: clamp(300px, 25vw, 420px);
+  position: relative;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.overlay,
+.legend {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  font:
+    13px/1.4 Consolas,
+    monospace;
+  pointer-events: none;
+}
+.overlay {
+  top: 15px;
+}
+.overlay > * {
+  background: #0f2136df;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  padding: 5px 9px;
+}
+.overlay b {
+  font-size: 18px;
+}
+.legend {
+  bottom: 13px;
+}
+.legend span {
+  background: #13263acf;
+  overflow-wrap: anywhere;
+}
+.legend button {
+  background: #284359;
+  border-color: #435c71;
+  font-size: 12px;
+  padding: 6px 10px;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+.legend button:hover:not(:disabled) {
+  background: #1d374c;
+}
+.controls {
+  padding: 14px 18px;
+}
+.controls .row {
+  margin-bottom: 12px;
+}
+.controls button {
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#scrub {
+  width: 100%;
+  padding: 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+#chart {
+  height: 98px;
+  cursor: crosshair;
+}
+#rank {
+  overflow-y: auto;
+  max-height: 545px;
+}
+#rank button {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid #e9eef2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 13px 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#rank .active {
+  box-shadow: inset 3px 0 var(--red);
+  background: #fff4ed;
+}
+#rank strong,
+td,
+#lines {
+  font-family: Consolas, monospace;
+}
+#rank strong {
+  font-weight: 500;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font:
+    600 12px/1.5 "Segoe UI",
+    sans-serif;
+  white-space: nowrap;
+}
+.inside {
+  background: #ffede6;
+  color: #b43b0d;
+}
+.outside {
+  background: #e4f6ef;
+  color: #076c59;
+}
+.unknown,
+.missing {
+  background: #edf1f6;
+  color: #536579;
+}
+.flip {
+  background: #f2eafc;
+  color: #7b37b6;
+}
+.note {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+.analysis {
+  grid-template-columns: 1.15fr 1fr;
+  margin-top: 18px;
+}
+.analysis p {
+  margin: 12px 0 6px;
+}
+.analysis .conclusion {
+  font-size: 15px;
+  color: var(--ink);
+}
+#next {
+  border-left: 3px solid #5f8db7;
+  background: #f0f6fc;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin: 14px 0;
+}
+#lines {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#lines div {
+  margin: 10px 0;
+  background: #f5f7fa;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+.tableWrap {
+  overflow: auto;
+  max-height: 320px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+}
+th,
+td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  color: var(--muted);
+  font-size: 12px;
+}
+tr.chosen {
+  background: #fff6ee;
+}
+footer {
+  padding: 22px 0 28px;
+}
+dialog {
+  max-width: min(94vw, 610px);
+  width: 100%;
+  border: 0;
+  border-radius: 16px;
+  padding: 26px;
+  color: var(--ink);
+  max-height: 90vh;
+}
+dialog::backdrop {
+  background: #13263a7a;
+}
+dialog pre,
+#drop {
+  background: #f0f5fa;
+  padding: 15px;
+  border-radius: 10px;
+  overflow: auto;
+}
+dialog a {
+  color: #145caa;
+  text-decoration: underline;
+}
+dialog p {
+  margin: 9px 0;
+}
+dialog label {
+  flex: 1;
+}
+.fields {
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+}
+#drop {
+  border: 1px dashed #94aec6;
+  text-align: center;
+}
+#selected {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+#error,
+#progress {
+  position: sticky;
+  z-index: 3;
+  top: 10px;
+  margin: 14px 0;
+  padding: 14px 20px;
+  border: 1px solid #f1ba9e;
+  border-radius: 12px;
+  background: #fff3eb;
+  overflow-wrap: anywhere;
+  color: #a23813;
+}
+#progress {
+  background: #e8f6ff;
+  color: #164d7b;
+  border-color: #b4d7f0;
+}
+.warn {
+  color: #b33f0a;
+}
+@media (max-width: 1120px) {
+  .dashboard {
+    grid-template-columns: 230px 1fr;
   }
-  .screen svg {
-    max-height: 190px;
+  .ranks {
+    grid-column: 1/-1;
   }
-  .tabs button,
-  #jump {
-    font-size: 12px;
-    padding: 7px;
+  #rank {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
-  .switches,
-  .scrub {
-    padding: 10px;
+  .intro {
+    padding: 28px;
+    gap: 24px;
   }
-  .caption {
-    padding: 0 12px 12px;
+  .actions {
+    gap: 7px;
   }
-  header a {
-    display: none;
-  }
-  .data {
-    padding: 17px;
-  }
-  .orders {
+  .heading button {
     font-size: 13px;
   }
-  .wrap {
-    width: 95%;
+  .pad {
+    padding: 16px;
+  }
+  .analysis {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 860px) {
+  .intro,
+  .analysis,
+  .onboard {
+    grid-template-columns: 1fr;
+  }
+  .art {
+    max-width: 550px;
+  }
+  .intro {
+    margin-top: 18px;
+  }
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .metric {
+    padding: 0 12px;
+  }
+  .metric strong {
+    font-size: 20px;
+  }
+  .top {
+    gap: 13px;
+  }
+  .dashboard {
+    gap: 12px;
+    grid-template-columns: 205px 1fr;
+  }
+  .strip,
+  .controls {
+    padding: 12px;
+  }
+  .actions button {
+    padding: 9px 11px;
+  }
+}
+@media (max-width: 700px) {
+  .top {
+    height: 60px;
   }
   .brand {
     font-size: 18px;
+    gap: 6px;
   }
-  .bar {
-    gap: 7px;
+  .brand svg {
+    width: 26px;
   }
-  button,
-  select,
-  input {
-    padding: 8px;
+  nav b,
+  .local {
+    display: none;
+  }
+  nav {
+    margin-left: auto;
+    font-size: 12px;
+  }
+  .intro {
+    padding: 18px;
+  }
+  .pitch p {
+    font-size: 14px;
+  }
+  .dashboard,
+  #rank {
+    grid-template-columns: 1fr;
+  }
+  .focus {
+    grid-row: 1;
+  }
+  .config {
+    grid-row: 2;
+  }
+  #settings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 0 10px;
+  }
+  #summary {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 0;
+  }
+  .metric strong {
+    font-size: 18px;
+  }
+  .metric {
+    padding: 0 8px;
+  }
+  .metric:nth-child(3) {
+    border: 0;
+  }
+  .metric span {
+    font-size: 11px;
+  }
+  .heading button {
+    font-size: 12px;
+  }
+  .heading {
+    margin: 15px 0;
+  }
+  .strip select {
+    max-width: 50%;
+  }
+  .overlay,
+  .legend {
+    left: 10px;
+    right: 10px;
+  }
+  .legend {
+    font-size: 11px;
+  }
+  .card {
+    border-radius: 11px;
+  }
+  #settings button {
     font-size: 13px;
+    padding: 10px 6px;
+    margin-bottom: 0;
   }
-  .screen + .screen {
-    border-top: 1px solid #425c76;
+  .pitch .actions button {
+    font-size: 12px;
   }
-  .numbers strong {
-    font-size: 22px;
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  dialog {
+    padding: 17px;
   }
 }
 </style>
+
 </head><body>
-<header><div class="wrap bar">
-<strong class="brand"><svg viewBox="0 0 36 36" width="32" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#ff5f32"/><path d="M6 27 16 8h5L11 27zm10 0 7-13 7 13h-5l-2-4-2 4z" fill="white"/></svg>AislePilot</strong>
-<span class="section" data-zh="反事实实验室">Counterfactual lab</span>
-<a id="back" href="/" data-zh="返回调度台">Dispatch replay</a>
-<button id="lang">中文</button><button id="export" data-zh="下载证据 ↓">Evidence ↓</button>
-</div></header>
+<header><div class="wrap row top"><div class="brand"><svg viewBox="0 0 36 36" width="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fa5a2a"/><path d="M6 27 16 8h5L11 27zm10 0 7-13 7 13h-5l-2-4-2 4z" fill="white"/></svg>AislePilot</div>
+<nav><b>轨迹审计</b><a id="sim" href="/twins">仿真实验 ↗</a></nav>
+<span class="local"><i></i> 本机计算</span><button class="link" id="help">使用指南</button></div></header>
 <main class="wrap">
-<div class="heading bar"><div><small id="eyebrow"></small>
-<h1 id="title"></h1><p id="question"></p></div>
-<div><label for="cases" data-zh="选择实验">Experiment</label><select id="cases"></select></div></div>
-<form id="custom" hidden><label for="seed">Seed</label><input id="seed" type="number" min="0" max="999999" value="8" required><select aria-label="Horizon" id="end"><option>60</option><option>125</option></select><button data-zh="运行实验">Run audit</button></form>
-<div id="error" role="alert"></div>
-<section class="card stage">
-<div class="bar switches"><div class="tabs"><button id="history" data-zh="原始记录">Observed log</button><button id="change" data-zh="移除停机">Remove pause</button></div><span id="proof"></span><button id="jump"></button></div>
-<div class="screens">
-<div class="screen"><div class="bar"><strong id="leftName"></strong><span class="outcome" id="leftScore"></span></div><svg id="left" viewBox="0 0 620 378"></svg><div id="leftRules" class="orders"></div></div>
-<div class="screen"><div class="bar"><strong id="rightName"></strong><span class="outcome" id="rightScore"></span></div><svg id="right" viewBox="0 0 620 378"></svg><div id="rightRules" class="orders"></div></div>
+<div id="landing">
+<section class="intro">
+<div class="pitch">
+<div class="eyebrow">FIELD LAB　 /　 FLEET TELEMETRY</div>
+<h1>两台机器人，<br>到底靠得有多近<span>？</span></h1>
+<p>导入多车定位记录，让 Agent 找到最近时刻，再主动改变时间对齐方式。找出经得起复查的结果，以及还需要补证的片段。</p>
+<div class="row actions"><button class="primary pick">＋　导入我的轨迹</button><button class="dark sample">▶　运行 UTIAS 实测</button></div>
+<div class="footnote">无需登录或模型密钥　·　文件在当前浏览器处理</div>
 </div>
-<div class="bar scrub"><button id="play" aria-label="Play">▶</button><input type="range" id="time" min="0" max="60" aria-label="Replay time"><output id="tick"></output></div>
-<div class="caption" id="explanation"></div>
+<div class="art">
+<svg viewBox="0 0 520 335" role="img" aria-label="两条相交轨迹的原理示意">
+<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#33445a" stroke-width="1"/></pattern><radialGradient id="halo"><stop stop-color="#ff7a4e" stop-opacity=".23"/><stop offset="1" stop-color="#ff7a4e" stop-opacity=".02"/></radialGradient></defs>
+<rect width="520" height="335" fill="url(#grid)"/>
+<g transform="translate(258 169)" fill="none" stroke="#ff9566"><circle r="116" fill="url(#halo)" stroke-dasharray="4 6"/><circle r="80" opacity=".25"/><circle r="45" opacity=".3"/></g>
+<g fill="none" stroke-width="3.5" stroke-linecap="round"><path d="M-10 281C125 279 116 206 211 183" stroke="#59e3c1"/><path d="M211 183C310 159 350 45 540 38" stroke="#59e3c1" stroke-dasharray="2 10"/><path d="M-10 42C189 42 173 170 305 155" stroke="#ff966a"/><path d="M305 155C440 136 371 274 550 285" stroke="#ff966a" stroke-dasharray="2 10"/></g>
+<path d="M211 183L305 155" stroke="white" stroke-dasharray="4 3" stroke-width="2"/>
+<g stroke="#fff" stroke-width="3"><circle r="10" fill="#28b99d" cx="211" cy="183"/><circle r="10" fill="#fb6537" cx="305" cy="155"/></g>
+<g font-family="monospace" font-size="14" font-weight="bold"><text x="191" y="216" fill="#59e3c1">BOT A</text><text x="282" y="130" fill="#ff966a">BOT B</text><text x="201" y="42" fill="#aabdcf">Δt ∈ [−s, +s]</text><text x="202" y="304" fill="#e8f1fa">min ‖A − B‖</text></g>
+</svg><span>轨迹示意图</span>
+</div></section>
+<div class="onboard">
+<section class="card pad"><div class="eyebrow">01　 /　 IMPORT</div><h3>准备共用坐标系的定位日志</h3><p>每行包含时间、机器人编号、横纵坐标。支持多文件与自定义列名。</p><button class="link template">下载 CSV 模板 ↓</button></section>
+<section class="card pad"><div class="eyebrow">02　 /　 INVESTIGATE</div><h3>看一眼就会漏掉的交叉</h3><p>两台车在两帧的端点都相隔 1.414 米，帧间却可能相遇。用四行教学数据手算验证。</p><button class="link toy">运行教学样例 →</button></section>
+<section class="card pad"><div class="eyebrow">03　 /　 REVIEW</div><h3>用真实机器人记录复查</h3><p>UTIAS MR.CLAM Dataset 1 有五台实体机器人的定位。选择时差实验，检查结论是否改变。</p><button id="aboutSample" class="link">查看数据来源与准备方法 ↗</button></section>
+</div>
+</div>
+<input id="files" type="file" multiple accept=".csv,.dat" hidden>
+<div id="error" role="alert" hidden></div>
+<div class="row" id="progress" hidden><span id="work"></span><button id="cancel">取消运行</button></div>
+<div id="workspace" hidden>
+<div class="row heading"><div><div class="eyebrow" id="source"></div><h1>机器人轨迹审计</h1></div>
+<div class="row actions"><button id="change">更换数据</button><button class="pick">＋ 导入日志</button><button class="dark" id="export">导出证据 JSON ↓</button></div></div>
+<div id="summary" class="card"></div>
+<div class="dashboard">
+<aside class="card pad config">
+<div class="row"><h2>审计条件</h2><button class="link" id="reset">恢复默认</button></div>
+<form id="settings">
+<label>中心距阈值 <span>m</span><input id="radius" type="number" min=".001" max="10000" step="any" required value="0.5"></label>
+<label>相对时差 ± <span>ms</span><input id="skew" type="number" min="0" max="10000" step="any" required value="100"></label>
+<label>最大插值间隔 <span>s</span><input id="gap" type="number" min=".001" max="3600" step="any" required value="0.2"></label>
+<label>单车位置误差上限 <span>m</span><input id="errorM" type="number" min="0" max="1000" required step="any" value="0"></label>
+<label>每对探测预算 <span>次</span><input id="budget" type="number" min="1" max="65" required value="9"></label>
+<button class="primary full">重新审计 →</button>
+</form>
+<p id="pending" class="warn" hidden>参数已修改，结果仍对应上次运行。</p>
+<div id="presets" hidden><small>UTIAS · 复现实验</small><button id="flipPreset" class="full">时差改变结论　↗</button><button id="lossPreset" class="full">预算不足会怎样？</button></div>
+<details><summary>字段、单位与数据质量</summary><p id="quality"></p><button class="link" id="edit">调整导入设置</button></details>
+</aside>
+<section class="card focus">
+<div class="row strip"><div><small>TRAJECTORY　/　XY</small><h2 id="pair"></h2></div><select id="probe" aria-label="探测时差"></select></div>
+<div id="view"><canvas id="map" aria-label="机器人位置及前后轨迹"></canvas>
+<div class="row overlay"><span id="clock"></span><b id="dist"></b></div>
+<div class="row legend"><span id="legend"></span><button id="zoom">查看全场</button></div></div>
+<div class="controls">
+<div class="row"><button id="play" aria-label="播放">▶</button><input type="range" id="scrub" min="0" max="10000" aria-label="回放时间"><button id="closest">最近时刻</button></div>
+<div class="row"><small id="window"></small><select id="event" aria-label="零时差下的接近事件"></select></div>
+<canvas id="chart" aria-label="局部中心距曲线，点击定位"></canvas>
+</div>
 </section>
-<div class="lower">
-<section class="card data"><small data-zh="01　/　证据能确定什么？">01　/　What the log permits</small>
-<div class="numbers" id="numbers"></div>
-<div class="distribution" id="distribution"></div><div id="legend"></div>
-<p id="meaning"></p></section>
-<section class="card data"><small data-zh="02　/　让智能体选择测试">02　/　Active calibration</small>
-<h2 id="prompt"></h2><p id="answers" aria-live="polite"></p>
-<div class="bar"><button id="probe"></button><button id="again" data-zh="重置">Reset</button></div>
+<aside class="card ranks"><div class="row strip"><h2>机器人对</h2><button class="link" id="csv">汇总 CSV ↓</button></div>
+<div id="rank"></div><div class="note">按零时差下的最小中心距排序。点击任意一行查看证据。</div></aside>
+</div>
+<div class="analysis">
+<section class="card pad">
+<div class="row"><h2>Agent 调查记录</h2><span id="status"></span></div>
+<p class="conclusion" id="answer"></p><div id="next"></div>
+<div class="tableWrap"><table><thead><tr><th>探测</th><th>相对时差</th><th>最近距离</th><th>全域包络 · m</th><th>当前判断</th></tr></thead><tbody id="log"></tbody></table></div>
+</section>
+<section class="card pad">
+<div class="row"><h2>原始证据</h2><button class="link" id="slice">片段 CSV ↓</button></div>
+<p id="coverage"></p><div id="lines"></div>
+<details><summary>判定原理与适用范围</summary><p>每次只测试一组固定时差。两车各向相反方向平移一半时差，取所有允许时差都能插值的公共时段。逐段求相对运动到原点的最小距离，再用两车最大插值速度的均值限制相邻时差间的变化。上下界分别放宽两倍单车位置误差。只有能覆盖整个时差范围时才做稳定判断。包络不是统计置信区间。</p></details>
 </section>
 </div>
-<details class="card"><summary data-zh="方法、读图说明与限制">Reading the maps · assumptions and limitations</summary>
-<div id="notes"></div></details>
-<footer> AislePilot　 /　 <span data-zh="离散仿真 · 不连接真实设备">Synthetic traces · No hardware commands</span></footer>
+</div>
+<footer>本工具只分析共同可用时段内的二维中心距。阈值由使用者指定，结果不判定物理碰撞，也不控制机器人。</footer>
 </main>
-<script>window.snapshots=[{"seed":8,"policy":"weighted","end":60,"removed":{"at":23,"kind":"pause","target":"R3","duration":15},"observed":12,"candidates":13824,"matching":60,"paths":9,"sign_counts":{"loss":12,"flat":0,"gain":48},"status":"ambiguous","calibration":{"worlds":60,"signs":[-1,1],"test":["R3","S","W"],"answers":{"S":{"worlds":45,"signs":[1]},"W":{"worlds":15,"signs":[-1,1],"test":["R2","E","S"],"answers":{"E":{"worlds":12,"signs":[-1]},"S":{"worlds":3,"signs":[1]}}}}},"resolvable":60,"witnesses":[{"id":10430,"orders":["NESW","EWSN","WSEN"],"points":9,"delta":-3},{"id":10422,"orders":["NESW","EWSN","SEWN"],"points":15,"delta":3}],"first_split":31,"layout":{"shelves":[[2,2],[2,3],[2,4],[2,6],[2,7],[2,8],[3,2],[3,3],[3,4],[3,6],[3,7],[3,8],[5,2],[5,3],[5,4],[5,6],[5,7],[5,8],[6,2],[6,3],[6,4],[6,6],[6,7],[6,8],[9,2],[9,3],[9,4],[9,6],[9,7],[9,8],[10,2],[10,3],[10,4],[10,6],[10,7],[10,8],[12,2],[12,3],[12,4],[12,6],[12,7],[12,8],[13,2],[13,3],[13,4],[13,6],[13,7],[13,8]],"bays":[[1,1],[1,5],[1,9]],"docks":[[15,1],[15,5],[15,9]],"gates":{"G1":[3,5],"G2":[9,5],"G3":[12,5]}},"factual":{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,2,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12],"positions":[[[1,1],[1,5],[1,9]],[[1,2],[2,5],[2,9]],[[1,3],[3,5],[3,9]],[[1,4],[4,5],[4,9]],[[1,5],[4,6],[4,8]],[[2,5],[4,7],[4,9]],[[3,5],[4,8],[5,9]],[[4,5],[4,7],[6,9]],[[5,5],[4,6],[7,9]],[[6,5],[4,5],[8,9]],[[7,5],[5,5],[9,9]],[[8,5],[6,5],[10,9]],[[9,5],[7,5],[11,9]],[[10,5],[8,5],[12,9]],[[11,5],[9,5],[13,9]],[[12,5],[10,5],[14,9]],[[13,5],[11,5],[15,9]],[[14,5],[12,5],[14,9]],[[15,5],[13,5],[13,9]],[[15,5],[14,5],[12,9]],[[14,5],[13,5],[11,9]],[[14,4],[14,5],[10,9]],[[14,5],[15,5],[9,9]],[[13,5],[14,5],[8,9]],[[12,5],[13,5],[8,9]],[[11,5],[12,5],[8,9]],[[10,5],[11,5],[8,9]],[[9,5],[10,5],[8,9]],[[8,5],[9,5],[8,9]],[[8,6],[8,5],[8,9]],[[8,7],[7,5],[8,9]],[[8,8],[7,4],[8,9]],[[8,7],[7,3],[8,9]],[[8,6],[7,2],[8,9]],[[8,5],[8,2],[8,9]],[[9,5],[8,1],[8,9]],[[10,5],[9,1],[8,9]],[[11,5],[10,1],[8,9]],[[12,5],[11,1],[8,9]],[[13,5],[12,1],[9,9]],[[14,5],[13,1],[8,9]],[[15,5],[14,1],[7,9]],[[15,4],[15,1],[6,9]],[[14,4],[14,1],[5,9]],[[14,3],[13,1],[4,9]],[[14,2],[12,1],[3,9]],[[14,1],[11,1],[2,9]],[[15,1],[10,1],[1,9]],[[15,2],[9,1],[1,8]],[[15,3],[8,1],[1,7]],[[15,4],[7,1],[1,6]],[[15,5],[6,1],[1,5]],[[14,5],[5,1],[2,5]],[[13,5],[4,1],[3,5]],[[12,5],[3,1],[4,5]],[[11,5],[2,1],[4,6]],[[10,5],[1,1],[4,7]],[[9,5],[1,2],[4,8]],[[8,5],[1,3],[4,9]],[[7,5],[1,4],[5,9]],[[6,5],[1,5],[6,9]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"]]},"alternatives":[{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,2,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9],"positions":[[[1,1],[1,5],[1,9]],[[1,2],[2,5],[2,9]],[[1,3],[3,5],[3,9]],[[1,4],[4,5],[4,9]],[[1,5],[4,6],[4,8]],[[2,5],[4,7],[4,9]],[[3,5],[4,8],[5,9]],[[4,5],[4,7],[6,9]],[[5,5],[4,6],[7,9]],[[6,5],[4,5],[8,9]],[[7,5],[5,5],[9,9]],[[8,5],[6,5],[10,9]],[[9,5],[7,5],[11,9]],[[10,5],[8,5],[12,9]],[[11,5],[9,5],[13,9]],[[12,5],[10,5],[14,9]],[[13,5],[11,5],[15,9]],[[14,5],[12,5],[14,9]],[[15,5],[13,5],[13,9]],[[15,5],[14,5],[12,9]],[[14,5],[13,5],[11,9]],[[14,4],[14,5],[10,9]],[[14,5],[15,5],[9,9]],[[13,5],[14,5],[8,9]],[[12,5],[13,5],[8,8]],[[11,5],[12,5],[8,7]],[[10,5],[11,5],[8,6]],[[9,5],[10,5],[8,5]],[[10,5],[11,5],[9,5]],[[11,5],[12,5],[10,5]],[[11,4],[12,5],[11,5]],[[11,3],[11,5],[10,5]],[[11,2],[12,5],[11,5]],[[11,1],[13,5],[12,5]],[[10,1],[14,5],[13,5]],[[9,1],[15,5],[14,5]],[[8,1],[15,4],[15,5]],[[8,2],[14,4],[14,5]],[[7,2],[15,4],[13,5]],[[7,1],[15,3],[12,5]],[[8,1],[15,2],[11,5]],[[9,1],[15,1],[10,5]],[[10,1],[14,1],[9,5]],[[11,1],[13,1],[8,5]],[[12,1],[13,1],[7,5]],[[11,1],[12,1],[6,5]],[[12,1],[13,1],[5,5]],[[13,1],[14,1],[4,5]],[[14,1],[14,2],[4,6]],[[15,1],[14,3],[4,7]],[[14,1],[14,4],[4,8]],[[13,1],[14,5],[4,9]],[[12,1],[13,5],[5,9]],[[11,1],[12,5],[6,9]],[[10,1],[11,5],[7,9]],[[9,1],[10,5],[8,9]],[[8,1],[9,5],[9,9]],[[8,2],[8,5],[10,9]],[[8,1],[7,5],[11,9]],[[9,1],[6,5],[12,9]],[[10,1],[5,5],[13,9]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"]]},{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,2,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,8,8,8,9,9,9,9,9,12,12,12,12,15,15,15,15,15,15,15,15,15,15],"positions":[[[1,1],[1,5],[1,9]],[[1,2],[2,5],[2,9]],[[1,3],[3,5],[3,9]],[[1,4],[4,5],[4,9]],[[1,5],[4,6],[4,8]],[[2,5],[4,7],[4,9]],[[3,5],[4,8],[5,9]],[[4,5],[4,7],[6,9]],[[5,5],[4,6],[7,9]],[[6,5],[4,5],[8,9]],[[7,5],[5,5],[9,9]],[[8,5],[6,5],[10,9]],[[9,5],[7,5],[11,9]],[[10,5],[8,5],[12,9]],[[11,5],[9,5],[13,9]],[[12,5],[10,5],[14,9]],[[13,5],[11,5],[15,9]],[[14,5],[12,5],[14,9]],[[15,5],[13,5],[13,9]],[[15,5],[14,5],[12,9]],[[14,5],[13,5],[11,9]],[[14,4],[14,5],[10,9]],[[14,5],[15,5],[9,9]],[[13,5],[14,5],[8,9]],[[12,5],[13,5],[8,8]],[[11,5],[12,5],[8,7]],[[10,5],[11,5],[8,6]],[[9,5],[10,5],[8,5]],[[10,5],[11,5],[9,5]],[[11,5],[12,5],[10,5]],[[11,4],[12,5],[11,5]],[[11,3],[11,5],[11,6]],[[11,2],[10,5],[11,5]],[[11,1],[9,5],[12,5]],[[10,1],[8,5],[13,5]],[[9,1],[7,5],[14,5]],[[8,1],[7,4],[15,5]],[[8,2],[7,3],[14,5]],[[8,3],[7,2],[14,4]],[[8,4],[8,2],[15,4]],[[8,5],[8,1],[15,3]],[[9,5],[9,1],[15,2]],[[10,5],[10,1],[15,1]],[[11,5],[11,1],[14,1]],[[12,5],[12,1],[14,2]],[[13,5],[13,1],[14,3]],[[14,5],[14,1],[14,4]],[[15,5],[15,1],[14,5]],[[15,6],[14,1],[13,5]],[[15,7],[13,1],[12,5]],[[15,8],[12,1],[11,5]],[[15,9],[11,1],[10,5]],[[14,9],[10,1],[9,5]],[[13,9],[9,1],[8,5]],[[12,9],[8,1],[7,5]],[[11,9],[8,2],[6,5]],[[10,9],[8,1],[5,5]],[[9,9],[9,1],[4,5]],[[8,9],[10,1],[4,6]],[[7,9],[11,1],[4,7]],[[6,9],[12,1],[4,8]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"]]}],"responses":["S"]},{"seed":31,"policy":"weighted","end":125,"removed":{"at":23,"kind":"pause","target":"R1","duration":15},"observed":13,"candidates":13824,"matching":18,"paths":9,"sign_counts":{"loss":10,"flat":0,"gain":8},"status":"ambiguous","calibration":{"worlds":18,"signs":[-1,1],"test":["R2","S","N"],"answers":{"S":{"worlds":12,"signs":[-1,1],"test":["R3","W","N"],"answers":{"W":{"worlds":4,"signs":[1]},"N":{"worlds":8,"signs":[-1]}}},"N":{"worlds":6,"signs":[-1,1],"test":["R1","E","W"],"answers":{"E":{"worlds":3,"signs":[-1,1]},"W":{"worlds":3,"signs":[1]}}}}},"resolvable":15,"witnesses":[{"id":7738,"orders":["WENS","SNEW","SNEW"],"points":10,"delta":-3},{"id":1905,"orders":["EWNS","SENW","SWNE"],"points":15,"delta":2}],"first_split":51,"layout":{"shelves":[[2,2],[2,3],[2,4],[2,6],[2,7],[2,8],[3,2],[3,3],[3,4],[3,6],[3,7],[3,8],[5,2],[5,3],[5,4],[5,6],[5,7],[5,8],[6,2],[6,3],[6,4],[6,6],[6,7],[6,8],[9,2],[9,3],[9,4],[9,6],[9,7],[9,8],[10,2],[10,3],[10,4],[10,6],[10,7],[10,8],[12,2],[12,3],[12,4],[12,6],[12,7],[12,8],[13,2],[13,3],[13,4],[13,6],[13,7],[13,8]],"bays":[[1,1],[1,5],[1,9]],"docks":[[15,1],[15,5],[15,9]],"gates":{"G1":[3,5],"G2":[9,5],"G3":[12,5]}},"factual":{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13],"positions":[[[1,1],[1,5],[1,9]],[[1,2],[2,5],[1,8]],[[1,3],[3,5],[1,7]],[[1,4],[4,5],[1,6]],[[1,5],[5,5],[1,6]],[[2,5],[6,5],[1,5]],[[3,5],[7,5],[2,5]],[[4,5],[8,5],[3,5]],[[5,5],[9,5],[4,5]],[[6,5],[10,5],[4,4]],[[7,5],[11,5],[4,3]],[[8,5],[11,4],[4,2]],[[9,5],[11,3],[4,3]],[[10,5],[11,2],[4,4]],[[11,5],[11,1],[4,5]],[[12,5],[12,1],[4,6]],[[13,5],[13,1],[4,7]],[[14,5],[14,1],[4,8]],[[15,5],[15,1],[4,9]],[[14,5],[14,1],[5,9]],[[13,5],[13,1],[6,9]],[[12,5],[12,1],[7,9]],[[11,5],[11,1],[8,9]],[[11,4],[10,1],[9,9]],[[11,4],[11,1],[10,9]],[[11,4],[11,2],[11,9]],[[11,4],[11,1],[12,9]],[[11,4],[12,1],[13,9]],[[11,4],[13,1],[14,9]],[[11,4],[14,1],[15,9]],[[11,4],[14,2],[14,9]],[[11,4],[14,3],[13,9]],[[11,4],[14,4],[12,9]],[[11,4],[14,5],[11,9]],[[11,4],[15,5],[10,9]],[[11,4],[14,5],[9,9]],[[11,4],[14,4],[8,9]],[[11,4],[14,5],[7,9]],[[11,4],[14,6],[6,9]],[[11,3],[14,7],[5,9]],[[11,4],[14,8],[4,9]],[[11,5],[14,9],[4,8]],[[10,5],[15,9],[4,7]],[[9,5],[15,8],[4,6]],[[8,5],[15,7],[4,7]],[[7,5],[15,6],[4,8]],[[6,5],[15,5],[4,9]],[[5,5],[14,5],[5,9]],[[4,5],[13,5],[6,9]],[[4,4],[12,5],[7,9]],[[4,5],[11,5],[8,9]],[[5,5],[10,5],[9,9]],[[6,5],[9,5],[10,9]],[[7,5],[8,5],[11,9]],[[8,5],[8,6],[12,9]],[[9,5],[8,7],[13,9]],[[10,5],[8,8],[14,9]],[[11,5],[8,9],[15,9]],[[11,4],[9,9],[14,9]],[[11,3],[10,9],[13,9]],[[11,2],[11,9],[12,9]],[[11,1],[12,9],[13,9]],[[12,1],[13,9],[14,9]],[[13,1],[14,9],[14,8]],[[14,1],[15,9],[14,7]],[[15,1],[15,9],[14,6]],[[15,2],[15,9],[14,5]],[[15,3],[15,9],[14,4]],[[15,4],[15,9],[14,3]],[[15,5],[15,9],[14,2]],[[14,5],[15,9],[14,1]],[[14,4],[15,9],[15,1]],[[14,3],[15,9],[14,1]],[[14,2],[15,9],[13,1]],[[14,1],[15,9],[12,1]],[[13,1],[15,9],[11,1]],[[12,1],[15,9],[10,1]],[[11,1],[14,9],[9,1]],[[10,1],[13,9],[8,1]],[[9,1],[12,9],[8,2]],[[8,1],[11,9],[8,3]],[[8,2],[10,9],[8,4]],[[8,3],[9,9],[8,5]],[[8,4],[8,9],[8,6]],[[8,5],[8,8],[7,6]],[[9,5],[8,9],[7,5]],[[10,5],[9,9],[8,5]],[[11,5],[10,9],[9,5]],[[12,5],[11,9],[10,5]],[[13,5],[12,9],[11,5]],[[14,5],[13,9],[12,5]],[[15,5],[14,9],[13,5]],[[15,5],[15,9],[14,5]],[[14,5],[15,8],[14,6]],[[13,5],[15,7],[14,5]],[[12,5],[15,6],[15,5]],[[11,5],[15,5],[14,5]],[[10,5],[14,5],[13,5]],[[9,5],[13,5],[12,5]],[[8,5],[12,5],[11,5]],[[8,4],[11,5],[10,5]],[[8,3],[10,5],[9,5]],[[8,2],[9,5],[8,5]],[[8,1],[8,5],[8,4]],[[9,1],[8,6],[8,5]],[[10,1],[8,7],[8,6]],[[11,1],[8,8],[8,7]],[[12,1],[8,9],[8,8]],[[13,1],[9,9],[8,9]],[[14,1],[10,9],[9,9]],[[15,1],[11,9],[10,9]],[[14,1],[11,8],[11,9]],[[13,1],[11,7],[12,9]],[[12,1],[11,6],[13,9]],[[11,1],[11,5],[14,9]],[[10,1],[10,5],[15,9]],[[9,1],[9,5],[14,9]],[[8,1],[8,5],[13,9]],[[7,1],[8,4],[12,9]],[[6,1],[8,3],[11,9]],[[5,1],[8,2],[10,9]],[[4,1],[8,3],[9,9]],[[4,2],[8,4],[8,9]],[[4,1],[8,5],[7,9]],[[5,1],[9,5],[6,9]],[[6,1],[10,5],[5,9]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]},"alternatives":[{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,5,5,5,6,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],"positions":[[[1,1],[1,5],[1,9]],[[1,2],[2,5],[1,8]],[[1,3],[3,5],[1,7]],[[1,4],[4,5],[1,6]],[[1,5],[5,5],[1,6]],[[2,5],[6,5],[1,5]],[[3,5],[7,5],[2,5]],[[4,5],[8,5],[3,5]],[[5,5],[9,5],[4,5]],[[6,5],[10,5],[4,4]],[[7,5],[11,5],[4,3]],[[8,5],[11,4],[4,2]],[[9,5],[11,3],[4,3]],[[10,5],[11,2],[4,4]],[[11,5],[11,1],[4,5]],[[12,5],[12,1],[4,6]],[[13,5],[13,1],[4,7]],[[14,5],[14,1],[4,8]],[[15,5],[15,1],[4,9]],[[14,5],[14,1],[5,9]],[[13,5],[13,1],[6,9]],[[12,5],[12,1],[7,9]],[[11,5],[11,1],[8,9]],[[11,4],[10,1],[9,9]],[[11,3],[9,1],[10,9]],[[11,2],[8,1],[11,9]],[[11,3],[8,2],[12,9]],[[11,4],[8,3],[13,9]],[[11,5],[8,4],[14,9]],[[12,5],[8,5],[15,9]],[[13,5],[9,5],[14,9]],[[14,5],[10,5],[13,9]],[[15,5],[11,5],[12,9]],[[14,5],[12,5],[11,9]],[[14,5],[13,5],[10,9]],[[13,5],[12,5],[9,9]],[[14,5],[13,5],[8,9]],[[14,4],[14,5],[7,9]],[[15,4],[15,5],[6,9]],[[15,5],[14,5],[5,9]],[[15,6],[13,5],[4,9]],[[15,7],[12,5],[4,8]],[[15,8],[11,5],[4,7]],[[15,9],[10,5],[4,6]],[[14,9],[9,5],[4,7]],[[13,9],[8,5],[4,8]],[[12,9],[7,5],[4,9]],[[11,9],[6,5],[5,9]],[[10,9],[5,5],[6,9]],[[9,9],[4,5],[7,9]],[[9,9],[4,4],[8,9]],[[8,9],[4,5],[8,8]],[[7,9],[5,5],[8,9]],[[8,9],[6,5],[9,9]],[[8,8],[7,5],[10,9]],[[8,7],[7,6],[11,9]],[[8,6],[7,7],[12,9]],[[8,7],[7,8],[13,9]],[[8,8],[7,9],[14,9]],[[8,8],[8,9],[15,9]],[[8,9],[9,9],[14,9]],[[9,9],[10,9],[13,9]],[[10,9],[11,9],[14,9]],[[11,9],[12,9],[14,8]],[[12,9],[13,9],[14,7]],[[11,9],[13,9],[14,6]],[[11,8],[13,9],[14,5]],[[11,7],[13,9],[14,4]],[[11,6],[13,9],[14,3]],[[11,5],[13,9],[14,2]],[[11,4],[13,9],[14,1]],[[11,3],[13,9],[15,1]],[[11,2],[13,9],[14,1]],[[11,1],[13,9],[13,1]],[[12,1],[13,9],[13,1]],[[11,1],[13,9],[12,1]],[[12,1],[13,9],[13,1]],[[13,1],[14,9],[14,1]],[[14,1],[14,8],[14,2]],[[15,1],[14,7],[14,3]],[[15,2],[14,6],[14,4]],[[15,3],[14,5],[14,4]],[[15,4],[15,5],[14,5]],[[15,5],[14,5],[13,5]],[[15,6],[13,5],[12,5]],[[15,7],[12,5],[11,5]],[[15,8],[11,5],[10,5]],[[15,9],[10,5],[9,5]],[[14,9],[9,5],[8,5]],[[13,9],[8,5],[8,4]],[[12,9],[8,4],[8,3]],[[11,9],[8,3],[8,2]],[[10,9],[8,2],[8,1]],[[9,9],[8,3],[9,1]],[[8,9],[8,4],[10,1]],[[8,8],[8,5],[11,1]],[[8,9],[9,5],[12,1]],[[9,9],[10,5],[13,1]],[[10,9],[11,5],[14,1]],[[11,9],[12,5],[15,1]],[[12,9],[13,5],[14,1]],[[13,9],[14,5],[13,1]],[[14,9],[15,5],[12,1]],[[15,9],[14,5],[11,1]],[[14,9],[13,5],[10,1]],[[13,9],[12,5],[9,1]],[[12,9],[11,5],[8,1]],[[11,9],[10,5],[7,1]],[[10,9],[9,5],[6,1]],[[9,9],[8,5],[5,1]],[[8,9],[8,4],[4,1]],[[7,9],[8,5],[4,2]],[[7,8],[8,6],[4,1]],[[7,7],[8,7],[5,1]],[[7,6],[8,8],[6,1]],[[8,6],[8,9],[7,1]],[[8,5],[9,9],[8,1]],[[9,5],[10,9],[9,1]],[[10,5],[11,9],[10,1]],[[11,5],[12,9],[11,1]],[[12,5],[13,9],[12,1]],[[13,5],[14,9],[13,1]],[[14,5],[15,9],[14,1]],[[15,5],[14,9],[15,1]],[[15,5],[13,9],[14,1]],[[15,5],[12,9],[13,1]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]},{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,5,5,5,6,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,12,12,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,14,14,14,14,14,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15],"positions":[[[1,1],[1,5],[1,9]],[[1,2],[2,5],[1,8]],[[1,3],[3,5],[1,7]],[[1,4],[4,5],[1,6]],[[1,5],[5,5],[1,6]],[[2,5],[6,5],[1,5]],[[3,5],[7,5],[2,5]],[[4,5],[8,5],[3,5]],[[5,5],[9,5],[4,5]],[[6,5],[10,5],[4,4]],[[7,5],[11,5],[4,3]],[[8,5],[11,4],[4,2]],[[9,5],[11,3],[4,3]],[[10,5],[11,2],[4,4]],[[11,5],[11,1],[4,5]],[[12,5],[12,1],[4,6]],[[13,5],[13,1],[4,7]],[[14,5],[14,1],[4,8]],[[15,5],[15,1],[4,9]],[[14,5],[14,1],[5,9]],[[13,5],[13,1],[6,9]],[[12,5],[12,1],[7,9]],[[11,5],[11,1],[8,9]],[[11,4],[10,1],[9,9]],[[11,3],[9,1],[10,9]],[[11,2],[8,1],[11,9]],[[11,3],[8,2],[12,9]],[[11,4],[8,3],[13,9]],[[11,5],[8,4],[14,9]],[[12,5],[8,5],[15,9]],[[13,5],[9,5],[14,9]],[[14,5],[10,5],[13,9]],[[15,5],[11,5],[12,9]],[[14,5],[12,5],[11,9]],[[14,5],[13,5],[10,9]],[[13,5],[12,5],[9,9]],[[14,5],[13,5],[8,9]],[[14,4],[14,5],[7,9]],[[15,4],[15,5],[6,9]],[[15,5],[14,5],[5,9]],[[15,6],[13,5],[4,9]],[[15,7],[12,5],[4,8]],[[15,8],[11,5],[4,7]],[[15,9],[10,5],[4,6]],[[14,9],[9,5],[4,7]],[[13,9],[8,5],[4,8]],[[12,9],[7,5],[4,9]],[[11,9],[6,5],[5,9]],[[10,9],[5,5],[6,9]],[[9,9],[4,5],[7,9]],[[9,9],[4,4],[8,9]],[[8,9],[4,5],[7,9]],[[8,8],[5,5],[8,9]],[[8,7],[6,5],[9,9]],[[8,6],[7,5],[10,9]],[[8,7],[7,6],[11,9]],[[8,8],[7,7],[12,9]],[[8,9],[7,8],[13,9]],[[9,9],[7,9],[14,9]],[[10,9],[8,9],[15,9]],[[11,9],[9,9],[14,9]],[[12,9],[10,9],[13,9]],[[13,9],[11,9],[14,9]],[[14,9],[12,9],[14,8]],[[15,9],[13,9],[14,7]],[[14,9],[13,9],[14,6]],[[14,8],[13,9],[14,5]],[[14,7],[13,9],[14,4]],[[14,6],[13,9],[14,3]],[[14,5],[13,9],[14,2]],[[14,4],[13,9],[14,1]],[[14,3],[13,9],[13,1]],[[14,2],[13,9],[12,1]],[[15,2],[13,9],[11,1]],[[15,1],[13,9],[10,1]],[[14,1],[13,9],[9,1]],[[13,1],[13,9],[8,1]],[[12,1],[14,9],[8,2]],[[11,1],[15,9],[8,3]],[[10,1],[15,8],[8,4]],[[9,1],[15,7],[8,5]],[[8,1],[15,6],[8,6]],[[8,2],[15,5],[7,6]],[[8,3],[14,5],[7,5]],[[8,4],[13,5],[8,5]],[[8,5],[12,5],[9,5]],[[8,6],[11,5],[10,5]],[[8,7],[11,6],[11,5]],[[8,8],[11,5],[12,5]],[[8,9],[10,5],[13,5]],[[9,9],[9,5],[14,5]],[[10,9],[8,5],[15,5]],[[11,9],[8,4],[14,5]],[[12,9],[8,3],[13,5]],[[13,9],[8,2],[12,5]],[[14,9],[8,1],[11,5]],[[15,9],[9,1],[10,5]],[[14,9],[10,1],[9,5]],[[13,9],[11,1],[8,5]],[[12,9],[12,1],[8,4]],[[11,9],[13,1],[8,3]],[[10,9],[14,1],[8,2]],[[9,9],[15,1],[8,3]],[[8,9],[14,1],[8,4]],[[8,8],[13,1],[8,5]],[[8,7],[12,1],[9,5]],[[8,6],[11,1],[10,5]],[[8,5],[10,1],[11,5]],[[8,4],[9,1],[12,5]],[[8,5],[8,1],[13,5]],[[9,5],[7,1],[14,5]],[[10,5],[6,1],[15,5]],[[11,5],[5,1],[14,5]],[[12,5],[4,1],[13,5]],[[13,5],[4,2],[14,5]],[[14,5],[4,1],[14,6]],[[15,5],[5,1],[14,5]],[[15,6],[6,1],[13,5]],[[15,7],[7,1],[12,5]],[[15,8],[8,1],[11,5]],[[15,9],[9,1],[10,5]],[[14,9],[10,1],[9,5]],[[13,9],[11,1],[8,5]],[[12,9],[12,1],[7,5]],[[11,9],[13,1],[6,5]],[[10,9],[14,1],[5,5]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]]}],"responses":["S","W"]},{"seed":20007,"policy":"weighted","end":60,"removed":{"at":23,"kind":"pause","target":"R3","duration":15},"observed":13,"candidates":13824,"matching":384,"paths":20,"sign_counts":{"loss":112,"flat":0,"gain":272},"status":"ambiguous","calibration":{"worlds":384,"signs":[-1,1],"test":["R3","E","N"],"answers":{"E":{"worlds":256,"signs":[-1,1],"test":["R2","W","N"],"answers":{"W":{"worlds":64,"signs":[-1,1]},"N":{"worlds":192,"signs":[1]}}},"N":{"worlds":128,"signs":[-1,1],"test":["R3","W","N"],"answers":{"W":{"worlds":64,"signs":[-1,1]},"N":{"worlds":64,"signs":[-1]}}}}},"resolvable":256,"witnesses":[{"id":1560,"orders":["EWSN","WNSE","ESWN"],"points":11,"delta":-2},{"id":1566,"orders":["EWSN","WNSE","SEWN"],"points":15,"delta":2}],"first_split":35,"layout":{"shelves":[[2,2],[2,3],[2,4],[2,6],[2,7],[2,8],[3,2],[3,3],[3,4],[3,6],[3,7],[3,8],[5,2],[5,3],[5,4],[5,6],[5,7],[5,8],[6,2],[6,3],[6,4],[6,6],[6,7],[6,8],[9,2],[9,3],[9,4],[9,6],[9,7],[9,8],[10,2],[10,3],[10,4],[10,6],[10,7],[10,8],[12,2],[12,3],[12,4],[12,6],[12,7],[12,8],[13,2],[13,3],[13,4],[13,6],[13,7],[13,8]],"bays":[[1,1],[1,5],[1,9]],"docks":[[15,1],[15,5],[15,9]],"gates":{"G1":[3,5],"G2":[9,5],"G3":[12,5]}},"factual":{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,9,10,13],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[4,2],[5,5],[5,9]],[[4,1],[6,5],[6,9]],[[5,1],[7,5],[7,9]],[[6,1],[7,4],[8,9]],[[7,1],[7,5],[9,9]],[[8,1],[8,5],[10,9]],[[9,1],[9,5],[9,9]],[[10,1],[10,5],[8,9]],[[11,1],[11,5],[7,9]],[[12,1],[12,5],[6,9]],[[13,1],[13,5],[5,9]],[[14,1],[14,5],[4,9]],[[15,1],[15,5],[4,8]],[[14,1],[14,5],[4,7]],[[13,1],[13,5],[4,6]],[[12,1],[12,5],[4,5]],[[11,1],[11,5],[5,5]],[[10,1],[11,6],[6,5]],[[9,1],[11,7],[7,5]],[[8,1],[11,8],[8,5]],[[7,1],[11,9],[8,5]],[[7,2],[12,9],[8,5]],[[7,3],[13,9],[8,5]],[[7,4],[14,9],[8,5]],[[7,5],[15,9],[8,5]],[[7,6],[14,9],[8,5]],[[8,6],[13,9],[8,5]],[[8,7],[12,9],[8,5]],[[8,8],[11,9],[8,5]],[[8,9],[10,9],[8,5]],[[9,9],[10,9],[8,5]],[[8,9],[9,9],[8,5]],[[9,9],[10,9],[8,5]],[[10,9],[11,9],[8,5]],[[11,9],[11,8],[8,5]],[[12,9],[11,7],[9,5]],[[13,9],[11,6],[10,5]],[[14,9],[11,6],[11,5]],[[15,9],[11,5],[12,5]],[[14,9],[10,5],[13,5]],[[13,9],[9,5],[14,5]],[[12,9],[8,5],[15,5]],[[11,9],[8,6],[14,5]],[[10,9],[8,5],[13,5]],[[9,9],[8,4],[12,5]],[[8,9],[8,3],[11,5]],[[8,8],[8,2],[11,6]],[[8,7],[8,1],[11,7]],[[8,6],[9,1],[11,8]],[[8,5],[10,1],[11,7]],[[9,5],[11,1],[11,6]],[[10,5],[12,1],[11,5]],[[11,5],[13,1],[12,5]],[[12,5],[14,1],[13,5]],[[13,5],[15,1],[14,5]],[[14,5],[14,1],[15,5]],[[15,5],[13,1],[15,6]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"]]},"alternatives":[{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,5,5,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[4,2],[5,5],[5,9]],[[4,1],[6,5],[6,9]],[[5,1],[7,5],[7,9]],[[6,1],[7,4],[8,9]],[[7,1],[7,5],[9,9]],[[8,1],[8,5],[10,9]],[[9,1],[9,5],[9,9]],[[10,1],[10,5],[8,9]],[[11,1],[11,5],[7,9]],[[12,1],[12,5],[6,9]],[[13,1],[13,5],[5,9]],[[14,1],[14,5],[4,9]],[[15,1],[15,5],[4,8]],[[14,1],[14,5],[4,7]],[[13,1],[13,5],[4,6]],[[12,1],[12,5],[4,5]],[[11,1],[11,5],[5,5]],[[10,1],[11,6],[6,5]],[[9,1],[11,7],[7,5]],[[8,1],[11,8],[8,5]],[[8,2],[11,9],[9,5]],[[8,3],[12,9],[10,5]],[[8,4],[13,9],[11,5]],[[8,5],[14,9],[12,5]],[[9,5],[15,9],[13,5]],[[10,5],[14,9],[14,5]],[[11,5],[13,9],[15,5]],[[12,5],[12,9],[14,5]],[[13,5],[11,9],[14,5]],[[12,5],[10,9],[13,5]],[[13,5],[9,9],[14,5]],[[14,5],[8,9],[15,5]],[[15,5],[8,8],[15,6]],[[15,6],[8,7],[14,6]],[[15,7],[8,6],[14,5]],[[15,8],[8,5],[13,5]],[[15,9],[9,5],[12,5]],[[14,9],[10,5],[11,5]],[[13,9],[11,5],[12,5]],[[12,9],[12,5],[13,5]],[[11,9],[13,5],[14,5]],[[11,8],[14,5],[15,5]],[[11,7],[15,5],[15,6]],[[11,6],[14,5],[14,6]],[[11,5],[13,5],[14,5]],[[12,5],[13,5],[14,5]],[[11,5],[12,5],[13,5]],[[12,5],[13,5],[14,5]],[[13,5],[14,5],[15,5]],[[14,5],[14,4],[15,5]],[[13,5],[14,4],[14,5]],[[13,5],[14,5],[15,5]],[[14,5],[14,4],[15,5]],[[13,5],[14,4],[14,5]],[[13,5],[14,5],[15,5]],[[14,5],[14,4],[15,5]],[[13,5],[14,4],[14,5]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"]]},{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,5,5,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,11,11,11,11,11,11,11,11,12,12,12,12,12,15,15],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[4,2],[5,5],[5,9]],[[4,1],[6,5],[6,9]],[[5,1],[7,5],[7,9]],[[6,1],[7,4],[8,9]],[[7,1],[7,5],[9,9]],[[8,1],[8,5],[10,9]],[[9,1],[9,5],[9,9]],[[10,1],[10,5],[8,9]],[[11,1],[11,5],[7,9]],[[12,1],[12,5],[6,9]],[[13,1],[13,5],[5,9]],[[14,1],[14,5],[4,9]],[[15,1],[15,5],[4,8]],[[14,1],[14,5],[4,7]],[[13,1],[13,5],[4,6]],[[12,1],[12,5],[4,5]],[[11,1],[11,5],[5,5]],[[10,1],[11,6],[6,5]],[[9,1],[11,7],[7,5]],[[8,1],[11,8],[8,5]],[[8,2],[11,9],[9,5]],[[8,3],[12,9],[10,5]],[[8,4],[13,9],[11,5]],[[8,5],[14,9],[12,5]],[[9,5],[15,9],[13,5]],[[10,5],[14,9],[14,5]],[[11,5],[13,9],[15,5]],[[12,5],[12,9],[14,5]],[[13,5],[11,9],[14,5]],[[12,5],[10,9],[13,5]],[[13,5],[9,9],[14,5]],[[14,5],[8,9],[14,6]],[[15,5],[8,8],[14,5]],[[15,6],[8,7],[13,5]],[[15,7],[8,6],[12,5]],[[15,8],[8,5],[11,5]],[[15,9],[9,5],[10,5]],[[14,9],[10,5],[11,5]],[[13,9],[11,5],[11,6]],[[12,9],[12,5],[11,5]],[[11,9],[13,5],[10,5]],[[11,8],[14,5],[9,5]],[[11,7],[15,5],[8,5]],[[11,6],[14,5],[8,6]],[[11,5],[13,5],[8,5]],[[12,5],[13,5],[9,5]],[[11,5],[12,5],[10,5]],[[12,5],[13,5],[11,5]],[[13,5],[14,5],[12,5]],[[14,5],[14,4],[13,5]],[[15,5],[14,3],[14,5]],[[15,6],[14,2],[15,5]],[[14,6],[14,1],[15,4]],[[14,5],[13,1],[15,3]],[[13,5],[12,1],[15,2]],[[12,5],[11,1],[15,1]],[[11,5],[10,1],[14,1]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"]]}],"responses":["E","N"]},{"seed":20310,"policy":"weighted","end":60,"removed":{"at":23,"kind":"pause","target":"R3","duration":15},"observed":15,"candidates":13824,"matching":120,"paths":8,"sign_counts":{"loss":0,"flat":46,"gain":74},"status":"ambiguous","calibration":{"worlds":120,"signs":[0,1],"test":["R3","E","N"],"answers":{"E":{"worlds":80,"signs":[0,1],"test":["R3","S","W"],"answers":{"S":{"worlds":30,"signs":[0]},"W":{"worlds":50,"signs":[1]}}},"N":{"worlds":40,"signs":[0,1],"test":["R1","S","N"],"answers":{"S":{"worlds":24,"signs":[1]},"N":{"worlds":16,"signs":[0]}}}}},"resolvable":120,"witnesses":[{"id":48,"orders":["ESWN","EWSN","ESWN"],"points":15,"delta":0},{"id":50,"orders":["ESWN","EWSN","EWSN"],"points":16,"delta":1}],"first_split":40,"layout":{"shelves":[[2,2],[2,3],[2,4],[2,6],[2,7],[2,8],[3,2],[3,3],[3,4],[3,6],[3,7],[3,8],[5,2],[5,3],[5,4],[5,6],[5,7],[5,8],[6,2],[6,3],[6,4],[6,6],[6,7],[6,8],[9,2],[9,3],[9,4],[9,6],[9,7],[9,8],[10,2],[10,3],[10,4],[10,6],[10,7],[10,8],[12,2],[12,3],[12,4],[12,6],[12,7],[12,8],[13,2],[13,3],[13,4],[13,6],[13,7],[13,8]],"bays":[[1,1],[1,5],[1,9]],"docks":[[15,1],[15,5],[15,9]],"gates":{"G1":[3,5],"G2":[9,5],"G3":[12,5]}},"factual":{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,13,13,13,13,13,13,13,14,14,15,15,15,15,15,15,15,15],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[5,1],[5,5],[5,9]],[[6,1],[6,5],[6,9]],[[7,1],[7,5],[7,9]],[[7,2],[7,4],[8,9]],[[8,2],[8,4],[9,9]],[[8,1],[8,5],[10,9]],[[9,1],[9,5],[11,9]],[[10,1],[10,5],[11,8]],[[11,1],[11,5],[11,9]],[[12,1],[12,5],[12,9]],[[13,1],[13,5],[13,9]],[[14,1],[14,5],[14,9]],[[15,1],[15,5],[15,9]],[[14,1],[15,6],[14,9]],[[13,1],[15,7],[13,9]],[[12,1],[15,8],[12,9]],[[11,1],[15,9],[11,9]],[[10,1],[14,9],[10,9]],[[9,1],[13,9],[9,9]],[[8,1],[12,9],[8,9]],[[8,2],[11,9],[8,9]],[[8,3],[12,9],[8,9]],[[8,4],[13,9],[8,9]],[[8,5],[14,9],[8,9]],[[8,6],[14,8],[8,9]],[[8,7],[14,7],[8,9]],[[8,8],[14,6],[8,9]],[[8,7],[15,6],[8,9]],[[8,6],[15,5],[8,9]],[[8,5],[14,5],[8,9]],[[9,5],[13,5],[8,9]],[[10,5],[12,5],[8,9]],[[11,5],[12,5],[8,9]],[[11,4],[11,5],[8,9]],[[11,3],[10,5],[8,9]],[[11,2],[9,5],[7,9]],[[11,1],[8,5],[8,9]],[[12,1],[7,5],[9,9]],[[13,1],[7,4],[10,9]],[[14,1],[8,4],[11,9]],[[15,1],[8,3],[11,8]],[[14,1],[8,2],[11,7]],[[13,1],[8,1],[11,6]],[[12,1],[9,1],[11,5]],[[11,1],[10,1],[12,5]],[[12,1],[11,1],[13,5]],[[13,1],[12,1],[14,5]],[[14,1],[13,1],[15,5]],[[15,1],[14,1],[14,5]],[[15,2],[15,1],[13,5]],[[14,2],[14,1],[12,5]],[[14,1],[15,1],[11,5]],[[13,1],[14,1],[11,6]],[[12,1],[14,2],[11,7]],[[11,1],[14,3],[11,8]],[[10,1],[14,4],[11,9]],[[9,1],[14,5],[12,9]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"]]},"alternatives":[{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,13,13,13,13,14,14,14,14,14,14,14,14,14,14,14,14,15,15,15,15,15,15,15],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[5,1],[5,5],[5,9]],[[6,1],[6,5],[6,9]],[[7,1],[7,5],[7,9]],[[7,2],[7,4],[8,9]],[[8,2],[8,4],[9,9]],[[8,1],[8,5],[10,9]],[[9,1],[9,5],[11,9]],[[10,1],[10,5],[11,8]],[[11,1],[11,5],[11,9]],[[12,1],[12,5],[12,9]],[[13,1],[13,5],[13,9]],[[14,1],[14,5],[14,9]],[[15,1],[15,5],[15,9]],[[14,1],[15,6],[14,9]],[[13,1],[15,7],[13,9]],[[12,1],[15,8],[12,9]],[[11,1],[15,9],[11,9]],[[10,1],[14,9],[10,9]],[[9,1],[13,9],[9,9]],[[8,1],[12,9],[8,9]],[[7,1],[11,9],[8,8]],[[6,1],[12,9],[8,7]],[[5,1],[13,9],[8,6]],[[4,1],[14,9],[8,5]],[[4,2],[14,8],[9,5]],[[4,3],[14,7],[10,5]],[[4,4],[14,6],[11,5]],[[4,5],[15,6],[12,5]],[[5,5],[15,5],[13,5]],[[6,5],[15,5],[14,5]],[[7,5],[14,5],[14,4]],[[8,5],[13,5],[15,4]],[[9,5],[12,5],[15,3]],[[10,5],[11,5],[15,2]],[[11,5],[12,5],[15,1]],[[12,5],[13,5],[14,1]],[[13,5],[14,5],[14,2]],[[14,5],[15,5],[14,3]],[[15,5],[15,6],[14,4]],[[15,5],[14,6],[14,5]],[[14,5],[14,6],[13,5]],[[13,5],[14,5],[12,5]],[[12,5],[13,5],[11,5]],[[11,5],[12,5],[11,6]],[[10,5],[12,5],[11,5]],[[9,5],[11,5],[11,6]],[[8,5],[10,5],[11,5]],[[7,5],[9,5],[12,5]],[[7,4],[8,5],[13,5]],[[8,4],[7,5],[14,5]],[[8,3],[6,5],[15,5]],[[8,2],[5,5],[14,5]],[[8,1],[4,5],[13,5]],[[9,1],[4,6],[12,5]],[[10,1],[4,7],[11,5]],[[11,1],[4,8],[10,5]],[[12,1],[4,9],[9,5]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"]]},{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,13,13,13,13,14,14,14,14,14,14,14,14,14,14,15,15,15,15,16,16,16,16,16],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[5,1],[5,5],[5,9]],[[6,1],[6,5],[6,9]],[[7,1],[7,5],[7,9]],[[7,2],[7,4],[8,9]],[[8,2],[8,4],[9,9]],[[8,1],[8,5],[10,9]],[[9,1],[9,5],[11,9]],[[10,1],[10,5],[11,8]],[[11,1],[11,5],[11,9]],[[12,1],[12,5],[12,9]],[[13,1],[13,5],[13,9]],[[14,1],[14,5],[14,9]],[[15,1],[15,5],[15,9]],[[14,1],[15,6],[14,9]],[[13,1],[15,7],[13,9]],[[12,1],[15,8],[12,9]],[[11,1],[15,9],[11,9]],[[10,1],[14,9],[10,9]],[[9,1],[13,9],[9,9]],[[8,1],[12,9],[8,9]],[[7,1],[11,9],[8,8]],[[6,1],[12,9],[8,7]],[[5,1],[13,9],[8,6]],[[4,1],[14,9],[8,5]],[[4,2],[14,8],[9,5]],[[4,3],[14,7],[10,5]],[[4,4],[14,6],[11,5]],[[4,5],[15,6],[12,5]],[[5,5],[15,5],[13,5]],[[6,5],[15,5],[14,5]],[[7,5],[14,5],[14,4]],[[8,5],[13,5],[15,4]],[[9,5],[12,5],[15,3]],[[10,5],[11,5],[15,2]],[[11,5],[12,5],[15,1]],[[12,5],[13,5],[14,1]],[[13,5],[14,5],[13,1]],[[14,5],[15,5],[12,1]],[[15,5],[15,6],[11,1]],[[14,5],[14,6],[10,1]],[[13,5],[14,5],[9,1]],[[12,5],[13,5],[8,1]],[[11,5],[12,5],[7,1]],[[11,6],[11,5],[7,2]],[[11,5],[10,5],[8,2]],[[12,5],[9,5],[8,1]],[[13,5],[8,5],[9,1]],[[14,5],[7,5],[10,1]],[[15,5],[6,5],[11,1]],[[14,5],[5,5],[12,1]],[[13,5],[4,5],[13,1]],[[12,5],[4,6],[14,1]],[[11,5],[4,7],[15,1]],[[11,6],[4,8],[14,1]],[[11,7],[4,9],[13,1]],[[11,8],[3,9],[12,1]],[[11,9],[2,9],[11,1]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"],["G1"]]}],"responses":["N","S"]},{"seed":20672,"policy":"weighted","end":60,"removed":{"at":23,"kind":"pause","target":"R1","duration":15},"observed":9,"candidates":13824,"matching":360,"paths":21,"sign_counts":{"loss":54,"flat":30,"gain":276},"status":"ambiguous","calibration":{"worlds":360,"signs":[-1,0,1],"test":["R3","E","N"],"answers":{"E":{"worlds":72,"signs":[-1,0,1],"test":["R1","W","N"],"answers":{"W":{"worlds":36,"signs":[-1,0]},"N":{"worlds":36,"signs":[-1,0,1]}}},"N":{"worlds":288,"signs":[-1,1],"test":["R1","W","N"],"answers":{"W":{"worlds":144,"signs":[-1,1]},"N":{"worlds":144,"signs":[1]}}}}},"resolvable":144,"witnesses":[{"id":3607,"orders":["SEWN","SEWN","SENW"],"points":6,"delta":-3},{"id":3610,"orders":["SEWN","SEWN","SNEW"],"points":13,"delta":4}],"first_split":30,"layout":{"shelves":[[2,2],[2,3],[2,4],[2,6],[2,7],[2,8],[3,2],[3,3],[3,4],[3,6],[3,7],[3,8],[5,2],[5,3],[5,4],[5,6],[5,7],[5,8],[6,2],[6,3],[6,4],[6,6],[6,7],[6,8],[9,2],[9,3],[9,4],[9,6],[9,7],[9,8],[10,2],[10,3],[10,4],[10,6],[10,7],[10,8],[12,2],[12,3],[12,4],[12,6],[12,7],[12,8],[13,2],[13,3],[13,4],[13,6],[13,7],[13,8]],"bays":[[1,1],[1,5],[1,9]],"docks":[[15,1],[15,5],[15,9]],"gates":{"G1":[3,5],"G2":[9,5],"G3":[12,5]}},"factual":{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,9,9,9,9,9,9,9,9,9,9],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[5,1],[4,4],[5,9]],[[6,1],[4,5],[6,9]],[[7,1],[4,6],[7,9]],[[8,1],[4,7],[8,9]],[[9,1],[4,8],[9,9]],[[10,1],[4,9],[10,9]],[[11,1],[5,9],[11,9]],[[11,2],[6,9],[12,9]],[[11,1],[7,9],[13,9]],[[12,1],[8,9],[14,9]],[[13,1],[9,9],[14,8]],[[14,1],[10,9],[14,7]],[[15,1],[11,9],[14,6]],[[14,1],[12,9],[14,7]],[[13,1],[13,9],[14,8]],[[12,1],[13,9],[14,9]],[[11,1],[14,9],[15,9]],[[11,2],[15,9],[15,8]],[[11,3],[14,9],[15,9]],[[11,4],[13,9],[14,9]],[[11,4],[12,9],[14,9]],[[11,4],[12,9],[14,8]],[[11,4],[12,9],[14,7]],[[11,4],[12,9],[14,6]],[[11,4],[12,9],[14,5]],[[11,4],[12,9],[14,4]],[[11,4],[12,9],[14,3]],[[11,4],[12,9],[14,2]],[[11,4],[12,9],[14,3]],[[11,4],[12,9],[14,4]],[[11,4],[12,9],[14,5]],[[11,4],[12,9],[15,5]],[[11,4],[12,9],[15,4]],[[11,4],[12,9],[15,3]],[[11,4],[12,9],[15,4]],[[11,5],[11,9],[15,5]],[[11,6],[11,8],[14,5]],[[11,7],[11,8],[13,5]],[[11,6],[11,7],[12,5]],[[11,7],[11,8],[11,5]],[[11,8],[11,9],[11,4]],[[11,9],[10,9],[11,3]],[[12,9],[9,9],[11,2]],[[13,9],[8,9],[11,1]],[[14,9],[7,9],[12,1]],[[15,9],[7,8],[13,1]],[[14,9],[7,7],[14,1]],[[13,9],[7,6],[15,1]],[[12,9],[7,5],[14,1]],[[11,9],[7,4],[13,1]],[[10,9],[7,3],[12,1]],[[9,9],[7,4],[11,1]],[[8,9],[7,5],[10,1]],[[7,9],[6,5],[9,1]],[[6,9],[5,5],[8,1]],[[5,9],[4,5],[8,2]],[[4,9],[4,4],[8,3]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G2"],["G2"],["G2"],["G2"],["G2"],["G2"],["G2"]]},"alternatives":[{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[5,1],[4,4],[5,9]],[[6,1],[4,5],[6,9]],[[7,1],[4,6],[7,9]],[[8,1],[4,7],[8,9]],[[9,1],[4,8],[9,9]],[[10,1],[4,9],[10,9]],[[11,1],[5,9],[11,9]],[[11,2],[6,9],[12,9]],[[11,1],[7,9],[13,9]],[[12,1],[8,9],[14,9]],[[13,1],[9,9],[14,8]],[[14,1],[10,9],[14,7]],[[15,1],[11,9],[14,6]],[[14,1],[12,9],[14,7]],[[13,1],[13,9],[14,8]],[[12,1],[13,9],[14,9]],[[11,1],[14,9],[15,9]],[[11,2],[15,9],[15,8]],[[11,3],[14,9],[15,9]],[[11,4],[13,9],[14,9]],[[11,5],[12,9],[13,9]],[[11,6],[11,9],[12,9]],[[11,7],[12,9],[13,9]],[[11,8],[13,9],[14,9]],[[11,9],[12,9],[13,9]],[[12,9],[13,9],[14,9]],[[13,9],[14,9],[15,9]],[[14,9],[14,8],[15,9]],[[13,9],[14,8],[14,9]],[[13,9],[14,9],[15,9]],[[14,9],[14,8],[15,9]],[[13,9],[14,8],[14,9]],[[13,9],[14,9],[15,9]],[[14,9],[15,9],[15,8]],[[15,9],[15,8],[15,7]],[[14,9],[14,8],[15,6]],[[13,9],[14,7],[15,5]],[[12,9],[14,6],[15,4]],[[11,9],[14,5],[15,3]],[[10,9],[13,5],[15,2]],[[9,9],[12,5],[14,2]],[[8,9],[11,5],[14,3]],[[7,9],[10,5],[14,4]],[[7,8],[9,5],[14,5]],[[7,7],[8,5],[15,5]],[[7,6],[7,5],[14,5]],[[7,5],[6,5],[13,5]],[[7,4],[5,5],[12,5]],[[7,3],[4,5],[11,5]],[[7,2],[3,5],[10,5]],[[7,3],[2,5],[9,5]],[[8,3],[1,5],[8,5]],[[8,2],[1,6],[8,4]],[[8,1],[1,7],[8,3]],[[9,1],[1,8],[8,2]],[[10,1],[1,7],[8,3]],[[11,1],[1,6],[8,4]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G2"],["G2"],["G2"],["G2"],["G2"],["G2"],["G2"]]},{"points":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,10,10,10,10,10,10,10,10,10,10,13],"positions":[[[1,1],[1,5],[1,9]],[[2,1],[2,5],[2,9]],[[3,1],[3,5],[3,9]],[[4,1],[4,5],[4,9]],[[5,1],[4,4],[5,9]],[[6,1],[4,5],[6,9]],[[7,1],[4,6],[7,9]],[[8,1],[4,7],[8,9]],[[9,1],[4,8],[9,9]],[[10,1],[4,9],[10,9]],[[11,1],[5,9],[11,9]],[[11,2],[6,9],[12,9]],[[11,1],[7,9],[13,9]],[[12,1],[8,9],[14,9]],[[13,1],[9,9],[14,8]],[[14,1],[10,9],[14,7]],[[15,1],[11,9],[14,6]],[[14,1],[12,9],[14,7]],[[13,1],[13,9],[14,8]],[[12,1],[13,9],[14,9]],[[11,1],[14,9],[15,9]],[[11,2],[15,9],[15,8]],[[11,3],[14,9],[15,9]],[[11,4],[13,9],[14,9]],[[11,5],[12,9],[13,9]],[[11,6],[11,9],[12,9]],[[11,7],[12,9],[13,9]],[[11,8],[13,9],[14,9]],[[11,9],[12,9],[13,9]],[[12,9],[13,9],[14,9]],[[13,9],[14,9],[14,8]],[[14,9],[15,9],[14,8]],[[15,9],[15,8],[14,9]],[[14,9],[15,9],[13,9]],[[14,8],[14,9],[12,9]],[[14,7],[13,9],[11,9]],[[14,6],[12,9],[11,8]],[[14,5],[11,9],[11,7]],[[14,4],[11,8],[11,6]],[[14,3],[11,7],[11,5]],[[14,2],[11,6],[11,4]],[[14,1],[11,6],[11,5]],[[13,1],[11,5],[12,5]],[[12,1],[11,4],[13,5]],[[11,1],[11,3],[14,5]],[[10,1],[11,2],[14,6]],[[9,1],[11,1],[14,7]],[[8,1],[12,1],[14,8]],[[8,2],[13,1],[14,9]],[[7,2],[14,1],[15,9]],[[7,3],[15,1],[14,9]],[[7,4],[14,1],[13,9]],[[7,5],[13,1],[12,9]],[[8,5],[12,1],[11,9]],[[9,5],[11,1],[10,9]],[[10,5],[10,1],[9,9]],[[11,5],[9,1],[8,9]],[[12,5],[8,1],[7,9]],[[13,5],[8,2],[6,9]],[[14,5],[8,3],[5,9]],[[15,5],[8,4],[4,9]]],"closed":[[],[],[],[],[],[],[],[],[],[],[],[],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],["G3"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],["G2"],["G2"],["G2"],["G2"],["G2"],["G2"],["G2"]]}],"responses":["N","W"]}]</script>
-<script>"use strict";
-const $ = (id) => document.getElementById(id);
-const presets = [
-  [8, 60],
-  [31, 125],
-  [20007, 60],
-  [20310, 60],
-  [20672, 60],
-];
-const choices = [
-  "One decisive test",
-  "Full shift",
-  "Two tests",
-  "A tie or a gain?",
-  "Inconclusive",
-  "Custom seed",
-];
-const cn = ["一次测试", "完整班次", "两次测试", "持平还是改善？", "证据仍不足", "自选种子"];
-const original = [...document.querySelectorAll("[data-zh]")].map((el) => [el, el.textContent]);
-const zhDefault = navigator.language.startsWith("zh");
-let zh = zhDefault,
-  d,
-  changed = true,
-  timer,
-  steps = 0;
-const tr = (en, z) => (zh ? z : en);
-const signed = (n) => (n > 0 ? "+" + n : String(n));
-const colors = ["#60e1c3", "#ffbf64", "#bca8ff"];
-const point = ([x, y]) => [30 + 40 * (x - 1), 29 + 40 * (y - 1)];
-const pos = ([x, y], shape) => `<g transform="translate(${x} ${y})">${shape}</g>`;
-const label = (word, color = "#b6c5d8", size = 14) =>
-  `<text y="5" fill="${color}" text-anchor="middle" font-family="Consolas,monospace" font-size="${size}" font-weight="bold">${word}</text>`;
-function floor() {
-  let html = '<rect x="10" y="9" width="600" height="360" fill="#1c354e" stroke="#49647e" rx="5"/>';
-  for (let i = 1; i < 15; i++) html += `<path d="M${10 + i * 40} 9v360" stroke="#2b445c"/>`;
-  for (let i = 1; i < 9; i++) html += `<path d="M10 ${9 + i * 40}h600" stroke="#2b445c"/>`;
-  for (const p of d.layout.shelves)
-    html += pos(
-      point(p),
-      `<rect x="-18" y="-15" width="36" height="35" rx="4" fill="#0f2134"/><rect x="-18" y="-18" width="36" height="34" rx="3" fill="#47617a" stroke="#67839c"/><path d="M-3 -18v34h6v-34" fill="#557088"/><path d="M-13 10h9" stroke="#9ab0c4" stroke-width="3"/>`,
-    );
-  for (const p of d.layout.docks)
-    html += pos(
-      point(p),
-      '<path d="M-12 -14h26v28h-26" stroke="#a5bdcf" fill="#3a5673" stroke-width="2"/>' + label("D"),
-    );
-  return html;
-}
-function drawMap(i, t) {
-  const side = i ? "right" : "left";
-  const scene = changed ? d.alternatives[i] : d.factual;
-  const w = d.witnesses[i];
-  let h = floor();
-  const focus = scene.positions[t];
-  for (const [k, xy] of Object.entries(d.layout.gates))
-    if (scene.closed[t].includes(k))
-      h += pos(
-        point(xy),
-        `<rect x="-16" y="-16" width="32" height="32" rx="4" fill="#713e38" stroke="#ff956c" stroke-width="2"/>${label("×", "#ffba91", 24)}`,
-      );
-  focus.forEach((xy, r) => {
-    const path = scene.positions
-      .slice(Math.max(t - 10, 0), t + 1)
-      .map((f) => point(f[r]).join(","))
-      .join(" ");
-    h += `<polyline points="${path}" fill="none" stroke="${colors[r]}" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 7"/>`;
-  });
-  focus.forEach((xy, r) => {
-    const other = d.alternatives[1 - i].positions[t][r];
-    const differs = changed && String(xy) !== String(other);
-    const stalled =
-      !changed &&
-      r === Number(d.removed.target[1]) - 1 &&
-      t >= d.removed.at &&
-      t < d.removed.at + d.removed.duration;
-    h += pos(
-      point(xy),
-      `${differs ? '<circle r="25" fill="#ffb45033" stroke="#ffba68" stroke-width="3"/>' : ""}<rect x="-16" y="-16" width="32" height="32" rx="9" fill="${colors[r]}" stroke="#0e2336" stroke-width="2"/>${label("R" + (r + 1), "#11273d", 17)}${stalled ? '<circle cx="12" cy="-12" r="9" fill="#ef5525"/><path d="M9 -16v8m6-8v8" stroke="white" stroke-width="3"/>' : ""}`,
-    );
-  });
-  $(side).innerHTML = h;
-  $(side + "Name").textContent = `${tr("Twin", "模型")} ${i ? "B" : "A"}  ·  #${w.id}`;
-  const delta = changed ? w.delta : 0;
-  $(side + "Score").style.color = delta > 0 ? "#7bead1" : delta < 0 ? "#ffad91" : "#d9e7f3";
-  $(side + "Score").textContent =
-    `T${d.end}　${changed ? w.points : d.observed} ${tr("pts", "分")}  (${signed(delta)})`;
-  $(side + "Rules").innerHTML = w.orders
-    .map(
-      (str, j) =>
-        `<span>R${j + 1}  ${str === d.witnesses[1 - i].orders[j] ? str : `<b>${str}</b>`}</span>`,
-    )
-    .join("");
-}
-function render() {
-  const t = Number($("time").value);
-  $("history").classList.toggle("active", !changed);
-  $("change").classList.toggle("active", changed);
-  $("tick").textContent = `T${t} / ${d.end}`;
-  $("proof").textContent = tr(
-    `Both match all ${d.end + 1} observed frames`,
-    `两套规则均匹配全部 ${d.end + 1} 帧历史`,
-  );
-  $("jump").textContent = d.first_split
-    ? tr(`First split · T${d.first_split} ↗`, `首处分歧 · T${d.first_split} ↗`)
-    : tr("Jump to end", "跳至末帧");
-  [0, 1].forEach((i) => drawMap(i, t));
-  const paused = d.removed.target;
-  const different = d.alternatives[0].positions[t].flatMap((xy, i) =>
-    String(xy) !== String(d.alternatives[1].positions[t][i]) ? ["R" + (i + 1)] : [],
-  );
-  let info = tr("Identical positions at this tick.", "当前帧三台机器人的位置一致。");
-  if (!changed)
-    info = tr(
-      `Recorded: ${paused} pauses at T${d.removed.at} for ${d.removed.duration} ticks. Both controllers reproduce this log.`,
-      `原记录中，${paused} 从 T${d.removed.at} 起停机 ${d.removed.duration} 步。两套规则都精确复现了这份日志。`,
-    );
-  else if (different.length)
-    info = tr(
-      `Different positions: ${different.join(", ")}. The rings mark the divergence.`,
-      `出现位置差异的机器人为 ${different.join("、")}。圆环标出了分歧。`,
-    );
-  const points = (changed ? d.alternatives : [d.factual, d.factual]).map((x) => x.points[t]);
-  $("explanation").textContent =
-    info +
-    tr(
-      `  Current score · A ${points[0]} / B ${points[1]}. Headers show end scores.`,
-      ` 当前积分 A ${points[0]} / B ${points[1]}。上方显示期末积分。`,
-    );
-}
-function showProbe() {
-  let node = d.calibration,
-    trail = [];
-  for (let i = 0; i < steps; i++) {
-    const answer = d.responses[i];
-    trail.push(`${node.test[0]} → ${answer}`);
-    node = node.answers[answer];
-  }
-  const r = node.signs.length === 1;
-  const btn = $("probe");
-  btn.disabled = !node.test;
-  const name = tr(["lower", "unchanged", "higher"], ["下降", "不变", "上升"]);
-  if (node.test) {
-    const [bot, a, b] = node.test;
-    $("prompt").textContent = tr(
-      `Test ${bot} · ${a} or ${b} on a tie?`,
-      `测试 ${bot} · 同等代价时选 ${a} 还是 ${b}？`,
-    );
-    btn.textContent = tr("Run simulated test", "执行模拟测试");
-  } else {
-    $("prompt").textContent = r
-      ? tr(
-          `All remaining rules agree · ${name[node.signs[0] + 1]}`,
-          `剩余规则判断一致 · 得分${name[node.signs[0] + 1]}`,
-        )
-      : tr("Abstain · the evidence still conflicts", "暂不下结论 · 仍有分歧");
-    btn.textContent = r ? tr("Sign resolved", "方向已确定") : tr("Budget spent", "次数用尽");
-  }
-  $("answers").textContent =
-    (trail.length ? trail.join("  /  ") + "  ·  " : "") +
-    tr(
-      `${node.worlds} candidates left. ${steps} of 2 tests used.`,
-      `剩余 ${node.worlds} 套规则。已用 ${steps} / 2 次测试。`,
-    );
-}
-function translate() {
-  document.documentElement.lang = zh ? "zh-CN" : "en";
-  $("lang").textContent = zh ? "English" : "中文";
-  for (const [el, english] of original) el.textContent = tr(english, el.dataset.zh);
-  const previous = $("cases").selectedIndex;
-  $("cases").replaceChildren();
-  for (const [i, name] of tr(choices, cn).entries()) {
-    if (window.snapshots && i === 5) continue;
-    $("cases").add(new Option(`${name}${i < 5 ? "  ·  " + presets[i][0] : ""}`, String(i)));
-  }
-  $("cases").selectedIndex = Math.max(previous, 0);
-  if (!d) return;
-  $("eyebrow").textContent = `WEIGHTED   /   SEED ${d.seed}   /   T0 – T${d.end}`;
-  const { gain, loss, flat } = d.sign_counts;
-  $("title").textContent =
-    gain && loss
-      ? tr("Same log. Opposite verdicts.", "同一份日志，相反的结论。")
-      : d.status === "ambiguous"
-        ? tr("Same log. Different verdicts.", "同一份日志，不同的判断。")
-        : tr("The log settles the direction.", "这份日志足以判断方向。");
-  $("question").textContent = tr(
-    `The fleet earned ${d.observed} points. Would preventing ${d.removed.target}’s T${d.removed.at} pause have helped?`,
-    `车队原本得了 ${d.observed} 分。若避免 ${d.removed.target} 在 T${d.removed.at} 的停机，会更好吗？`,
-  );
-  $("numbers").innerHTML = [
-    [d.candidates, tr("Prior profiles", "初始规则")],
-    [d.matching, tr("Match the log", "匹配历史")],
-    [d.paths, tr("Distinct replays", "反事实轨迹")],
-  ]
-    .map(([num, title]) => `<span><strong>${num.toLocaleString("en")}</strong>${title}</span>`)
-    .join("");
-  $("distribution").innerHTML = [loss, flat, gain]
-    .map(
-      (n, i) =>
-        `<i style="width:${(100 * n) / d.matching}%;background:${["#dc653d", "#bac6d3", "#198778"][i]}"></i>`,
-    )
-    .join("");
-  $("legend").innerHTML = [loss, flat, gain]
-    .map(
-      (n, i) => `<span>${tr(["Loss", "No change", "Gain"], ["下降", "持平", "改善"])[i]} · ${n}</span>`,
-    )
-    .join("");
-  $("meaning").textContent = tr(
-    "Counts are feasible rule profiles, not real-world odds. One matching replay cannot rule out the others.",
-    "数量表示与记录相容的规则组合，不能直接当作现实概率。复现一条轨迹无法排除其他解释。",
-  );
-  $("notes").innerHTML = tr(
-    `<p>Each robot has a fixed preference when equally short moves tie. NESW means north, east, south, west. Three robots and four directions give 24³ possible profiles. Every profile has the same planner. Only local tie order varies.</p><p>The displayed examples attain the minimum and maximum scores among compatible profiles. Dotted lines show the past ten moves. Ordinary orders earn one point on time and rush orders earn three. A pause can change later assignments. This does not imply downtime is desirable.</p><p>Tests read noiseless synthetic preferences. The agent seeks unanimous direction within two tests, assuming a uniform prior. It cannot identify every possible real controller. The dashboard shows fixed-profile runs. Version changes require a separate audit.</p>`,
-    `<p>每台机器人遇到等价动作时有固定选择顺序。NESW 表示北、东、南、西。三台车共有 24³ 种组合。所有组合共享相同的调度器，仅底层平局顺序不同。</p><p>画面选取与历史相容的最低分和最高分实例。虚线显示过去十步。普通单按时得 1 分，急单按时得 3 分。停机会改变后续派单，个例不能作为主动停机的建议。</p><p>Agent 在均匀先验下选择最多两次无噪声的模拟比较，目标是让剩余规则对得分方向一致。只在假设范围内成立。演示使用固定规则，版本变化需要单独审计。</p>`,
-  );
-  showProbe();
-  render();
-}
-function stop() {
-  clearInterval(timer);
-  timer = null;
-  $("play").textContent = "▶";
-}
-async function load() {
-  stop();
-  $("error").textContent = "";
-  $("cases").disabled = true;
-  const i = $("cases").selectedIndex;
-  $("custom").hidden = i !== 5;
-  const [seed, end] = presets[i] ?? [Number($("seed").value), Number($("end").value)];
-  try {
-    if (window.snapshots) d = window.snapshots[i];
-    else {
-      const response = await fetch("/api", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "twins", seed, end }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw Error(data.error);
-      d = data;
+<dialog id="guide"><div class="row"><h2>如何使用 Field Lab</h2><button class="close">关闭 ×</button></div>
+<h3>01　选择数据</h3><p>在本机直接点「运行 UTIAS 实测」，或选择一个或多个 CSV。先把坐标转换到同一平面，时间统一到同一个起点。不要将里程计速度或经纬度直接当作平面坐标。默认秒、米，首行是列名。</p>
+<pre>time,robot_id,x,y
+0,A,-1,0
+0,B,0,-1
+0.2,A,1,0
+0.2,B,0,1</pre>
+<button class="link template">下载教学 CSV ↓</button>
+<h3>02　读取实测数据</h3><p>本机实测包来自 <a href="https://asrl.utias.utoronto.ca/datasets/mrclam/" target="_blank" rel="noreferrer">多伦多大学 UTIAS</a> 的 MR.CLAM Dataset 1，使用 <a href="https://github.com/1988kramer/UTIAS-practice/tree/ed9ec8192b803c90aa0335b6c77850f17e5e8f4c/MRCLAM_Dataset1" target="_blank" rel="noreferrer">镜像中的五份定位文件</a>。在新电脑上可直接多选 Robot1_Groundtruth.dat 到 Robot5_Groundtruth.dat，或在仓库目录运行下面的命令，再打开 docs/twin-lab.html。</p>
+<pre>python -m bench.field_data --download</pre>
+<p>Leung, Halpern, Barfoot &amp; Liu (2011). The UTIAS Multi-Robot Cooperative Localization and Mapping Dataset. IJRR 30(8), 969–974.</p>
+<h3>03　复核结论</h3><p>先看最近时刻，点击机器人对和探测记录回放证据。默认 0.5 m 仅为研究筛查线。±100 ms 是压力测试假设，并非测得的时间误差。选择「时差改变结论」复现 R1 与 R3 的分歧，再把时差改为 0 重跑。选择「预算不足会怎样？」查看 R2 与 R3，把探测预算从 1 增到 9 比较。</p>
+<p>「全域命中」表示每个允许时差下至少有一次接近，可能发生在不同时刻。「全域未达」只覆盖可用区间。「时差敏感」表示发现了相反的证据。「待补证」意味着界限仍跨越阈值。「无交集」表示没有能够连续比较的时段。</p>
+<h3>04　带走证据</h3><p>JSON 保存参数、输入哈希、零时差的前 2,000 个事件和每次探测命中的原始行。片段 CSV 保留当前两车前后 10 秒内的原始采样，时间换算为同一原点下的秒数。若要复现整个实验，请保留输入文件。刷新会清空分析。</p>
+</dialog>
+<dialog id="importer"><div class="row"><h2>导入轨迹</h2><button class="close">关闭 ×</button></div>
+<p>至少两台机器人、每台至少两个不同时间点。CSV 使用 UTF-8 和英文逗号，或直接导入多份 UTIAS Groundtruth.dat。文件仅在本地解析。</p>
+<div id="drop"><button class="pick">选择文件</button><p id="selected">或将文件拖入这里</p></div>
+<form id="mapping"><div class="row"><label>CSV 时间<select id="timeUnit"><option value="s">秒</option><option value="ms">毫秒</option></select></label><label>CSV 坐标<select id="lengthUnit"><option value="m">米</option><option value="cm">厘米</option><option value="mm">毫米</option></select></label></div>
+<p>CSV 列名可留空自动识别，DAT 固定使用秒、米。</p>
+<div class="fields"><label>时间<input id="ctime" placeholder="time / timestamp"></label><label>机器人编号<input id="cid" placeholder="robot_id / id"></label><label>横坐标<input id="cx" placeholder="x"></label><label>纵坐标<input id="cy" placeholder="y"></label></div>
+<p>最多 32 个文件、64 MiB、60 万行、24 台机器人。请先确认所有轨迹共享坐标系与时基。</p>
+<button class="primary full" id="submitFiles" disabled>按当前审计条件运行 →</button></form>
+</dialog>
+<script>/* A single, dependency-free engine for the browser worker and Node CLI. */
+function fieldEngine() {
+  "use strict";
+  const fail = (msg) => {
+    throw new Error(msg);
+  };
+  const defaults = {
+    radius: 0.5,
+    skew: 100,
+    gap: 0.2,
+    error: 0,
+    budget: 9,
+    timeUnit: "s",
+    lengthUnit: "m",
+  };
+  const maxBytes = 64 * 1024 ** 2;
+  function config(options = {}) {
+    const o = { ...defaults, ...options };
+    for (const [key, min, max] of [
+      ["radius", 0.001, 1e4],
+      ["skew", 0, 10000],
+      ["gap", 0.001, 3600],
+      ["error", 0, 1e3],
+      ["budget", 1, 65],
+    ]) {
+      if (!Number.isFinite(o[key]) || o[key] < min || o[key] > max)
+        fail(key + " 超出范围 " + min + " – " + max);
     }
-    steps = 0;
-    changed = true;
-    $("time").max = d.end;
-    $("time").value = d.first_split ?? d.end;
-    translate();
-  } catch (e) {
-    $("error").textContent = e.message;
-  } finally {
-    $("cases").disabled = false;
+    if (
+      !Number.isInteger(o.budget) ||
+      !["s", "ms"].includes(o.timeUnit) ||
+      !["m", "cm", "mm"].includes(o.lengthUnit)
+    )
+      fail("请检查预算和单位");
+    return o;
   }
+  function number(s, where) {
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s) || !Number.isFinite(Number(s)))
+      fail(where + " 需要有效数字");
+    return Number(s);
+  }
+  function columns(line, where) {
+    const out = [];
+    let quoted = false,
+      end = false,
+      cell = "";
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (quoted && c === '"' && line[i + 1] === '"') {
+        cell += c;
+        i++;
+      } else if (quoted && c === '"') {
+        quoted = false;
+        end = true;
+      } else if (!quoted && c === ",") {
+        out.push(cell.trim());
+        cell = "";
+        end = false;
+      } else if (!quoted && c === '"' && !cell && !end) quoted = true;
+      else if (!quoted && (c === '"' || (end && c.trim()))) fail(where + " CSV 引号错误");
+      else cell += c;
+    }
+    if (quoted) fail(where + " 不支持跨行引号");
+    out.push(cell.trim());
+    return out;
+  }
+  function read(files, options) {
+    const opts = config(options);
+    if (!files.length || files.length > 32 || files.reduce((n, f) => n + f.text.length, 0) > maxBytes)
+      fail("请选择 1–32 个文件，总计不超过 64 MiB");
+    const robots = new Map();
+    let count = 0,
+      origin = Infinity,
+      duplicates = 0,
+      unordered = 0;
+    for (const [file, f] of files.entries()) {
+      const name = f.name;
+      const dat = /^Robot(\d+)_Groundtruth\.dat$/i.exec(name);
+      if (!dat && !/\.csv$/i.test(name)) fail("仅支持带表头的 .csv 或 RobotN_Groundtruth.dat");
+      let header,
+        index,
+        records = 0;
+      const lines = f.text.replace(/^\uFEFF/, "").split(/\r\n?|\n/);
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line || line.startsWith("#")) continue;
+        const where = name + " 第 " + (i + 1) + " 行";
+        const fields = dat ? line.split(/\s+/) : columns(line, where);
+        if (!dat && !header) {
+          header = fields.map((k) => k.toLowerCase());
+          index = [
+            ["time", "t", "timestamp", "time_s", "时间"],
+            ["robot_id", "robot", "id", "机器人"],
+            ["x", "x_m", "pos_x"],
+            ["y", "y_m", "pos_y"],
+          ].map((aliases, k) => {
+            const custom = opts.columns?.[k]?.trim().toLowerCase();
+            const hits = header.flatMap((v, j) =>
+              (custom ? custom === v : aliases.includes(v)) ? [j] : [],
+            );
+            if (hits.length !== 1)
+              fail(where + " 缺少或重复列 " + (custom || aliases[0]) + "，请检查列映射");
+            return hits[0];
+          });
+          if (new Set(index).size !== 4) fail("四列必须分别指定");
+          continue;
+        }
+        if (fields.length !== (dat ? 4 : header.length)) fail(where + " 列数错误");
+        const [time, id, x, y] = dat
+          ? [fields[0], "R" + dat[1], fields[1], fields[2]]
+          : index.map((j) => fields[j]);
+        if (!id || id.length > 64 || /[\x00-\x1f\uFFFD]/.test(id)) fail(where + " 无效机器人编号");
+        const t = number(time, where) / (dat || opts.timeUnit === "s" ? 1 : 1000);
+        const scale = dat ? 1 : { m: 1, cm: 0.01, mm: 0.001 }[opts.lengthUnit];
+        const p = { t, x: number(x, where) * scale, y: number(y, where) * scale, file, line: i + 1 };
+        if (Math.abs(t) > 1e10 || Math.max(Math.abs(p.x), Math.abs(p.y)) > 1e7)
+          fail(where + " 数值过大，请检查时间和距离单位");
+        origin = Math.min(origin, t);
+        if (!robots.has(id)) robots.set(id, []);
+        if (robots.size > 24 || ++count > 600000) fail("上限为 24 台机器人和 600,000 条记录");
+        const rows = robots.get(id);
+        if (rows.length && rows.at(-1).t > t) unordered++;
+        rows.push(p);
+        records++;
+      }
+      if (!records) fail(name + " 没有可用记录");
+    }
+    if (robots.size < 2) fail("至少需要两台共用时钟和坐标系的机器人");
+    const tracks = [];
+    for (const [id, all] of [...robots].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+      const rows = [];
+      let speed = 0,
+        gaps = 0,
+        start = 0;
+      const spans = [];
+      for (const p of all.sort((a, b) => a.t - b.t)) {
+        p.t -= origin;
+        const last = rows.at(-1);
+        if (last) {
+          const dt = p.t - last.t;
+          if (dt === 0) {
+            if (last.x !== p.x || last.y !== p.y)
+              fail(
+                id + " 在同一时间有不同位置，请检查 " + files[p.file].name + " 第 " + p.line + " 行",
+              );
+            duplicates++;
+            continue;
+          }
+          if (dt < 1e-6) fail(id + " 时间分辨率需至少 1 微秒");
+          if (dt > opts.gap + clockTolerance(origin)) {
+            if (rows.length - 1 > start) spans.push([rows[start].t, last.t]);
+            start = rows.length;
+            gaps++;
+          } else speed = Math.max(speed, Math.hypot(p.x - last.x, p.y - last.y) / dt);
+        }
+        rows.push(p);
+      }
+      if (rows.length < 2) fail(id + " 至少需要两个不同时间点");
+      if (rows.length - 1 > start) spans.push([rows[start].t, rows.at(-1).t]);
+      tracks.push({ id, rows, speed, gaps, spans });
+    }
+    if ((tracks.length - 1) * count * opts.budget > 130000000)
+      fail("计算预算过大，请缩短日志或降低单对探测次数");
+    return {
+      tracks,
+      meta: {
+        origin,
+        count,
+        duplicates,
+        unordered,
+        files: files.map(({ name, sha256 }) => ({ name, sha256 })),
+        robots: tracks.map((a) => ({
+          id: a.id,
+          count: a.rows.length,
+          gaps: a.gaps,
+          start: a.rows[0].t,
+          end: a.rows.at(-1).t,
+          maxSpeed: a.speed,
+        })),
+      },
+    };
+  }
+  // For any allowed skew, both interpolation queries stay in the same uninterrupted spans.
+  function clockTolerance(origin) {
+    return Math.max(1e-9, 2 * Number.EPSILON * Math.abs(origin));
+  }
+  function overlap(a, b, skew) {
+    const spans = [];
+    let i = 0,
+      j = 0;
+    while (i < a.spans.length && j < b.spans.length) {
+      const [l, r] = a.spans[i],
+        [u, v] = b.spans[j];
+      const start = Math.max(l, u) + skew / 2,
+        end = Math.min(r, v) - skew / 2;
+      if (end - start > 1e-9) spans.push([start, end]);
+      if (r <= v) i++;
+      else j++;
+    }
+    return spans;
+  }
+  function point(rows, i, t) {
+    const p = rows[i],
+      q = rows[i + 1],
+      k = (t - p.t) / (q.t - p.t);
+    return { x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k };
+  }
+  function locate(rows, t) {
+    let lo = 0,
+      hi = rows.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (rows[mid].t <= t) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  }
+  function evidence(track, t) {
+    const i = locate(track.rows, t);
+    return { id: track.id, t, ...point(track.rows, i, t), bracket: track.rows.slice(i, i + 2) };
+  }
+  // Merge the shifted breakpoints. On each segment minimise |r + k v|^2 exactly.
+  function scan(a, b, spans, delta, radius, details = false) {
+    const ar = a.rows,
+      br = b.rows,
+      h = delta / 2;
+    let i = 0,
+      j = 0,
+      best = Infinity,
+      time,
+      episodes = 0,
+      last = null;
+    const events = [];
+    for (const [start, end] of spans) {
+      last = null;
+      let t = start;
+      while (t < end) {
+        while (i < ar.length - 2 && ar[i + 1].t + h <= t) i++;
+        while (j < br.length - 2 && br[j + 1].t - h <= t) j++;
+        const s = Math.min(end, ar[i + 1].t + h, br[j + 1].t - h);
+        if (s <= t) {
+          if (end - t < 1e-8) break;
+          fail("时间精度不足，请检查日志");
+        }
+        const p = point(ar, i, t - h),
+          q = point(br, j, t + h),
+          u = point(ar, i, s - h),
+          v = point(br, j, s + h);
+        const x = p.x - q.x,
+          y = p.y - q.y,
+          dx = u.x - v.x - x,
+          dy = u.y - v.y - y;
+        const len = dx * dx + dy * dy;
+        const k = len ? -(x * dx + y * dy) / len : 0;
+        const z = Math.max(0, Math.min(k, 1));
+        const min2 = (x + z * dx) ** 2 + (y + z * dy) ** 2;
+        const when = t + (s - t) * z;
+        if (min2 < best) {
+          best = min2;
+          time = when;
+        }
+        if (details && min2 <= radius * radius) {
+          const base = (x + k * dx) ** 2 + (y + k * dy) ** 2;
+          const half = len ? Math.sqrt(Math.max(0, (radius * radius - base) / len)) : 1;
+          const left = t + Math.max(0, k - half) * (s - t),
+            right = t + Math.min(1, k + half) * (s - t);
+          if (last && left <= last.end + 1e-9) {
+            last.end = right;
+            if (min2 < last.min ** 2) {
+              last.min = Math.sqrt(min2);
+              last.time = when;
+            }
+          } else {
+            last = { start: left, end: right, min: Math.sqrt(min2), time: when };
+            episodes++;
+            if (events.length < 2000) events.push(last);
+          }
+        }
+        t = s;
+      }
+    }
+    return {
+      delta,
+      min: Math.sqrt(best),
+      time,
+      witness: [evidence(a, time - h), evidence(b, time + h)],
+      ...(details ? { episodes, events } : {}),
+    };
+  }
+  // Lipschitz cones enclose every untested offset. Bisect the least resolved cell.
+  function bound(samples, skew, L) {
+    const sorted = [...samples].sort((a, b) => a.delta - b.delta);
+    let lower = Infinity,
+      upper = 0;
+    const cells = [];
+    for (let i = 0; i <= sorted.length; i++) {
+      const a = sorted[i - 1],
+        b = sorted[i],
+        left = a?.delta ?? -skew,
+        right = b?.delta ?? skew;
+      const width = right - left,
+        mid = a && b ? (a.min + b.min) / 2 : (a || b).min;
+      const slack = (L * width) / (a && b ? 2 : 1);
+      const lo = Math.max(0, mid - slack),
+        hi = mid + slack;
+      lower = Math.min(lower, lo);
+      upper = Math.max(upper, hi);
+      if (width > 1e-12) cells.push({ lo, hi, next: a && b ? (left + right) / 2 : a ? right : left });
+    }
+    return { lower, upper, cells };
+  }
+  function inspect(a, b, o, policy = "adaptive") {
+    const skew = o.skew / 1000;
+    const spans = overlap(a, b, skew);
+    const covered = spans.reduce((n, [l, r]) => n + r - l, 0);
+    const duration = Math.max(
+      0,
+      Math.min(a.rows.at(-1).t, b.rows.at(-1).t) - Math.max(a.rows[0].t, b.rows[0].t),
+    );
+    const L = (a.speed + b.speed) / 2;
+    const pair = {
+      ids: [a.id, b.id],
+      covered,
+      duration,
+      L,
+      probes: [],
+      status: "missing",
+      windows: spans.length,
+    };
+    if (!covered) return pair;
+    let delta = 0;
+    const margin = 2 * o.error;
+    for (let n = 0; n < o.budget; n++) {
+      const sample = scan(a, b, spans, delta, o.radius, n === 0);
+      pair.probes.push(sample);
+      const { lower, upper, cells } = bound(pair.probes, skew, L);
+      pair.lower = Math.max(0, lower - margin);
+      pair.upper = upper + margin;
+      const hit = pair.probes.some((p) => p.min + margin <= o.radius);
+      const clear = pair.probes.some((p) => p.min - margin > o.radius);
+      pair.status =
+        pair.upper <= o.radius
+          ? "inside"
+          : pair.lower > o.radius
+            ? "outside"
+            : hit && clear
+              ? "flip"
+              : "unknown";
+      sample.after = { lower: pair.lower, upper: pair.upper, status: pair.status };
+      if (!cells.length || !L || pair.status !== "unknown") break;
+      if (policy === "uniform") {
+        // Fixed nested order 0, -s, +s, -s/2, +s/2, ...
+        const depth = Math.floor(Math.log2(Math.max(1, n)));
+        delta = n === 0 ? -skew : n === 1 ? skew : skew * ((2 * (n - 2 ** depth) + 1) / 2 ** depth - 1);
+      } else {
+        const priority = (c) => (hit ? c.hi : -c.lo);
+        delta = cells.sort((a, b) => priority(b) - priority(a))[0].next;
+      }
+    }
+    // Sufficient (not necessary) clock precision, for the same fixed windows.
+    const reserve = Math.abs(pair.probes[0].min - o.radius) - margin;
+    if (reserve > 0 && L > 0 && skew > 0) {
+      pair.sufficientSkewMs = Math.min(o.skew, Math.floor((1e6 * reserve) / L) / 1000);
+    }
+    return pair;
+  }
+  function analyze(files, options = {}, progress = () => {}, policy = "adaptive") {
+    const opts = config(options),
+      { tracks, meta } = read(files, opts),
+      pairs = [];
+    for (const [i, a] of tracks.entries())
+      for (const b of tracks.slice(i + 1)) {
+        progress({
+          pair: [a.id, b.id],
+          step: pairs.length + 1,
+          total: (tracks.length * (tracks.length - 1)) / 2,
+        });
+        pairs.push(inspect(a, b, opts, policy));
+      }
+    pairs.sort((a, b) => (a.probes[0]?.min ?? Infinity) - (b.probes[0]?.min ?? Infinity));
+    return {
+      tracks,
+      report: {
+        version: 1,
+        method: "symmetric constant skew / piecewise linear XY / common windows only",
+        options: opts,
+        policy,
+        meta,
+        pairs,
+      },
+    };
+  }
+  return {
+    defaults,
+    config,
+    read,
+    overlap,
+    locate,
+    point,
+    scan,
+    inspect,
+    analyze,
+    bound,
+    maxBytes,
+    clockTolerance,
+  };
 }
-$("back").hidden = !!window.snapshots;
-$("lang").onclick = () => {
-  zh = !zh;
-  translate();
+if (typeof module !== "undefined") module.exports = fieldEngine();
+
+"use strict";
+const $ = (id) => document.getElementById(id);
+const engine = fieldEngine();
+const labels = {
+  inside: "全域命中",
+  outside: "全域未达",
+  flip: "时差敏感",
+  unknown: "待补证",
+  missing: "无交集",
 };
-$("probe").onclick = () => {
-  steps++;
-  showProbe();
+const colors = ["#58e4c6", "#ff956b"];
+const offline = location.protocol === "file:";
+const sampleCSV = "time,robot_id,x,y\n0,A,-1,0\n0,B,0,-1\n0.2,A,1,0\n0.2,B,0,1\n";
+const inputs = ["radius", "skew", "gap", "errorM", "budget"];
+const cols = ["ctime", "cid", "cx", "cy"];
+const fmt = (x, n = 3) => x.toFixed(n);
+const nice = (x) => x.toLocaleString("en-US");
+const sec = (x) => "T+" + fmt(x) + " s";
+const nameOf = (pair) => pair.ids.join(" · ");
+const deltaText = (p) => `${p.delta > 0 ? "+" : ""}${Number(fmt(p.delta * 1000, 5))} ms`;
+const txt = (id, str) => ($(id).textContent = str);
+const el = (tag, text = "", cls = "") => {
+  const a = document.createElement(tag);
+  a.textContent = text;
+  a.className = cls;
+  return a;
 };
-$("again").onclick = () => {
-  steps = 0;
-  showProbe();
-};
-$("change").onclick = () => {
-  changed = true;
-  render();
-};
-$("history").onclick = () => {
-  changed = false;
-  render();
-};
-$("jump").onclick = () => {
+const badge = (status) => el("span", labels[status], "badge " + status);
+function showError(msg) {
+  $("error").hidden = !msg;
+  txt("error", msg);
+  if (msg) $("error").scrollIntoView({ block: "center" });
+}
+function save(name, value, type) {
+  const a = el("a");
+  const url = URL.createObjectURL(new Blob([value], { type }));
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function csv(name, rows) {
+  const field = (s) =>
+    typeof s === "string"
+      ? '"' + (/^[=+\-@\t\r]/.test(s) ? "'" : "") + s.replaceAll('"', '""') + '"'
+      : String(s ?? "");
+  save(
+    name,
+    "\ufeff" + rows.map((r) => r.map(field).join(",")).join("\r\n") + "\r\n",
+    "text/csv;charset=utf-8",
+  );
+}
+let source,
+  report,
+  tracks,
+  pair,
+  probe,
+  selected = [],
+  view = [],
+  frame = 0,
+  t = 0,
+  focus = 0,
+  start = 0,
+  end = 0,
+  zoom = true,
+  job;
+function stop() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  txt("play", "▶");
+}
+function config() {
+  const params = {};
+  for (const id of inputs) params[id === "errorM" ? "error" : id] = Number($(id).value);
+  return params;
+}
+function preset(opts = engine.defaults) {
+  for (const id of inputs) $(id).value = opts[id === "errorM" ? "error" : id];
+}
+function cancel() {
+  if (job) job.terminate();
+  job = null;
+  $("progress").hidden = true;
+}
+async function workerMain() {
+  self.onmessage = async ({ data: { files, opts } }) => {
+    try {
+      const data = [];
+      for (const file of files) {
+        const bytes =
+          typeof file.text === "string"
+            ? new TextEncoder().encode(file.text)
+            : new Uint8Array(await file.arrayBuffer());
+        const sha256 = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (x) =>
+          x.toString(16).padStart(2, "0"),
+        ).join("");
+        data.push({
+          name: file.name,
+          text: new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+          sha256,
+        });
+      }
+      const result = fieldEngine().analyze(data, opts, (progress) => self.postMessage({ progress }));
+      self.postMessage({ result });
+    } catch (e) {
+      self.postMessage({ error: e.message });
+    }
+  };
+}
+function run(data, target) {
+  cancel();
   stop();
-  changed = true;
-  $("time").value = d.first_split ?? d.end;
-  render();
-};
-$("time").oninput = () => {
+  showError("");
+  if (!$("settings").reportValidity()) return;
+  const opts = { ...config(), ...data.mapping };
+  $("progress").hidden = false;
+  txt("work", "正在本地校验文件、哈希和坐标…");
+  $("progress").scrollIntoView({ block: "center" });
+  const code = fieldEngine.toString() + "\n(" + workerMain.toString() + ")();";
+  const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+  job = new Worker(url);
+  URL.revokeObjectURL(url);
+  job.onerror = () => {
+    cancel();
+    showError("分析线程启动失败，请使用新版 Chrome 或 Edge 打开本地 HTML。");
+  };
+  job.onmessage = ({ data: msg }) => {
+    if (msg.progress) {
+      const p = msg.progress;
+      txt("work", `Agent 正在检查 ${p.pair.join(" · ")}　${p.step} / ${p.total}`);
+      return;
+    }
+    cancel();
+    if (msg.error) {
+      showError(
+        msg.error + "。本次未生成报告。" + ($("workspace").hidden ? "" : "下方保留上一次成功的结果。"),
+      );
+      return;
+    }
+    source = data;
+    report = msg.result.report;
+    tracks = msg.result.tracks;
+    $("workspace").hidden = false;
+    $("landing").hidden = true;
+    $("presets").hidden = !["utias", "dat"].includes(data.type);
+    $("pending").hidden = false;
+    dirty();
+    const meta = report.meta;
+    txt("source", data.label + "　 /　" + nice(meta.count) + " ROWS");
+    txt(
+      "quality",
+      `${meta.files.map((f) => f.name).join("、")}。时间原点 ${fmt(meta.origin, 6)} s。重复 ${meta.duplicates} 条，逆序 ${meta.unordered} 次，超限间隔 ${meta.robots.reduce((s, r) => s + r.gaps, 0)} 个。CSV 按 ${report.options.timeUnit}、${report.options.lengthUnit} 解析。DAT 固定秒、米。`,
+    );
+    const hits = report.pairs.filter((p) => p.status === "inside").length;
+    const flips = report.pairs.filter((p) => p.status === "flip").length;
+    const unresolved = report.pairs.filter((p) => ["missing", "unknown"].includes(p.status)).length;
+    const metrics = [
+      ["机器人 / 配对", `${tracks.length} / ${report.pairs.length}`],
+      ["全域命中 · 对", hits],
+      ["时差敏感 · 对", flips],
+      ["待补证或无交集", unresolved],
+      [
+        "实际探测 / 预算",
+        `${report.pairs.reduce((n, p) => n + p.probes.length, 0)} / ${report.pairs.length * opts.budget}`,
+      ],
+    ];
+    $("summary").replaceChildren(
+      ...metrics.map(([key, value]) => {
+        const block = el("div", "", "metric");
+        block.append(el("span", key), el("strong", value));
+        return block;
+      }),
+    );
+    $("rank").replaceChildren(
+      ...report.pairs.map((p) => {
+        const b = el("button");
+        b.append(
+          el("span", nameOf(p)),
+          el("strong", p.probes.length ? fmt(p.probes[0].min) + " m" : "—"),
+          badge(p.status),
+        );
+        b.onclick = () => choose(p);
+        return b;
+      }),
+    );
+    choose(report.pairs.find((p) => p.ids.join(",") === target) || report.pairs[0]);
+    window.scrollTo(0, 0);
+  };
+  job.postMessage({ files: data.files, opts });
+}
+function choose(p) {
+  pair = p;
+  view = p.ids.map((id) => tracks.find((a) => a.id === id));
+  const r = report.options;
+  Array.from($("rank").children).forEach((b, i) => b.classList.toggle("active", p === report.pairs[i]));
+  txt("pair", nameOf(p));
+  $("status").replaceChildren(badge(p.status));
+  $("probe").replaceChildren(
+    ...p.probes.map((item, i) => new Option(`探测 ${i + 1} · ${deltaText(item)}`, i)),
+  );
+  const nominal = p.probes[0];
+  $("event").replaceChildren(
+    new Option(`零时差 · ${nominal?.episodes || 0} 次接近`, ""),
+    ...(nominal?.events || []).map((item, i) => new Option(`#${i + 1} · ${sec(item.time)}`, i)),
+  );
+  txt(
+    "coverage",
+    `共同时段 ${fmt(p.covered)} / ${fmt(p.duration)} s，分为 ${p.windows} 段。排除断档及边缘时段。时间从 ${fmt(report.meta.origin, 6)} s 起算。`,
+  );
+  const valid = !!nominal;
+  for (const id of ["slice", "play", "closest", "scrub", "probe", "zoom"]) $(id).disabled = !valid;
+  $("event").disabled = !nominal?.episodes;
+  const line = valid
+    ? `在 ±${r.skew} ms 时差和每车 ${r.error} m 误差下，最近中心距的保守范围为 ${fmt(p.lower, 5)} – ${fmt(p.upper, 5)} m。筛查线为 ${r.radius} m。`
+    : "两车没有可在整个时差范围内连续比较的共同片段。";
+  const decisions = {
+    inside: "每一种允许的时差下都至少有一次接近，具体时刻可能不同。",
+    outside: "在可分析的时段内，没有一种允许的时差会触及筛查线。",
+    flip: "至少有两种时间对齐方式给出相反结论。",
+    unknown: "当前证据不足以确定是否接近。",
+    missing: "",
+  };
+  txt("answer", line + decisions[p.status]);
+  const hit = p.probes.find((x) => x.min + 2 * r.error <= r.radius),
+    miss = p.probes.find((x) => x.min - 2 * r.error > r.radius);
+  const suggestions = {
+    inside: "建议调取最近时刻前后 10 秒的视频与机身尺寸，核实实际间隙。",
+    outside: "如需排除漏报，请补查断档及未覆盖时段。未达到阈值不代表全程安全。",
+    flip: `对照 ${hit && deltaText(hit)} 与 ${miss && deltaText(miss)} 两次探测。优先核对时钟同步记录。`,
+    unknown:
+      r.skew && p.probes.length < 65
+        ? "可增加每对探测预算。若位置误差仍跨越阈值，需要精度更高的定位记录。"
+        : "需要精度更高的位置或时钟记录。",
+    missing: "检查时间单位、记录时段和时钟原点。不要为了得到结果随意跨越长时间断档。",
+  };
+  let guidance = suggestions[p.status];
+  if (["flip", "unknown"].includes(p.status) && p.sufficientSkewMs > 0) {
+    guidance +=
+      " 在当前可用时段内，若能证明相对时差绝对值小于 " +
+      p.sufficientSkewMs +
+      " ms，零时差判断就能保持。这是充分条件，调整参数重跑会重新划定时段。";
+  }
+  txt("next", guidance);
+  $("log").replaceChildren(
+    ...p.probes.map((q, i) => {
+      const row = el("tr"),
+        cell = el("td"),
+        b = el("button", "#" + (i + 1) + " ↗", "link");
+      b.onclick = () => select(i);
+      cell.append(b);
+      row.append(
+        cell,
+        el("td", deltaText(q)),
+        el("td", fmt(q.min, 6) + " m"),
+        el("td", fmt(q.after.lower, 5) + " – " + fmt(q.after.upper, 5)),
+        el("td", labels[q.after.status]),
+      );
+      return row;
+    }),
+  );
+  select(0);
+}
+function select(index, eventIndex = "") {
   stop();
-  render();
-};
-$("play").onclick = () => {
-  if (timer) {
-    stop();
+  probe = pair.probes[index];
+  $("probe").value = index;
+  $("event").value = eventIndex;
+  [...$("log").rows].forEach((r, i) => r.classList.toggle("chosen", i === index));
+  const legend = $("legend");
+  legend.replaceChildren();
+  $("lines").replaceChildren();
+  if (!probe) {
+    draw();
     return;
   }
-  if (+$("time").value === d.end) $("time").value = 0;
-  $("play").textContent = "Ⅱ";
-  timer = setInterval(() => {
-    $("time").value = Number($("time").value) + 1;
-    render();
-    if (+$("time").value === d.end) stop();
-  }, 330);
+  focus = eventIndex === "" ? probe.time : probe.events[eventIndex].time;
+  const h = probe.delta / 2;
+  const spans = engine.overlap(...view, report.options.skew / 1000);
+  const [l, r] = spans.find(([a, b]) => focus >= a - 1e-9 && focus <= b + 1e-9);
+  start = Math.max(l, focus - 10);
+  end = Math.min(r, focus + 10);
+  t = focus;
+  for (const [i, a] of view.entries()) {
+    const label = el("span", "● " + a.id + "　");
+    label.style.color = colors[i];
+    legend.append(label);
+    const time = focus + (i ? h : -h);
+    const j = engine.locate(a.rows, time),
+      block = el("div");
+    block.append(el("b", a.id + "　" + sec(time)));
+    for (const point of a.rows.slice(j, j + 2)) {
+      const { name } = report.meta.files[point.file];
+      block.append(
+        el("br"),
+        document.createTextNode(
+          `${name} #${point.line}　${fmt(point.t, 6)} s　(${fmt(point.x, 5)}, ${fmt(point.y, 5)})`,
+        ),
+      );
+    }
+    $("lines").append(block);
+  }
+  txt("window", `${fmt(start, 2)} – ${fmt(end, 2)} s`);
+  zoom = true;
+  draw();
+}
+function canvas(id) {
+  const c = $(id),
+    w = c.clientWidth,
+    h = c.clientHeight,
+    dpr = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+  }
+  const g = c.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  return { g, w, h };
+}
+function at(a, u) {
+  const rows = a.rows,
+    i = engine.locate(rows, u);
+  if (Math.abs(u - rows[i].t) < 1e-9) return rows[i];
+  if (Math.abs(u - rows[i + 1].t) < 1e-9) return rows[i + 1];
+  if (
+    u < rows[0].t - 1e-9 ||
+    u > rows.at(-1).t + 1e-9 ||
+    rows[i + 1].t - rows[i].t > report.options.gap + engine.clockTolerance(report.meta.origin)
+  )
+    return null;
+  return engine.point(rows, i, u);
+}
+function positions(time) {
+  return view.map((a, i) => at(a, time + ((i ? 1 : -1) * probe.delta) / 2));
+}
+function distance(ps) {
+  return Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+}
+function path(g, points, color, width = 1, dash = []) {
+  g.beginPath();
+  points.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+  g.strokeStyle = color;
+  g.lineWidth = width;
+  g.setLineDash(dash);
+  g.stroke();
+  g.setLineDash([]);
+}
+function dot(g, x, y, r, fill, stroke) {
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fillStyle = fill;
+  g.fill();
+  if (stroke) {
+    g.strokeStyle = stroke;
+    g.lineWidth = 2;
+    g.stroke();
+  }
+}
+function draw() {
+  if ($("workspace").hidden) return;
+  const { g, w, h } = canvas("map");
+  if (!probe) {
+    canvas("chart");
+    txt("clock", "无有效时段");
+    txt("dist", "—");
+    txt("window", "");
+    return;
+  }
+  const ps = positions(t),
+    d = distance(ps),
+    radius = report.options.radius;
+  txt("clock", sec(t));
+  txt("dist", fmt(d, 4) + " m");
+  $("dist").style.color = d <= radius ? "#ffaa83" : "#d9f8f3";
+  $("scrub").value = (10000 * (t - start)) / (end - start);
+  txt("zoom", zoom ? "查看全场" : "聚焦两车");
+  let minX = Infinity,
+    maxX = -Infinity,
+    minY = Infinity,
+    maxY = -Infinity;
+  const include = ({ x, y }) => {
+    minX = Math.min(x, minX);
+    maxX = Math.max(x, maxX);
+    minY = Math.min(y, minY);
+    maxY = Math.max(y, maxY);
+  };
+  const trails = view.map((a, i) => {
+    const points = [];
+    for (let k = 0; k <= 160; k++) {
+      const u = start + ((end - start) * k) / 160;
+      const p = positions(u)[i];
+      if (p) {
+        include(p);
+        points.push([p, u]);
+      }
+    }
+    return points;
+  });
+  const others = tracks
+    .filter((a) => !view.includes(a))
+    .map((a) => [a.id, at(a, t)])
+    .filter(([, p]) => p);
+  ps.forEach(include);
+  if (!zoom) others.forEach(([, p]) => include(p));
+  const scale = Math.min((w - 75) / Math.max(0.4, maxX - minX), (h - 123) / Math.max(0.4, maxY - minY));
+  const X = (x) => w / 2 + scale * (x - (minX + maxX) / 2),
+    Y = (y) => h / 2 - scale * (y - (minY + maxY) / 2);
+  const pixel = (p) => [X(p.x), Y(p.y)];
+  const step =
+    10 ** Math.floor(Math.log10(75 / scale)) *
+    (75 / scale / 10 ** Math.floor(Math.log10(75 / scale)) > 4 ? 5 : 1);
+  const size = step * scale;
+  for (let x = X(0) % size; x < w; x += size)
+    path(
+      g,
+      [
+        [x, 0],
+        [x, h],
+      ],
+      "#263b50",
+    );
+  for (let y = Y(0) % size; y < h; y += size)
+    path(
+      g,
+      [
+        [0, y],
+        [w, y],
+      ],
+      "#263b50",
+    );
+  g.font = "12px Consolas,monospace";
+  g.fillStyle = "#c4d2dc";
+  path(
+    g,
+    [
+      [w - 22 - size, h - 60],
+      [w - 22, h - 60],
+    ],
+    "#c4d2dc",
+    2,
+  );
+  g.textAlign = "right";
+  g.fillText(Number(step.toPrecision(3)) + " m", w - 22, h - 67);
+  if (!zoom)
+    for (const [id, p] of others) {
+      const [x, y] = pixel(p);
+      dot(g, x, y, 5, "#9faec1");
+      g.fillStyle = "#bfcbd8";
+      g.fillText(id.slice(0, 14), x - 9, y + 3);
+    }
+  for (const [i, points] of trails.entries()) {
+    const past = points.filter(([, u]) => u < t).map(([p]) => pixel(p)),
+      future = points.filter(([, u]) => u > t).map(([p]) => pixel(p));
+    path(g, [...past, pixel(ps[i])], colors[i], 2.6);
+    path(g, [pixel(ps[i]), ...future], colors[i], 1.6, [4, 6]);
+  }
+  const [a, b] = ps.map(pixel);
+  if (radius * scale < 2 * Math.max(w, h)) dot(g, ...a, radius * scale, "#fb86540e", "#fca37760");
+  path(g, [a, b], "#f7f9fc", 1.5, [3, 4]);
+  ps.forEach((p, i) => {
+    const [x, y] = pixel(p);
+    dot(g, x, y, 13, colors[i] + "32");
+    dot(g, x, y, 7, colors[i], "#fff");
+    g.fillStyle = colors[i];
+    g.textAlign = x > w - 75 ? "right" : x < 75 ? "left" : "center";
+    g.font = "bold 13px Consolas,monospace";
+    g.fillText(view[i].id.slice(0, 14), x, y + (i ? 27 : -18));
+  });
+  plot(radius);
+}
+function plot(radius) {
+  const { g, w, h } = canvas("chart");
+  const times = [start, end, focus, t];
+  view.forEach((a, i) => {
+    const shift = ((i ? 1 : -1) * probe.delta) / 2;
+    for (
+      let j = engine.locate(a.rows, start + shift) + 1;
+      j < a.rows.length && a.rows[j].t - shift < end;
+      j++
+    ) {
+      if (times.length > 4500) break;
+      times.push(a.rows[j].t - shift);
+    }
+  });
+  for (let i = 1; i < 180; i++) times.push(start + ((end - start) * i) / 180);
+  const series = times.sort((a, b) => a - b).map((u) => [u, distance(positions(u))]);
+  const max = Math.max(radius, ...series.map((a) => a[1])) * 1.2;
+  const x = (u) => 2 + ((u - start) / (end - start)) * (w - 4),
+    y = (d) => h - 9 - (d / max) * (h - 18);
+  path(
+    g,
+    series.map(([u, d]) => [x(u), y(d)]),
+    "#227e91",
+    1.8,
+  );
+  path(
+    g,
+    [
+      [0, y(radius)],
+      [w, y(radius)],
+    ],
+    "#ee6438",
+    1.4,
+    [4, 4],
+  );
+  g.fillStyle = "#b8451a";
+  g.font = "11px Consolas,monospace";
+  g.fillText(radius + " m", 4, y(radius) - 4);
+  path(
+    g,
+    [
+      [x(t), 3],
+      [x(t), h],
+    ],
+    "#364858",
+  );
+  dot(g, x(t), y(distance(positions(t))), 4, "#143652", "#fff");
+}
+function dirty() {
+  $("pending").hidden = !report || !Object.entries(config()).some(([k, v]) => report.options[k] !== v);
+}
+function filesReady(list) {
+  selected = Array.from(list);
+  if (!$("importer").open) $("importer").showModal();
+  const valid =
+    selected.length > 0 &&
+    selected.length <= 32 &&
+    selected.reduce((n, f) => n + (f.size ?? f.text.length), 0) <= engine.maxBytes;
+  $("submitFiles").disabled = !valid;
+  txt(
+    "selected",
+    valid ? selected.map((f) => f.name).join(" · ") : "请选择 1–32 个文件，合计不超过 64 MiB",
+  );
+}
+function loadReal() {
+  if (!offline) {
+    $("guide").showModal();
+    return;
+  }
+  const analyze = () => {
+    preset();
+    run({ files: window.utiasData, label: "UTIAS　/　MR.CLAM 01　·　实测定位", type: "utias" });
+  };
+  if (window.utiasData) return analyze();
+  const script = document.createElement("script");
+  script.src = "../.local/utias.js";
+  script.onload = analyze;
+  script.onerror = () => {
+    $("guide").showModal();
+    showError("尚未准备本地实测包。可直接导入五份 DAT 或按指南下载。");
+  };
+  document.head.append(script);
+}
+if (offline) $("sim").href = "simulation-lab.html";
+else document.querySelectorAll(".sample").forEach((b) => (b.textContent = "UTIAS 数据指南"));
+$("help").onclick = $("aboutSample").onclick = () => $("guide").showModal();
+document.querySelectorAll(".close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+document.querySelectorAll(".pick").forEach(
+  (b) =>
+    (b.onclick = () => {
+      $("files").value = "";
+      $("files").click();
+    }),
+);
+document.querySelectorAll(".sample").forEach((b) => (b.onclick = loadReal));
+document
+  .querySelectorAll(".template")
+  .forEach((b) => (b.onclick = () => save("crossing.csv", sampleCSV, "text/csv")));
+document.querySelectorAll(".toy").forEach(
+  (b) =>
+    (b.onclick = () => {
+      preset();
+      run({
+        type: "toy",
+        files: [{ name: "crossing.csv", text: sampleCSV }],
+        label: "教学样例　/　四行交叉轨迹",
+      });
+    }),
+);
+$("change").onclick = () => {
+  stop();
+  cancel();
+  preset();
+  $("mapping").reset();
+  source = report = tracks = pair = probe = null;
+  selected = [];
+  view = [];
+  $("workspace").hidden = true;
+  $("landing").hidden = false;
+  showError("");
 };
-$("export").onclick = () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `audit-${d.seed}-${d.end}.json`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1200);
+$("files").onchange = (e) => {
+  if (e.target.files.length) filesReady(e.target.files);
 };
-$("cases").onchange = load;
-$("custom").onsubmit = (e) => {
+document.ondragover = (e) => e.preventDefault();
+document.ondrop = (e) => {
   e.preventDefault();
-  load();
+  if (e.dataTransfer.files.length && !$("guide").open) filesReady(e.dataTransfer.files);
 };
-translate();
-load();
+$("edit").onclick = () => filesReady(source.files);
+$("mapping").onsubmit = (e) => {
+  e.preventDefault();
+  const mapping = {
+    columns: cols.map((id) => $(id).value),
+    timeUnit: $("timeUnit").value,
+    lengthUnit: $("lengthUnit").value,
+  };
+  const isSet =
+    selected.length === 5 &&
+    [1, 2, 3, 4, 5].every((i) => selected.some((f) => f.name === `Robot${i}_Groundtruth.dat`));
+  $("importer").close();
+  run({
+    type: isSet ? "dat" : "upload",
+    label: `外部日志　/　${selected.length} FILES`,
+    files: selected,
+    mapping,
+  });
+};
+$("cancel").onclick = cancel;
+$("settings").oninput = dirty;
+$("settings").onsubmit = (e) => {
+  e.preventDefault();
+  run(source, pair.ids.join(","));
+};
+$("reset").onclick = () => {
+  preset();
+  dirty();
+};
+$("flipPreset").onclick = () => {
+  preset();
+  $("radius").value = "1.10";
+  run(source, "R1,R3");
+};
+$("lossPreset").onclick = () => {
+  preset();
+  $("budget").value = "1";
+  run(source, "R2,R3");
+};
+$("probe").onchange = () => select(Number($("probe").value));
+$("event").onchange = () => select(0, $("event").value);
+$("zoom").onclick = () => {
+  zoom = !zoom;
+  draw();
+};
+$("closest").onclick = () => select(Number($("probe").value));
+$("scrub").oninput = () => {
+  stop();
+  t = start + ((end - start) * Number($("scrub").value)) / 10000;
+  draw();
+};
+$("chart").onclick = (e) => {
+  if (probe) {
+    stop();
+    t = start + ((end - start) * e.offsetX) / $("chart").clientWidth;
+    draw();
+  }
+};
+$("play").onclick = () => {
+  if (frame) return stop();
+  if (t >= end - 1e-6 || Math.abs(t - focus) < 1e-6) t = start;
+  txt("play", "Ⅱ");
+  let last = performance.now();
+  function step(now) {
+    t = Math.min(end, t + ((now - last) / 1000) * Math.min(1, (end - start) / 4));
+    last = now;
+    draw();
+    if (t >= end) stop();
+    else frame = requestAnimationFrame(step);
+  }
+  frame = requestAnimationFrame(step);
+};
+window.addEventListener("resize", draw);
+$("export").onclick = () =>
+  save("aislepilot-evidence.json", JSON.stringify(report, null, 2), "application/json");
+$("csv").onclick = () =>
+  csv("aislepilot-pairs.csv", [
+    [
+      "robot_a",
+      "robot_b",
+      "status",
+      "nominal_min_m",
+      "time_s",
+      "episodes",
+      "lower_m",
+      "upper_m",
+      "covered_s",
+      "overlap_s",
+      "probes",
+      "threshold_m",
+      "skew_ms",
+      "error_m",
+      "gap_s",
+    ],
+    ...report.pairs.map((p) => [
+      ...p.ids,
+      p.status,
+      p.probes[0]?.min,
+      p.probes[0]?.time,
+      p.probes[0]?.episodes,
+      p.lower,
+      p.upper,
+      p.covered,
+      p.duration,
+      p.probes.length,
+      report.options.radius,
+      report.options.skew,
+      report.options.error,
+      report.options.gap,
+    ]),
+  ]);
+$("slice").onclick = () =>
+  csv("aislepilot-window.csv", [
+    ["time", "robot_id", "x", "y", "source", "line"],
+    ...view.flatMap((a, i) =>
+      a.rows
+        .filter((p) => Math.abs(p.t - (focus + ((i ? 1 : -1) * probe.delta) / 2)) <= 10)
+        .map((p) => [p.t, a.id, p.x, p.y, report.meta.files[p.file].name, p.line]),
+    ),
+  ]);
 </script></body></html>

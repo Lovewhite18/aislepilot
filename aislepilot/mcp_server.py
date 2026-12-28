@@ -1,5 +1,9 @@
-"""Start with python -m aislepilot.mcp_server. Every request is a fresh simulation."""
+"""Start with python -m aislepilot.mcp_server. All tools are stateless."""
 
+import json
+import shutil
+import subprocess
+from pathlib import Path
 from typing import Any, Literal
 
 from mcp.server.fastmcp import FastMCP
@@ -94,6 +98,50 @@ def compare_directions(
     if a == b or not 0 <= seed <= 999999:
         raise ValueError("Use two different directions and a valid seed")
     return {"seed": seed, "robot": robot, "answer": Controller(sampled(seed)).compare(robot, a, b)}
+
+
+@mcp.tool()
+def audit_trajectories(
+    csv: str,
+    radius_m: float = 0.5,
+    skew_ms: float = 100,
+    max_gap_s: float = 0.2,
+    error_m: float = 0,
+    budget: int = 9,
+) -> dict[str, Any]:
+    """Audit inline time,robot_id,x,y CSV (seconds and metres) for proximity.
+
+    Use aligned tracks in one XY frame. Reports centre distances under constant
+    clock offsets, never collision labels. For large files use the offline UI.
+    """
+    if len(csv.encode("utf8")) > 65536:
+        raise ValueError("Use at most 64 KiB of CSV")
+    node = shutil.which("node")
+    if not node:
+        raise ValueError("The trajectory tool requires Node.js 20+")
+    cli = Path(__file__).parent / "static" / "field-cli.cjs"
+    request = {
+        "csv": csv,
+        "radius": radius_m,
+        "skew": skew_ms,
+        "gap": max_gap_s,
+        "error": error_m,
+        "budget": budget,
+    }
+    response = subprocess.run(
+        [node, str(cli), "--inline"],
+        input=json.dumps(request, allow_nan=False),
+        encoding="utf8",
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+    if response.returncode:
+        raise ValueError(response.stderr.strip()[:250])
+    result = json.loads(response.stdout)
+    if len(response.stdout) > 100_000:
+        raise ValueError("Use a shorter interval or fewer robots, or use the offline UI")
+    return result
 
 
 if __name__ == "__main__":

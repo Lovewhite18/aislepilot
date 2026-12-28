@@ -1,16 +1,44 @@
 # AislePilot · Can you trust the replay?
 
+**Robot logs can support a conclusion, contradict it or leave it unresolved.** Field Lab audits a fleet's real-world position logs. The simulation lab separately studies intervention claims under hidden controller preferences.
+
+[Open the offline workspace](docs/twin-lab.html) · [中文操作与方法](docs/field.zh.md) · [CSV template](examples/crossing.csv) · [Results](results/field/audit.json) · [MCP tools](docs/mcp.md)
+
+![Field Lab on five UTIAS robot tracks](docs/field.png)
+
+## Audit your own trajectories
+
+Download and open **docs/twin-lab.html** in a desktop browser. Choose **导入我的轨迹** for one or more UTF-8 CSV files with `time,robot_id,x,y` in seconds and metres. All robots must share a clock origin and coordinate frame. You can map column names and units in the import dialog. **运行教学样例** runs a four-row synthetic crossing. The page uses a local worker and needs no server, API key or cloud upload.
+
+The deterministic agent checks for missing coverage, computes continuous closest approaches on piecewise-linear paths, and selects clock offsets to test using velocity bounds. It can return two contradictory alignments, a stable pair-level conclusion over a continuous offset range, or a request for more evidence. Click a probe to inspect the original input rows and replay the encounter. Export the evidence JSON, summary CSV or a local time slice. The same engine powers the CLI and the `audit_trajectories` MCP tool.
+
+```bash
+node aislepilot/static/field-cli.cjs --radius 0.5 --skew 100 examples/crossing.csv
+python -m bench.field_data --download
+node bench/field.cjs
+```
+
+The second command prepares the optional five-robot dataset under `.local/` for **运行 UTIAS 实测** in the offline page. Alternatively, select the five `RobotN_Groundtruth.dat` files together. The local server also supports manual imports at `/field`. Use Node.js 20+ for the CLI, field benchmark, MCP trajectory tool and JS tests. Python 3.11+ runs the optional downloader and simulator.
+
+**Field evidence.** We processed 435,114 pose rows from [UTIAS MR.CLAM Dataset 1](https://asrl.utias.utoronto.ca/datasets/mrclam/) via a [pinned mirror](https://github.com/1988kramer/UTIAS-practice/tree/ed9ec8192b803c90aa0335b6c77850f17e5e8f4c/MRCLAM_Dataset1). With an illustrative 0.5 m threshold, ±100 ms stress range, 0.2 s maximum gap and zero assumed position error, 6/10 pairs entered the range at least once for every allowed offset over the covered intervals. At 1.10 m, R1–R3 change verdict between 0 and −100 ms. These offsets are hypothetical. There are no collision labels, live controls or measured operational gains here.
+
+The [exploratory sweep](results/field/sweep.jsonl) compares 380 correlated pair/threshold/skew settings on this one recording. Adaptive and fixed-order early stopping used 647 and 650 probes respectively. Both left eight cases unresolved. This is a small difference and provides no general speed claim.
+
+Data credit goes to K. Y. K. Leung, Y. Halpern, T. D. Barfoot and H. H. T. Liu, [The UTIAS Multi-Robot Cooperative Localization and Mapping Dataset](https://doi.org/10.1177/0278364911398404), IJRR 30(8), 969–974 (2011).
+
+## Simulation lab · When perfect replay gives opposite answers
+
 **Two controllers reproduce all 61 frames of a robot fleet log. Prevent the same outage and one scores 9 points, the other 15. The observed score was 12.**
 
 This is a research prototype for auditing an agent's what-if claims. AislePilot finds every compatible controller in a finite family, returns executable examples of conflicting predictions, then selects up to two simulated tests to settle the direction of the effect. When the evidence still disagrees, it abstains.
 
-[Research report](docs/identification.md) · [中文研究导读](docs/twins.zh.md) · [Offline interactive demo](docs/twin-lab.html) · [Raw experiments](results/twins) · [MCP tools](docs/mcp.md)
+[Research report](docs/identification.md) · [中文研究导读](docs/twins.zh.md) · [Offline interactive demo](docs/simulation-lab.html) · [Raw experiments](results/twins) · [MCP tools](docs/mcp.md)
 
 ![Two controllers fit the same evidence but disagree when the first pause is removed](docs/twins.png)
 
 ## Try the experiment in 60 seconds
 
-Open **[docs/twin-lab.html](docs/twin-lab.html)** locally after cloning or downloading the file. It contains five bilingual examples with replay data embedded. For a new simulation, run `python -m aislepilot serve --open` and choose **Twin audit**.
+Open **[docs/simulation-lab.html](docs/simulation-lab.html)** locally after cloning or downloading the file. It contains five bilingual examples with replay data embedded. For a new simulation, run `python -m aislepilot serve --open` and choose **Twin audit**.
 
 1. Choose **Observed log**. Three robots score 12 points. Two different profiles reproduce the history exactly.
 2. Select **Remove pause** and **First split**. At T31, R3 goes west in one replay and south in the other. The two outcomes imply opposite signs.
@@ -129,18 +157,20 @@ These are synthetic grid simulations and a small authored language suite. The pr
 
 ```bash
 python -m pip install -e ".[dev,mcp]"
+node --test tests/field.test.cjs
 python -m pytest -q
 python -m bench.verify --replay
 python -m playwright install chromium
 python -m bench.browser
 ```
 
-Regenerate the dispatch artifacts with `python -m bench.fleet`, `python -m bench.recovery` and, after model setup, `python -m bench.language .models/qwen3-0.6b`. Timings are machine-dependent. [Run the eight MCP tools](docs/mcp.md) with a local client or use the integration test.
+Regenerate both standalone pages with `python -m bench.demo`. Regenerate the dispatch artifacts with `python -m bench.fleet`, `python -m bench.recovery` and, after model setup, `python -m bench.language .models/qwen3-0.6b`. Timings are machine-dependent. [Run the nine MCP tools](docs/mcp.md) with a local client or use the integration test.
 
 ## Source map
 
 | Area | Entry points |
 | --- | --- |
+| Field audit | [Trajectory engine](aislepilot/static/audit.js), [worker and UI](aislepilot/static/field.js), [CLI](aislepilot/static/field-cli.cjs) |
 | Counterfactual identification | [Constraint extraction](aislepilot/twins.py), [version changes](aislepilot/epochs.py) |
 | Active tests and witnesses | [Probe selection](aislepilot/probes.py), [evidence](aislepilot/evidence.py) |
 | Shift generation & replay | [world.py](aislepilot/world.py), [simulation.py](aislepilot/simulation.py) |

@@ -24,6 +24,9 @@ def test_stdio():
                 "simulate_incident": {"tick": 12, "target": "R2", "kind": "pause", "duration": 12},
                 "find_recovery": {"order": "J01"},
                 "audit_counterfactual": {"seed": 8},
+                "audit_trajectories": {
+                    "csv": "time,robot_id,x,y\n0,A,-1,0\n0,B,0,-1\n0.2,A,1,0\n0.2,B,0,1",
+                },
                 "compare_directions": {"robot": "R3", "a": "S", "b": "W", "seed": 8},
             }
             assert {tool.name for tool in tools.tools} == set(calls)
@@ -34,6 +37,10 @@ def test_stdio():
                     assert result.structuredContent["solution"]["cut"] == 10
                 if name == "audit_counterfactual":
                     assert result.structuredContent["matching"] == 60
+                if name == "audit_trajectories":
+                    pair = result.structuredContent["pairs"][0]
+                    assert pair["status"] == "flip"
+                    assert pair["probes"][0]["min"] == pytest.approx(0)
                 if name == "compare_directions":
                     assert result.structuredContent["answer"] == "S"
             bad = await client.call_tool(

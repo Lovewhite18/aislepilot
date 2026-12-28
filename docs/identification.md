@@ -4,7 +4,7 @@
 
 Technical report · controlled simulation · code and results in this repository · no peer review
 
-[Interactive examples](twin-lab.html) · [Evaluation plan](twins-protocol.md) · [Per-case logs](../results/twins) · [中文解释](twins.zh.md)
+[Interactive examples](simulation-lab.html) · [Evaluation plan](twins-protocol.md) · [Per-case logs](../results/twins) · [中文解释](twins.zh.md)
 
 ## Abstract
 

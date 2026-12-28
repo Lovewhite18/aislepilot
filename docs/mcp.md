@@ -7,7 +7,17 @@ python -m pip install -e ".[mcp]"
 python -m aislepilot.mcp_server
 ```
 
-The server waits for an MCP client. Configure your host with its absolute interpreter path after installing the package. On Windows select the virtual environment's `Scripts/python.exe`. Each call reconstructs a shift from its arguments. The server accepts no shell commands, file paths or hardware endpoints.
+The server waits for an MCP client. Configure your host with its absolute interpreter path after installing the package. On Windows select the virtual environment's `Scripts/python.exe`. Each call starts from the supplied arguments. The server accepts no shell commands, file paths or hardware endpoints.
+
+## Audit an external trajectory excerpt
+
+Install Node.js 20+ on the host PATH. Send `audit_trajectories` up to 64 KiB of UTF-8 CSV in seconds and metres. The example below is synthetic. Shared time origin and XY frame are required.
+
+```json
+{"csv":"time,robot_id,x,y\n0,A,-1,0\n0,B,0,-1\n0.2,A,1,0\n0.2,B,0,1","radius_m":0.5,"skew_ms":100,"max_gap_s":0.2,"error_m":0,"budget":9}
+```
+
+Expect `pairs[0].status == "flip"`. Inspect the probes' times, offsets in seconds and brackets before making a claim. Preserve `unknown` and `missing` as unresolved. The browser and CLI accept larger logs. The MCP tool limits response size to 100,000 characters. Your MCP host may forward arguments and results to its model provider. Use the offline page for sensitive logs.
 
 ```json
 {
@@ -48,4 +58,4 @@ python -m pip install -e ".[dev,mcp]"
 python -m pytest tests/test_mcp.py -q
 ```
 
-The test opens a real subprocess, negotiates a session, lists and invokes all eight tools, checks the recovery and audit responses, and sends an invalid gate ID. It does not require an LLM or a cloud account.
+The test opens a real subprocess, negotiates a session, lists and invokes all nine tools, checks the recovery and audit responses, and sends an invalid gate ID. It does not require an LLM or a cloud account.

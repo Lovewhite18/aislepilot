@@ -15,11 +15,25 @@ def build():
     js = (ROOT / "twins.js").read_text(encoding="utf8")
     snapshots = json.dumps([demonstrate(*case) for case in SCENES], separators=(",", ":"))
     return (
-        page.replace('<link rel="stylesheet" href="/twins.css">', f"<style>{css}</style>")
+        page.replace('href="/field"', 'href="twin-lab.html"')
+        .replace('<link rel="stylesheet" href="/twins.css">', f"<style>{css}</style>")
         .replace("<!-- snapshots -->", f"<script>window.snapshots={snapshots}</script>")
         .replace('<script src="/twins.js"></script>', f"<script>{js}</script>")
     )
 
 
+def field():
+    page = (ROOT / "field.html").read_text(encoding="utf8")
+    css = (ROOT / "field.css").read_text(encoding="utf8")
+    scripts = [(ROOT / name).read_text(encoding="utf8") for name in ("audit.js", "field.js")]
+    for name in ("audit", "field"):
+        page = page.replace(f'<script defer src="/{name}.js"></script>', "")
+    js = "\n".join(scripts)
+    return page.replace(
+        '<link rel="stylesheet" href="/field.css">', f"<style>{css}</style>"
+    ).replace("</body>", f"<script>{js}</script></body>")
+
+
 if __name__ == "__main__":
-    Path("docs/twin-lab.html").write_text(build(), encoding="utf8", newline="\n")
+    Path("docs/simulation-lab.html").write_text(build(), encoding="utf8", newline="\n")
+    Path("docs/twin-lab.html").write_text(field(), encoding="utf8", newline="\n")

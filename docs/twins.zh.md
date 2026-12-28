@@ -1,6 +1,6 @@
 # 如果历史能被完美复现，为什么还不能相信反事实？
 
-[离线双轨迹实验](twin-lab.html) · [技术报告与证明](identification.md) · [固定规则实验](../results/twins/report.json) · [版本变化实验](../results/twins/epochs.json)
+[离线双轨迹实验](simulation-lab.html) · [技术报告与证明](identification.md) · [固定规则实验](../results/twins/report.json) · [版本变化实验](../results/twins/epochs.json)
 
 ## 先看一个可以亲手验证的反例
 

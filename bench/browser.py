@@ -15,6 +15,53 @@ from playwright.sync_api import expect, sync_playwright
 from aislepilot.simulation import audit
 
 
+def check_field(page, source):
+    page.set_viewport_size({"width": 1400, "height": 940})
+    page.goto(source)
+    el = page.locator
+    el(".toy").click()
+    expect(el("#status")).to_have_text("时差敏感")
+    el("#probe").select_option("1")
+    expect(el("#dist")).to_have_text("0.7071 m")
+    el("#skew").fill("0")
+    el("#settings button").click()
+    expect(el("#status")).to_have_text("全域命中")
+    el("#play").click()
+    el("#closest").click()
+    expect(el("#dist")).to_have_text("0.0000 m")
+    el("#files").set_input_files(
+        {"name": "invalid.csv", "mimeType": "text/csv", "buffer": b"time,id,x,y\n0,A,,1"}
+    )
+    el("#submitFiles").click()
+    expect(el("#error")).to_contain_text("invalid.csv")
+    el("#files").set_input_files(
+        {
+            "name": "fleet.csv",
+            "mimeType": "text/csv",
+            "buffer": b"ms,bot,x,y\n0,A,0,0\n100,A,0,0\n0,B,1000,0\n100,B,1000,0",
+        }
+    )
+    el("#timeUnit").select_option("ms")
+    el("#lengthUnit").select_option("mm")
+    el("#ctime").fill("ms")
+    el("#cid").fill("bot")
+    el("#submitFiles").click()
+    expect(el("#status")).to_have_text("全域未达")
+    expect(el("#dist")).to_have_text("1.0000 m")
+    with page.expect_download() as ready:
+        el("#export").click()
+    report = json.loads(ready.value.path().read_bytes())
+    assert report["pairs"][0]["probes"][0]["min"] == 1
+    assert len(report["meta"]["files"][0]["sha256"]) == 64
+    el("#gap").fill("0.01")
+    el("#settings button").click()
+    expect(el("#status")).to_have_text("无交集")
+    expect(el("#play")).to_be_disabled()
+    for width in (1280, 1024, 768, 390, 360):
+        page.set_viewport_size({"width": width, "height": 920})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+
+
 def exercise(port, screenshot, model, twin_screenshot=None):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_BIN"))
@@ -74,7 +121,7 @@ def exercise(port, screenshot, model, twin_screenshot=None):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         for source in (
             f"http://127.0.0.1:{port}/twins",
-            Path("docs/twin-lab.html").resolve().as_uri(),
+            Path("docs/simulation-lab.html").resolve().as_uri(),
         ):
             page.set_viewport_size({"width": 1400, "height": 1070})
             page.goto(source)
@@ -108,6 +155,8 @@ def exercise(port, screenshot, model, twin_screenshot=None):
             for width in (1280, 768, 390, 360):
                 page.set_viewport_size({"width": width, "height": 920})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        check_field(page, f"http://127.0.0.1:{port}/field")
+        check_field(page, Path("docs/twin-lab.html").resolve().as_uri())
         assert not errors, errors
         browser.close()
         print("Replay, branch, undo, download, questions, diagnosis and 5 viewport checks passed.")

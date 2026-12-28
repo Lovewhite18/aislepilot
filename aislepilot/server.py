@@ -11,6 +11,10 @@ from .tools import compare, invoke, replay
 
 ROOT = Path(__file__).parent / "static"
 ASSETS = {
+    "/field": ("field.html", "text/html"),
+    "/field.css": ("field.css", "text/css"),
+    "/field.js": ("field.js", "text/javascript"),
+    "/audit.js": ("audit.js", "text/javascript"),
     "/": ("index.html", "text/html"),
     "/twins": ("twins.html", "text/html"),
     "/twins.js": ("twins.js", "text/javascript"),
@@ -58,7 +62,8 @@ def serve(port=8765, router=rules, open_browser=False):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header(
                 "Content-Security-Policy",
-                "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'",
+                "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
+                "worker-src 'self' blob:; frame-ancestors 'none'",
             )
             self.end_headers()
             self.wfile.write(data)

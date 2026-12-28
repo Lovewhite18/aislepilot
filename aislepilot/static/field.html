@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AislePilot · 机器人轨迹审计</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/field.css">
+<script defer src="/audit.js"></script><script defer src="/field.js"></script>
+</head><body>
+<header><div class="wrap row top"><div class="brand"><svg viewBox="0 0 36 36" width="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fa5a2a"/><path d="M6 27 16 8h5L11 27zm10 0 7-13 7 13h-5l-2-4-2 4z" fill="white"/></svg>AislePilot</div>
+<nav><b>轨迹审计</b><a id="sim" href="/twins">仿真实验 ↗</a></nav>
+<span class="local"><i></i> 本机计算</span><button class="link" id="help">使用指南</button></div></header>
+<main class="wrap">
+<div id="landing">
+<section class="intro">
+<div class="pitch">
+<div class="eyebrow">FIELD LAB　 /　 FLEET TELEMETRY</div>
+<h1>两台机器人，<br>到底靠得有多近<span>？</span></h1>
+<p>导入多车定位记录，让 Agent 找到最近时刻，再主动改变时间对齐方式。找出经得起复查的结果，以及还需要补证的片段。</p>
+<div class="row actions"><button class="primary pick">＋　导入我的轨迹</button><button class="dark sample">▶　运行 UTIAS 实测</button></div>
+<div class="footnote">无需登录或模型密钥　·　文件在当前浏览器处理</div>
+</div>
+<div class="art">
+<svg viewBox="0 0 520 335" role="img" aria-label="两条相交轨迹的原理示意">
+<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" fill="none" stroke="#33445a" stroke-width="1"/></pattern><radialGradient id="halo"><stop stop-color="#ff7a4e" stop-opacity=".23"/><stop offset="1" stop-color="#ff7a4e" stop-opacity=".02"/></radialGradient></defs>
+<rect width="520" height="335" fill="url(#grid)"/>
+<g transform="translate(258 169)" fill="none" stroke="#ff9566"><circle r="116" fill="url(#halo)" stroke-dasharray="4 6"/><circle r="80" opacity=".25"/><circle r="45" opacity=".3"/></g>
+<g fill="none" stroke-width="3.5" stroke-linecap="round"><path d="M-10 281C125 279 116 206 211 183" stroke="#59e3c1"/><path d="M211 183C310 159 350 45 540 38" stroke="#59e3c1" stroke-dasharray="2 10"/><path d="M-10 42C189 42 173 170 305 155" stroke="#ff966a"/><path d="M305 155C440 136 371 274 550 285" stroke="#ff966a" stroke-dasharray="2 10"/></g>
+<path d="M211 183L305 155" stroke="white" stroke-dasharray="4 3" stroke-width="2"/>
+<g stroke="#fff" stroke-width="3"><circle r="10" fill="#28b99d" cx="211" cy="183"/><circle r="10" fill="#fb6537" cx="305" cy="155"/></g>
+<g font-family="monospace" font-size="14" font-weight="bold"><text x="191" y="216" fill="#59e3c1">BOT A</text><text x="282" y="130" fill="#ff966a">BOT B</text><text x="201" y="42" fill="#aabdcf">Δt ∈ [−s, +s]</text><text x="202" y="304" fill="#e8f1fa">min ‖A − B‖</text></g>
+</svg><span>轨迹示意图</span>
+</div></section>
+<div class="onboard">
+<section class="card pad"><div class="eyebrow">01　 /　 IMPORT</div><h3>准备共用坐标系的定位日志</h3><p>每行包含时间、机器人编号、横纵坐标。支持多文件与自定义列名。</p><button class="link template">下载 CSV 模板 ↓</button></section>
+<section class="card pad"><div class="eyebrow">02　 /　 INVESTIGATE</div><h3>看一眼就会漏掉的交叉</h3><p>两台车在两帧的端点都相隔 1.414 米，帧间却可能相遇。用四行教学数据手算验证。</p><button class="link toy">运行教学样例 →</button></section>
+<section class="card pad"><div class="eyebrow">03　 /　 REVIEW</div><h3>用真实机器人记录复查</h3><p>UTIAS MR.CLAM Dataset 1 有五台实体机器人的定位。选择时差实验，检查结论是否改变。</p><button id="aboutSample" class="link">查看数据来源与准备方法 ↗</button></section>
+</div>
+</div>
+<input id="files" type="file" multiple accept=".csv,.dat" hidden>
+<div id="error" role="alert" hidden></div>
+<div class="row" id="progress" hidden><span id="work"></span><button id="cancel">取消运行</button></div>
+<div id="workspace" hidden>
+<div class="row heading"><div><div class="eyebrow" id="source"></div><h1>机器人轨迹审计</h1></div>
+<div class="row actions"><button id="change">更换数据</button><button class="pick">＋ 导入日志</button><button class="dark" id="export">导出证据 JSON ↓</button></div></div>
+<div id="summary" class="card"></div>
+<div class="dashboard">
+<aside class="card pad config">
+<div class="row"><h2>审计条件</h2><button class="link" id="reset">恢复默认</button></div>
+<form id="settings">
+<label>中心距阈值 <span>m</span><input id="radius" type="number" min=".001" max="10000" step="any" required value="0.5"></label>
+<label>相对时差 ± <span>ms</span><input id="skew" type="number" min="0" max="10000" step="any" required value="100"></label>
+<label>最大插值间隔 <span>s</span><input id="gap" type="number" min=".001" max="3600" step="any" required value="0.2"></label>
+<label>单车位置误差上限 <span>m</span><input id="errorM" type="number" min="0" max="1000" required step="any" value="0"></label>
+<label>每对探测预算 <span>次</span><input id="budget" type="number" min="1" max="65" required value="9"></label>
+<button class="primary full">重新审计 →</button>
+</form>
+<p id="pending" class="warn" hidden>参数已修改，结果仍对应上次运行。</p>
+<div id="presets" hidden><small>UTIAS · 复现实验</small><button id="flipPreset" class="full">时差改变结论　↗</button><button id="lossPreset" class="full">预算不足会怎样？</button></div>
+<details><summary>字段、单位与数据质量</summary><p id="quality"></p><button class="link" id="edit">调整导入设置</button></details>
+</aside>
+<section class="card focus">
+<div class="row strip"><div><small>TRAJECTORY　/　XY</small><h2 id="pair"></h2></div><select id="probe" aria-label="探测时差"></select></div>
+<div id="view"><canvas id="map" aria-label="机器人位置及前后轨迹"></canvas>
+<div class="row overlay"><span id="clock"></span><b id="dist"></b></div>
+<div class="row legend"><span id="legend"></span><button id="zoom">查看全场</button></div></div>
+<div class="controls">
+<div class="row"><button id="play" aria-label="播放">▶</button><input type="range" id="scrub" min="0" max="10000" aria-label="回放时间"><button id="closest">最近时刻</button></div>
+<div class="row"><small id="window"></small><select id="event" aria-label="零时差下的接近事件"></select></div>
+<canvas id="chart" aria-label="局部中心距曲线，点击定位"></canvas>
+</div>
+</section>
+<aside class="card ranks"><div class="row strip"><h2>机器人对</h2><button class="link" id="csv">汇总 CSV ↓</button></div>
+<div id="rank"></div><div class="note">按零时差下的最小中心距排序。点击任意一行查看证据。</div></aside>
+</div>
+<div class="analysis">
+<section class="card pad">
+<div class="row"><h2>Agent 调查记录</h2><span id="status"></span></div>
+<p class="conclusion" id="answer"></p><div id="next"></div>
+<div class="tableWrap"><table><thead><tr><th>探测</th><th>相对时差</th><th>最近距离</th><th>全域包络 · m</th><th>当前判断</th></tr></thead><tbody id="log"></tbody></table></div>
+</section>
+<section class="card pad">
+<div class="row"><h2>原始证据</h2><button class="link" id="slice">片段 CSV ↓</button></div>
+<p id="coverage"></p><div id="lines"></div>
+<details><summary>判定原理与适用范围</summary><p>每次只测试一组固定时差。两车各向相反方向平移一半时差，取所有允许时差都能插值的公共时段。逐段求相对运动到原点的最小距离，再用两车最大插值速度的均值限制相邻时差间的变化。上下界分别放宽两倍单车位置误差。只有能覆盖整个时差范围时才做稳定判断。包络不是统计置信区间。</p></details>
+</section>
+</div>
+</div>
+<footer>本工具只分析共同可用时段内的二维中心距。阈值由使用者指定，结果不判定物理碰撞，也不控制机器人。</footer>
+</main>
+<dialog id="guide"><div class="row"><h2>如何使用 Field Lab</h2><button class="close">关闭 ×</button></div>
+<h3>01　选择数据</h3><p>在本机直接点「运行 UTIAS 实测」，或选择一个或多个 CSV。先把坐标转换到同一平面，时间统一到同一个起点。不要将里程计速度或经纬度直接当作平面坐标。默认秒、米，首行是列名。</p>
+<pre>time,robot_id,x,y
+0,A,-1,0
+0,B,0,-1
+0.2,A,1,0
+0.2,B,0,1</pre>
+<button class="link template">下载教学 CSV ↓</button>
+<h3>02　读取实测数据</h3><p>本机实测包来自 <a href="https://asrl.utias.utoronto.ca/datasets/mrclam/" target="_blank" rel="noreferrer">多伦多大学 UTIAS</a> 的 MR.CLAM Dataset 1，使用 <a href="https://github.com/1988kramer/UTIAS-practice/tree/ed9ec8192b803c90aa0335b6c77850f17e5e8f4c/MRCLAM_Dataset1" target="_blank" rel="noreferrer">镜像中的五份定位文件</a>。在新电脑上可直接多选 Robot1_Groundtruth.dat 到 Robot5_Groundtruth.dat，或在仓库目录运行下面的命令，再打开 docs/twin-lab.html。</p>
+<pre>python -m bench.field_data --download</pre>
+<p>Leung, Halpern, Barfoot &amp; Liu (2011). The UTIAS Multi-Robot Cooperative Localization and Mapping Dataset. IJRR 30(8), 969–974.</p>
+<h3>03　复核结论</h3><p>先看最近时刻，点击机器人对和探测记录回放证据。默认 0.5 m 仅为研究筛查线。±100 ms 是压力测试假设，并非测得的时间误差。选择「时差改变结论」复现 R1 与 R3 的分歧，再把时差改为 0 重跑。选择「预算不足会怎样？」查看 R2 与 R3，把探测预算从 1 增到 9 比较。</p>
+<p>「全域命中」表示每个允许时差下至少有一次接近，可能发生在不同时刻。「全域未达」只覆盖可用区间。「时差敏感」表示发现了相反的证据。「待补证」意味着界限仍跨越阈值。「无交集」表示没有能够连续比较的时段。</p>
+<h3>04　带走证据</h3><p>JSON 保存参数、输入哈希、零时差的前 2,000 个事件和每次探测命中的原始行。片段 CSV 保留当前两车前后 10 秒内的原始采样，时间换算为同一原点下的秒数。若要复现整个实验，请保留输入文件。刷新会清空分析。</p>
+</dialog>
+<dialog id="importer"><div class="row"><h2>导入轨迹</h2><button class="close">关闭 ×</button></div>
+<p>至少两台机器人、每台至少两个不同时间点。CSV 使用 UTF-8 和英文逗号，或直接导入多份 UTIAS Groundtruth.dat。文件仅在本地解析。</p>
+<div id="drop"><button class="pick">选择文件</button><p id="selected">或将文件拖入这里</p></div>
+<form id="mapping"><div class="row"><label>CSV 时间<select id="timeUnit"><option value="s">秒</option><option value="ms">毫秒</option></select></label><label>CSV 坐标<select id="lengthUnit"><option value="m">米</option><option value="cm">厘米</option><option value="mm">毫米</option></select></label></div>
+<p>CSV 列名可留空自动识别，DAT 固定使用秒、米。</p>
+<div class="fields"><label>时间<input id="ctime" placeholder="time / timestamp"></label><label>机器人编号<input id="cid" placeholder="robot_id / id"></label><label>横坐标<input id="cx" placeholder="x"></label><label>纵坐标<input id="cy" placeholder="y"></label></div>
+<p>最多 32 个文件、64 MiB、60 万行、24 台机器人。请先确认所有轨迹共享坐标系与时基。</p>
+<button class="primary full" id="submitFiles" disabled>按当前审计条件运行 →</button></form>
+</dialog>
+</body></html>

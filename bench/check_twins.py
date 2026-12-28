@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-from .demo import build
+from .demo import build, field
 from .twins import COHORTS, summarize
 
 
@@ -38,7 +38,8 @@ def verify():
             group = [r for r in rows if r["fixed"] == status]
             assert [len(group), sum(int(r["certified"]) for r in group)] == expected[status]
         assert all(int(r["low"]) <= int(r["delta"]) <= int(r["high"]) for r in rows)
-    assert build() == Path("docs/twin-lab.html").read_text(encoding="utf8")
+    assert build() == Path("docs/simulation-lab.html").read_text(encoding="utf8")
+    assert field() == Path("docs/twin-lab.html").read_text(encoding="utf8")
     print("Verified all cohort aggregates and the five offline replay records.")
 
 
