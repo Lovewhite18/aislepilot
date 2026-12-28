@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aislepilot"
-version = "0.4.0"
+version = "0.5.0"
 description = "Clock-sensitive trajectory audits and counterfactual tests for robot fleets"
 requires-python = ">=3.11"
 dependencies = []

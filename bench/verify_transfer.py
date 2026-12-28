@@ -31,12 +31,12 @@ def window(tracks, start):
     return valid
 
 
-def minimum(a, b, start, delta):
+def minimum(a, b, start, delta, trim=0):
     # Interpolate on a merged grid. Use triangle altitude if the perpendicular
     # intersects the segment and the nearer endpoint otherwise.
     ta, tb = a[:, 0] + delta / 2, b[:, 0] - delta / 2
     t = np.union1d(ta, tb)
-    left, right = start + 0.025, start + 4.975
+    left, right = start + 0.025 + trim, start + 4.975 - trim
     t = np.r_[left, t[(t > left) & (t < right)], right]
     x, y = (np.interp(t, ta, a[:, k]) - np.interp(t, tb, b[:, k]) for k in (1, 2))
     dx, dy = np.diff(x), np.diff(y)

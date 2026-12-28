@@ -12,7 +12,43 @@ from tempfile import TemporaryDirectory
 
 from playwright.sync_api import expect, sync_playwright
 
+from aislepilot.planner import label
 from aislepilot.simulation import audit
+
+
+def check_planner(page, port):
+    """Exercise the UI against a recorded failure, without CI model inference."""
+    url = f"http://127.0.0.1:{port}/planner"
+    page.goto(url)
+    expect(page.locator("#statusLine")).to_contain_text("Start Planner.cmd")
+    expect(page.locator("#go")).to_be_disabled()
+    folder = Path("results/planner")
+    row = json.loads((folder / "traces.jsonl").read_text().splitlines()[0])
+    meta = json.loads((folder / "manifest.json").read_text(encoding="utf8"))
+    q = row["query"]
+    names = [f["name"] for f in meta["games"][str(row["game"])]["files"]]
+
+    def replay(route):
+        body = route.request.post_data_json
+        if body.get("list"):
+            return route.fulfill(json={"files": names})
+        assert all(q[k] == body[k] for k in q)
+        decision = label(row["primary"], row["runs"]["loop"]["observations"])
+        route.fulfill(json={**row, "system": meta["system"], "rule_from_loop_evidence": decision})
+
+    page.route("**/api", replay)
+    page.goto(url)
+    for key, value in zip(("a", "b", "start", "radius"), [*q["ids"], q["start"], q["radius"]]):
+        page.locator("#" + key).fill(str(value))
+    page.locator("#go").click()
+    expect(page.locator("#rows tr")).to_have_count(5)
+    expect(page.locator("#guard")).to_contain_text("审查拦截")
+    expect(page.locator("#readout")).to_contain_text("时差需要复核")
+    page.locator("#result summary").first.click()
+    for width in (1280, 390):
+        page.set_viewport_size({"width": width, "height": 920})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    page.unroute("**/api", replay)
 
 
 def check_field(page, source):
@@ -165,6 +201,7 @@ def exercise(port, screenshot, model, twin_screenshot=None):
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         check_field(page, f"http://127.0.0.1:{port}/field")
         check_field(page, Path("docs/twin-lab.html").resolve().as_uri())
+        check_planner(page, port)
         assert not errors, errors
         browser.close()
         print("Replay, branch, undo, download, questions, diagnosis and 5 viewport checks passed.")

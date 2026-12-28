@@ -1,0 +1,413 @@
+{
+  "model": "Qwen3-4B-Instruct-2507 Q4_K_M",
+  "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+  "runtime": "version: 1.2.0-dev (build 13755, commit 2da0b0247)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "system": "You are the investigator of a robot proximity alert. You have two tool calls.\nDuring planning return tool names separated by spaces, or stop. Only give a verdict in the final phase.\nTOOLS\npeer: read the second tracker's untrimmed side (IN or OUT or no data).\nclock: check each tracker's sensitivity to time shifts. inside/outside mean stable, flip/unknown do not.\ntrim: recompute both sides after removing 50 ms from each edge of the window.\nDECISION POLICY\nA supported answer needs peer evidence. With peer data missing, report missing.\nIf the original sides agree, check clocks. Return stable if both are stable; otherwise escalate.\nIf the original sides disagree, test the shorter window. Return edge if the trimmed sides agree; otherwise persistent.\nUse available calls to obtain required evidence before deciding. Only abstain if out of calls.\nNever infer physical contact. Your initial plan is tentative, not an observation.\nExamples of choosing a NEXT TOOL with one call left:\nPrimary IN, peer IN -> clock\nPrimary OUT, peer IN -> trim\nPrimary IN, peer OUT -> trim\nPrimary OUT, peer OUT -> clock\nExamples of final decisions after all required observations:\nIN and IN, clock inside + flip -> escalate\nOUT and OUT, clock outside + outside -> stable\nOUT and IN, trim IN + IN -> edge\nIN and OUT, trim IN + OUT -> persistent\nPlan ahead using the remaining budget. After observing a tool you may revise the remaining plan.\nAllowed decisions: stable, escalate, edge, persistent, missing, abstain.",
+  "temperature": 0,
+  "seed": 42,
+  "threads": 6,
+  "platform": "Windows",
+  "games": {
+    "4": {
+      "main": [
+        {
+          "start": 110.5,
+          "ids": [
+            "B3",
+            "B5"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 160.5,
+          "ids": [
+            "B3",
+            "Y2"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 110.5,
+          "ids": [
+            "B3",
+            "B6"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 110.5,
+          "ids": [
+            "B0",
+            "B3"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 155.5,
+          "ids": [
+            "B4",
+            "B5"
+          ],
+          "radius": 0.5
+        },
+        {
+          "start": 145.5,
+          "ids": [
+            "B4",
+            "B5"
+          ],
+          "radius": 0.5
+        }
+      ],
+      "challenge": [],
+      "eligible": 2101,
+      "files": [
+        {
+          "name": "ssl-4-ER-FORCE.csv",
+          "sha256": "3e675c4dd281b745c771cb59c308c0de12dd160d64ae1bc04ca72251bb72acc4"
+        },
+        {
+          "name": "ssl-4-TIGERs.csv",
+          "sha256": "309c86d42c3f46019c28c8c216f770b52372b0a00ba8353dfba322b7bd7dec7f"
+        }
+      ]
+    },
+    "5": {
+      "main": [
+        {
+          "start": 20.5,
+          "ids": [
+            "B4",
+            "B6"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 80.5,
+          "ids": [
+            "B4",
+            "B6"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 10.5,
+          "ids": [
+            "B2",
+            "B3"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 45.5,
+          "ids": [
+            "B2",
+            "Y1"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 10.5,
+          "ids": [
+            "B2",
+            "B4"
+          ],
+          "radius": 0.5
+        },
+        {
+          "start": 15.5,
+          "ids": [
+            "B2",
+            "B4"
+          ],
+          "radius": 0.5
+        }
+      ],
+      "challenge": [],
+      "eligible": 973,
+      "files": [
+        {
+          "name": "ssl-5-ER-FORCE.csv",
+          "sha256": "6795b0f9c712c3a4ad06a9b1fe43bff4ac046822e90d85c967c75e38dda5064f"
+        },
+        {
+          "name": "ssl-5-TIGERs.csv",
+          "sha256": "3f6fb832280d7bf79eab3f98414089a49f695257fcd82a9702a3a1dab4d9a339"
+        }
+      ]
+    },
+    "6": {
+      "main": [
+        {
+          "start": 160.5,
+          "ids": [
+            "Y2",
+            "Y4"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 55.5,
+          "ids": [
+            "Y4",
+            "Y5"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 20.5,
+          "ids": [
+            "Y2",
+            "Y4"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 155.5,
+          "ids": [
+            "Y2",
+            "Y5"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 30.5,
+          "ids": [
+            "Y0",
+            "Y4"
+          ],
+          "radius": 0.5
+        },
+        {
+          "start": 70.5,
+          "ids": [
+            "Y0",
+            "Y5"
+          ],
+          "radius": 0.5
+        }
+      ],
+      "challenge": [
+        {
+          "ids": [
+            "Y0",
+            "Y3"
+          ],
+          "start": 10.5,
+          "radius": 0.5
+        },
+        {
+          "ids": [
+            "Y0",
+            "Y2"
+          ],
+          "start": 120.5,
+          "radius": 0.2
+        }
+      ],
+      "eligible": 1808,
+      "files": [
+        {
+          "name": "ssl-6-ER-FORCE.csv",
+          "sha256": "bdc30f14eb96747c3b4e934ecfc2c4be6dcb77484ddc695421e97a54737fd90e"
+        },
+        {
+          "name": "ssl-6-TIGERs.csv",
+          "sha256": "c5e78f5d8bf0a802eb1d1db5d3a2c93e1b78b111d83a0c6d9186dae0e9c9b254"
+        }
+      ]
+    },
+    "7": {
+      "main": [
+        {
+          "start": 15.5,
+          "ids": [
+            "Y3",
+            "Y6"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 25.5,
+          "ids": [
+            "Y3",
+            "Y6"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 80.5,
+          "ids": [
+            "B1",
+            "Y1"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 110.5,
+          "ids": [
+            "B2",
+            "Y1"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 15.5,
+          "ids": [
+            "B2",
+            "Y5"
+          ],
+          "radius": 0.5
+        },
+        {
+          "start": 70.5,
+          "ids": [
+            "B2",
+            "Y2"
+          ],
+          "radius": 0.5
+        }
+      ],
+      "challenge": [],
+      "eligible": 2140,
+      "files": [
+        {
+          "name": "ssl-7-ER-FORCE.csv",
+          "sha256": "b4470962b5ddb6423d1d573ee50e0d756b1a9785655b3e7831537cc2e8698bda"
+        },
+        {
+          "name": "ssl-7-TIGERs.csv",
+          "sha256": "602e5a81603327a53cb14f0d4d374d86012e4bec0dbb078a1dc5d617551df2ab"
+        }
+      ]
+    },
+    "8": {
+      "main": [
+        {
+          "start": 30.5,
+          "ids": [
+            "Y4",
+            "Y5"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 35.5,
+          "ids": [
+            "Y4",
+            "Y5"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 180.5,
+          "ids": [
+            "Y3",
+            "Y4"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 10.5,
+          "ids": [
+            "Y3",
+            "Y5"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 180.5,
+          "ids": [
+            "Y3",
+            "Y5"
+          ],
+          "radius": 0.5
+        },
+        {
+          "start": 65.5,
+          "ids": [
+            "Y3",
+            "Y5"
+          ],
+          "radius": 0.5
+        }
+      ],
+      "challenge": [],
+      "eligible": 959,
+      "files": [
+        {
+          "name": "ssl-8-ER-FORCE.csv",
+          "sha256": "158c9858d008cfd498e92a85e7b6d6fe229cc889346e9b1974da406bf83a75ce"
+        },
+        {
+          "name": "ssl-8-TIGERs.csv",
+          "sha256": "ebe5540796d33db804e6bede7755f10b9c571724a520755ebca1ee1f597eee9a"
+        }
+      ]
+    },
+    "9": {
+      "main": [
+        {
+          "start": 85.5,
+          "ids": [
+            "B3",
+            "B6"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 75.5,
+          "ids": [
+            "B3",
+            "B5"
+          ],
+          "radius": 0.2
+        },
+        {
+          "start": 45.5,
+          "ids": [
+            "B5",
+            "B6"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 100.5,
+          "ids": [
+            "B6",
+            "Y4"
+          ],
+          "radius": 0.3
+        },
+        {
+          "start": 70.5,
+          "ids": [
+            "B5",
+            "Y4"
+          ],
+          "radius": 0.5
+        },
+        {
+          "start": 90.5,
+          "ids": [
+            "B6",
+            "Y4"
+          ],
+          "radius": 0.5
+        }
+      ],
+      "challenge": [],
+      "eligible": 763,
+      "files": [
+        {
+          "name": "ssl-9-ER-FORCE.csv",
+          "sha256": "1da25f781bf29a15221bb651d7985707316d9a5e5e5fb7be063f36f0c4201a82"
+        },
+        {
+          "name": "ssl-9-TIGERs.csv",
+          "sha256": "b86d3bfd1e54df2ba3ebe78b80c96cde0bb9b62f44aed127064fb746831dd9fc"
+        }
+      ]
+    }
+  }
+}

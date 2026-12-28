@@ -1,0 +1,235 @@
+{
+  "main": {
+    "n": 36,
+    "labels": {
+      "escalate": 16,
+      "edge": 1,
+      "stable": 15,
+      "persistent": 4
+    },
+    "scores": {
+      "fixed": {
+        "calls": 72,
+        "model_requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "complete": 31,
+        "abstained": 5,
+        "correct": 31,
+        "grounded": 31,
+        "unsupported": 0,
+        "median_ms": 1.25,
+        "n": 36
+      },
+      "rule": {
+        "calls": 72,
+        "model_requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "complete": 36,
+        "abstained": 0,
+        "correct": 36,
+        "grounded": 36,
+        "unsupported": 0,
+        "median_ms": 1.12,
+        "n": 36
+      },
+      "direct": {
+        "calls": 0,
+        "model_requests": 36,
+        "input_tokens": 15228,
+        "output_tokens": 144,
+        "complete": 0,
+        "abstained": 36,
+        "correct": 0,
+        "grounded": 0,
+        "unsupported": 0,
+        "median_ms": 1007.12,
+        "n": 36
+      },
+      "frozen": {
+        "calls": 72,
+        "model_requests": 72,
+        "input_tokens": 28800,
+        "output_tokens": 180,
+        "complete": 5,
+        "abstained": 0,
+        "correct": 19,
+        "grounded": 4,
+        "unsupported": 32,
+        "median_ms": 1266.85,
+        "n": 36
+      },
+      "loop": {
+        "calls": 72,
+        "model_requests": 108,
+        "input_tokens": 43596,
+        "output_tokens": 252,
+        "complete": 36,
+        "abstained": 0,
+        "correct": 19,
+        "grounded": 19,
+        "unsupported": 17,
+        "replans": 31,
+        "median_ms": 2073.89,
+        "n": 36
+      },
+      "guard": {
+        "calls": 72,
+        "model_requests": 108,
+        "input_tokens": 43596,
+        "output_tokens": 252,
+        "complete": 36,
+        "abstained": 17,
+        "correct": 19,
+        "grounded": 19,
+        "unsupported": 0,
+        "replans": 31,
+        "median_ms": 2073.89,
+        "n": 36
+      }
+    },
+    "grounded_by_game": {
+      "4": {
+        "rule": 6,
+        "fixed": 5,
+        "frozen": 0,
+        "loop": 0
+      },
+      "5": {
+        "rule": 6,
+        "fixed": 6,
+        "frozen": 0,
+        "loop": 4
+      },
+      "6": {
+        "rule": 6,
+        "fixed": 4,
+        "frozen": 2,
+        "loop": 2
+      },
+      "7": {
+        "rule": 6,
+        "fixed": 4,
+        "frozen": 2,
+        "loop": 3
+      },
+      "8": {
+        "rule": 6,
+        "fixed": 6,
+        "frozen": 0,
+        "loop": 4
+      },
+      "9": {
+        "rule": 6,
+        "fixed": 6,
+        "frozen": 0,
+        "loop": 6
+      }
+    },
+    "paired": {
+      "neither": 17,
+      "loop_only": 15,
+      "both": 4
+    }
+  },
+  "challenge": {
+    "n": 2,
+    "labels": {
+      "persistent": 2
+    },
+    "scores": {
+      "fixed": {
+        "calls": 4,
+        "model_requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "complete": 0,
+        "abstained": 2,
+        "correct": 0,
+        "grounded": 0,
+        "unsupported": 0,
+        "median_ms": 1.32,
+        "n": 2
+      },
+      "rule": {
+        "calls": 4,
+        "model_requests": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "complete": 2,
+        "abstained": 0,
+        "correct": 2,
+        "grounded": 2,
+        "unsupported": 0,
+        "median_ms": 0.99,
+        "n": 2
+      },
+      "direct": {
+        "calls": 0,
+        "model_requests": 2,
+        "input_tokens": 846,
+        "output_tokens": 8,
+        "complete": 0,
+        "abstained": 2,
+        "correct": 0,
+        "grounded": 0,
+        "unsupported": 0,
+        "median_ms": 1063.66,
+        "n": 2
+      },
+      "frozen": {
+        "calls": 4,
+        "model_requests": 4,
+        "input_tokens": 1600,
+        "output_tokens": 10,
+        "complete": 2,
+        "abstained": 0,
+        "correct": 2,
+        "grounded": 2,
+        "unsupported": 0,
+        "median_ms": 1353.9,
+        "n": 2
+      },
+      "loop": {
+        "calls": 4,
+        "model_requests": 6,
+        "input_tokens": 2422,
+        "output_tokens": 14,
+        "complete": 2,
+        "abstained": 0,
+        "correct": 2,
+        "grounded": 2,
+        "unsupported": 0,
+        "replans": 0,
+        "median_ms": 2187.4,
+        "n": 2
+      },
+      "guard": {
+        "calls": 4,
+        "model_requests": 6,
+        "input_tokens": 2422,
+        "output_tokens": 14,
+        "complete": 2,
+        "abstained": 0,
+        "correct": 2,
+        "grounded": 2,
+        "unsupported": 0,
+        "replans": 0,
+        "median_ms": 2187.4,
+        "n": 2
+      }
+    },
+    "grounded_by_game": {
+      "6": {
+        "rule": 2,
+        "fixed": 0,
+        "frozen": 2,
+        "loop": 2
+      }
+    },
+    "paired": {
+      "both": 2
+    }
+  }
+}

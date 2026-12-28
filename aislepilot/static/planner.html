@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/field.css" />
+    <title>AislePilot · 在线规划与对照</title>
+    <style>
+      main.wrap {
+        max-width: 1220px;
+      }
+      h1 {
+        margin: 8px 0;
+      }
+      h3 {
+        margin: 4px 0;
+      }
+      header strong {
+        font-size: 20px;
+      }
+      header em {
+        color: #b83b13;
+        font-style: normal;
+      }
+      .intake {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.3fr 1.3fr 1fr;
+        gap: 14px;
+        align-items: end;
+      }
+      .intake button {
+        padding: 9px;
+      }
+      .card {
+        margin: 16px 0;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 18px;
+      }
+      .marker {
+        display: inline-block;
+        color: #126450;
+        background: #def3e9;
+        border-radius: 5px;
+        padding: 2px 7px;
+        margin: 0 3px;
+      }
+      #trail {
+        display: grid;
+        gap: 14px;
+        margin: 16px 0;
+      }
+      #trail article {
+        padding: 14px 17px;
+        background: #f0f5fa;
+        border-left: 3px solid #2e7799;
+        border-radius: 5px;
+      }
+      #trail small {
+        margin-bottom: 4px;
+      }
+      #trail b {
+        font:
+          600 17px/1.7 Consolas,
+          monospace;
+      }
+      #outcome {
+        font-size: 22px;
+        line-height: 1.65;
+        margin: 12px 0;
+      }
+      #guard {
+        padding: 15px;
+        border-radius: 8px;
+        background: #edf8f3;
+      }
+      #guard.hold {
+        background: #fff0e9;
+        color: #923712;
+      }
+      #readout,
+      #run > label {
+        margin-top: 14px;
+      }
+      #readout {
+        color: #41576e;
+        font-size: 14px;
+      }
+      #result {
+        margin-bottom: 32px;
+      }
+      #comp {
+        margin-top: 0;
+      }
+      #sourcesText {
+        overflow-wrap: anywhere;
+      }
+      #statusLine {
+        margin-top: 14px;
+      }
+      #statusLine[role="alert"] {
+        color: #963917;
+      }
+      pre {
+        overflow: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 780px) {
+        .intake {
+          grid-template-columns: 1fr 1fr;
+        }
+        .board {
+          display: block;
+        }
+        .actions {
+          gap: 9px;
+        }
+        .pad {
+          padding: 14px;
+        }
+      }
+    </style>
+    <script src="/planner.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row top">
+        <strong>AislePilot　<em>/</em>　Planner</strong><span class="local"><i></i> CPU · 本机推理</span
+        ><a href="/field">轨迹工作台 ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row heading">
+        <div>
+          <small>INVESTIGATION　/　QWEN3 4B　·　2 TOOL CALLS</small>
+          <h1>两份记录，两个取证机会</h1>
+          <p id="sourcesText">正在连接本地规划服务…</p>
+        </div>
+        <div class="row actions">
+          <button id="example1">第三场 · 边缘分歧</button
+          ><button id="example2">第三场 · 相邻时段</button>
+        </div>
+      </div>
+      <section class="card pad">
+        <form id="run">
+          <div class="intake">
+            <label>机器人 A<input id="a" value="Y3" maxlength="64" required /></label
+            ><label>机器人 B<input id="b" value="Y4" maxlength="64" required /></label>
+            <label
+              >窗口起点 · s<input id="start" type="number" step="any" value="25.5" required
+            /></label>
+            <label
+              >中心距阈值 · m<input
+                type="number"
+                min=".001"
+                max="10000"
+                id="radius"
+                step="any"
+                value=".30"
+                required
+            /></label>
+            <button class="primary" id="go" disabled>开始调查 →</button>
+          </div>
+          <label
+            ><input type="checkbox" id="compare" checked style="display: inline; width: auto" />
+            同时运行固定流程、分支规则、无工具模型和冻结计划对照</label
+          >
+          <p id="statusLine" role="status">
+            每次分析 5 秒。时差压力范围 ±50 ms，最大插值间隔 0.2 秒。每次点击都使用实际记录与当前模型。
+          </p>
+        </form>
+      </section>
+      <div hidden id="result">
+        <div class="board">
+          <section class="card pad">
+            <div class="row">
+              <h2>模型的执行轨迹</h2>
+              <small id="load"></small>
+            </div>
+            <div id="trail"></div>
+          </section>
+          <section class="card pad">
+            <div class="row">
+              <h2>证据审查</h2>
+              <button class="link" id="export">下载轨迹 JSON ↓</button>
+            </div>
+            <p id="initial"></p>
+            <h3 id="outcome"></h3>
+            <p id="guard"></p>
+            <p id="readout"></p>
+            <details>
+              <summary>模型实际收到的输入</summary>
+              <pre id="input"></pre>
+            </details>
+            <details>
+              <summary>工具的完整数值返回</summary>
+              <pre id="obs"></pre>
+            </details>
+          </section>
+        </div>
+        <section class="card pad" id="comp">
+          <h2>同一时段的决策对比</h2>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>方法</th>
+                  <th>已执行工具</th>
+                  <th>原始结论</th>
+                  <th>审查后</th>
+                  <th>模型调用</th>
+                  <th>耗时</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            冻结与反馈规划共享首次提议，分别计入该次成本。耗时不含模型与数据载入。审查只能保留原判或拒判。所有结论只适用于本次中心距筛查，无法确认机身接触。
+          </p>
+        </section>
+      </div>
+      <section id="empty" class="card pad">
+        <h2>可供模型选择的工具</h2>
+        <div class="onboard">
+          <div>
+            <h3>01　peer</h3>
+            <p>读取第二套追踪器的原始最小距离，核对是否触及阈值。</p>
+          </div>
+          <div>
+            <h3>02　clock</h3>
+            <p>在两份轨迹上分别检验结论能否承受相对时差。</p>
+          </div>
+          <div>
+            <h3>03　trim</h3>
+            <p>把时间窗口两端各缩短 50 ms，重算两份记录的距离。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+[
+  {
+    "game": 4,
+    "tasks": 6,
+    "clock_probes": 76,
+    "nominal_and_trim": 24,
+    "max_delta_m": 5.551115123125783e-17
+  },
+  {
+    "game": 5,
+    "tasks": 6,
+    "clock_probes": 60,
+    "nominal_and_trim": 24,
+    "max_delta_m": 4.440892098500626e-16
+  },
+  {
+    "game": 6,
+    "tasks": 8,
+    "clock_probes": 86,
+    "nominal_and_trim": 32,
+    "max_delta_m": 9.992007221626409e-16
+  },
+  {
+    "game": 7,
+    "tasks": 6,
+    "clock_probes": 52,
+    "nominal_and_trim": 24,
+    "max_delta_m": 6.439293542825908e-15
+  },
+  {
+    "game": 8,
+    "tasks": 6,
+    "clock_probes": 57,
+    "nominal_and_trim": 24,
+    "max_delta_m": 1.6653345369377348e-16
+  },
+  {
+    "game": 9,
+    "tasks": 6,
+    "clock_probes": 51,
+    "nominal_and_trim": 24,
+    "max_delta_m": 1.887379141862766e-15
+  }
+]

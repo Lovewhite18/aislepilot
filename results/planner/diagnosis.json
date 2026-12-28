@@ -1,0 +1,35 @@
+{
+  "scope": "post-hoc, main only, no additional calls",
+  "n": 36,
+  "frozen": {
+    "insufficient_evidence": 31,
+    "misread_complete_evidence": 1,
+    "grounded": 4,
+    "rule_readout_from_same_observations": 5,
+    "target_to_answer": {
+      "escalate -> stable": 16,
+      "edge -> stable": 1,
+      "stable -> stable": 15,
+      "persistent -> persistent": 4
+    }
+  },
+  "loop": {
+    "insufficient_evidence": 0,
+    "misread_complete_evidence": 17,
+    "grounded": 19,
+    "rule_readout_from_same_observations": 36,
+    "target_to_answer": {
+      "escalate -> stable": 15,
+      "escalate -> missing": 1,
+      "edge -> stable": 1,
+      "stable -> stable": 15,
+      "persistent -> persistent": 4
+    }
+  },
+  "initial_plans": {
+    "peer trim": 36
+  },
+  "raw_answer_changed": [
+    "G4-main-2"
+  ]
+}

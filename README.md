@@ -1,4 +1,19 @@
-# AislePilot · Robot trajectory audit agent
+# AislePilot · A robot trajectory agent under a two-tool budget
+
+**Can an LLM collect the right evidence and still make the wrong call?** On six held-out RoboCup match excerpts, local Qwen3-4B changed its plan on 31/36 alerts. Replanning raised evidence coverage from 5/36 to 36/36. Label accuracy stayed at 19/36. A two-branch rule answered all 36 under the specified rubric. We kept the rule as the operational default and exposed the model in a separate live investigation desk.
+
+[Run the local planner](docs/planner.md#run-the-live-desk) · [Study design](docs/planner-protocol.md) · [Results and failure analysis](docs/planner.md) · [38 recorded investigations](results/planner/traces.jsonl)
+
+| Six matches · 36 primary alerts | Required evidence | Correct with evidence | Median decision |
+| --- | ---: | ---: | ---: |
+| Fixed peer then clock | 31 | 31 | 1.25 ms |
+| Rule using the first result | 36 | 36 | 1.12 ms |
+| Qwen with a frozen tool plan | 5 | 4 | 1,266.85 ms |
+| Qwen with observation feedback | 36 | 19 | 2,073.89 ms |
+
+Each pair shares its initial model plan. These are policy adherence tests on real tracker data. There are no collision labels. Run `python -m bench.planner --verify` to check the decisions and scores offline, without the model or the source logs.
+
+## Field audit
 
 **Two trackers watched the same robots. One measured 30.15 cm, the other 29.69 cm. Should a 30 cm alert stand?** On a real RoboCup sequence the answer changed when we trimmed 50 ms from each end of the review window. AislePilot traces a claim to the original rows, probes clock offsets and asks for more evidence when the verdict is unstable.
 
@@ -12,7 +27,7 @@
 | 883,309 tracker rows from three RoboCup game excerpts | Prioritize windows using the primary stream alone. Request secondary evidence, check disagreement and challenge window boundaries. |
 | 5,166 comparable pair-windows at 0.30 m | One nominal disagreement and zero opposing stable verdicts. Independent NumPy checks cover both streams at five offsets. |
 
-**Stack** · Python, NumPy, Protobuf, JavaScript, Node.js, Web Workers, MCP, pytest, Playwright, GitHub Actions. Field decisions come from a deterministic controller. The optional Qwen model routes commands in the separate dispatch simulator.
+**Stack** · Python, NumPy, Protobuf, Node.js, Web Workers, llama.cpp, Qwen3, MCP, pytest, Playwright, GitHub Actions. The planner calls bounded trajectory tools and issues its own verdict. The dispatch simulator has a separate optional language router.
 
 ![Field Lab on five UTIAS robot tracks](docs/field.png)
 
@@ -170,6 +185,7 @@ python -m pip install -e ".[dev,mcp]"
 node --test tests/field.test.cjs
 python -m pytest -q
 python -m bench.verify --replay
+python -m bench.planner --verify
 python -m playwright install chromium
 python -m bench.browser
 ```
@@ -180,6 +196,7 @@ Regenerate both standalone pages with `python -m bench.demo`. Regenerate the dis
 
 | Area | Entry points |
 | --- | --- |
+| LLM investigation | [Planner and guard](aislepilot/planner.py), [CSV tools](aislepilot/static/investigate.cjs), [local desk](aislepilot/planner_lab.py), [paired benchmark](bench/planner.py), [error analysis](bench/planner_diagnosis.py) |
 | Field audit | [Trajectory engine](aislepilot/static/audit.js), [worker and UI](aislepilot/static/field.js), [CLI](aislepilot/static/field-cli.cjs) |
 | Cross-tracker review | [Protobuf reader](bench/robocup.py), [review policy](aislepilot/static/review.js), [benchmark](bench/transfer.cjs), [NumPy verifier](bench/verify_transfer.py) |
 | Counterfactual identification | [Constraint extraction](aislepilot/twins.py), [version changes](aislepilot/epochs.py) |

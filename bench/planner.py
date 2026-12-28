@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from aislepilot.planner import (
+    ANSWERS,
     SYSTEM,
     Evidence,
     add_runtime,
@@ -117,8 +118,11 @@ def verify(rows):
         q, primary = row["query"], row["primary"]
         assert reference(q["radius"], primary, row["full"]) == (row["target"], row["required"])
         assert row["runs"]["loop"]["turns"][0] == row["runs"]["frozen"]["turns"][0]
+        assert set(row["runs"]) == set(MODES)
         for mode, res in row["runs"].items():
             seen = res["observations"]
+            assert res["answer"] in ANSWERS
+            assert len(res["tool_ms"]) == len(seen)
             assert res["mode"] == mode and res["tools"] == list(seen) and len(seen) <= 2
             assert all(v == row["full"][k] for k, v in seen.items())
             supported = label(primary, seen) == res["answer"] != "abstain"
@@ -130,8 +134,11 @@ def verify(rows):
             turns = res["turns"]
             if mode in ("rule", "fixed"):
                 assert not turns
+                assert res["tools"] == (row["required"] if mode == "rule" else ["peer", "clock"])
+                assert res["answer"] == label(primary, seen)
                 continue
             if mode != "direct":
+                assert len(turns) == (3 if mode == "loop" and seen else 2)
                 assert turns[0]["output"] in options({})
                 assert turns[0]["prompt"] == compact(primary, q["radius"], {})
                 if turns[0]["output"] != "stop":
@@ -155,6 +162,24 @@ def verify(rows):
             assert turns[-1]["output"] == res["answer"]
 
 
+def verify_manifest(rows, meta):
+    assert meta["system"] == SYSTEM and meta["sha256"] == WEIGHTS
+    assert meta["temperature"] == 0 and meta["seed"] == 42
+    assert set(meta["games"]) == {str(i) for i in range(4, 10)}
+    expected = []
+    for key, sample in sorted(meta["games"].items()):
+        assert [q["radius"] for q in sample["main"]] == [0.2, 0.2, 0.3, 0.3, 0.5, 0.5]
+        assert len(sample["challenge"]) <= 2
+        used = set()
+        for group in ("main", "challenge"):
+            for i, q in enumerate(sample[group], 1):
+                pair = (q["start"], *sorted(q["ids"]))
+                assert pair not in used and q["start"] in [10.5 + 5 * j for j in range(35)]
+                used.add(pair)
+                expected.append((f"G{key}-{group}-{i}", int(key), group, q))
+    assert expected == [(r["id"], r["game"], r["group"], r["query"]) for r in rows]
+
+
 def write(path, data):
     path.write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf8", newline="\n"
@@ -171,6 +196,7 @@ def main():
     log = args.out / "traces.jsonl"
     if args.verify:
         rows = [json.loads(line) for line in log.read_text(encoding="utf8").splitlines()]
+        verify_manifest(rows, json.loads((args.out / "manifest.json").read_text(encoding="utf8")))
         verify(rows)
         assert json.loads(json.dumps(summary(rows))) == json.loads(
             (args.out / "summary.json").read_text()

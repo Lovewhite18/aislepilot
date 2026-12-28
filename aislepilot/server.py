@@ -11,6 +11,8 @@ from .tools import compare, invoke, replay
 
 ROOT = Path(__file__).parent / "static"
 ASSETS = {
+    "/planner": ("planner.html", "text/html"),
+    "/planner.js": ("planner.js", "text/javascript"),
     "/field": ("field.html", "text/html"),
     "/field.css": ("field.css", "text/css"),
     "/field.js": ("field.js", "text/javascript"),
@@ -49,7 +51,7 @@ def api(body, router=rules):
     return {"call": call, "result": invoke(call, tick=body["tick"], **params)}
 
 
-def serve(port=8765, router=rules, open_browser=False):
+def serve(port=8765, router=rules, open_browser=False, planner=None):
     lock = Lock()
 
     class Handler(BaseHTTPRequestHandler):
@@ -86,7 +88,18 @@ def serve(port=8765, router=rules, open_browser=False):
                     raise ValueError("Invalid request size")
                 body = json.loads(self.rfile.read(size))
                 with lock:
-                    result = api(body, router)
+                    if isinstance(body, dict) and body.get("action") == "investigate":
+                        if planner is None:
+                            if body.get("list") is True:
+                                return self.send(200, {"files": [], "available": False})
+                            raise ValueError("请用 Start Planner.cmd 启动本地规划器。")
+                        result = planner(body)
+                    else:
+                        result = api(body, router)
+            except (OSError, RuntimeError):
+                return self.send(
+                    503, {"error": "Local inference unavailable. Check the model and log files."}
+                )
             except (TypeError, ValueError, KeyError, RecursionError) as e:
                 return self.send(
                     400, {"error": str(e) if isinstance(e, ValueError) else "Invalid request"}
@@ -94,7 +107,7 @@ def serve(port=8765, router=rules, open_browser=False):
             self.send(200, result)
 
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as httpd:
-        url = f"http://127.0.0.1:{port}"
+        url = f"http://127.0.0.1:{port}" + ("/planner" if planner else "/")
         print(f"AislePilot at {url}", flush=True)
         if open_browser:
             import webbrowser
