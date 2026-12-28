@@ -1,4 +1,5 @@
 const test = require("node:test");
+const dual = require("../aislepilot/static/review.js");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const e = require("../aislepilot/static/audit.js");
@@ -145,5 +146,62 @@ test("committed field summary matches per-case decisions", () => {
       if (status === "outside") assert(row.gridMin > row.threshold);
     }
     assert.deepEqual(data.summary[k], { status: counts, probes });
+  }
+});
+
+function series(distance, first = 0, end = 10) {
+  const rows = [];
+  for (let k = first * 10; k <= end * 10; k++)
+    rows.push([k / 10, "A", 0, 0].join(","), [k / 10, "B", distance(k / 10), 0].join(","));
+  return csv(rows.join("\n"))[0];
+}
+test("changing secondary coordinates cannot change which window is requested", () => {
+  const a = series((t) => (t >= 5 ? 0.31 : 0.01));
+  const first = dual.compare([a, series(() => 0.25)], { fraction: 0.5 });
+  const second = dual.compare([a, series(() => 0.35)], { fraction: 0.5 });
+  assert.equal(first.eligible, 2);
+  assert.equal(first.selected.length, 1);
+  assert.equal(first.selected[0].start, 5);
+  assert.equal(first.selected[0].state, "conflict");
+  assert.equal(second.selected[0].state, "agree");
+  assert.deepEqual(first.selected[0].left, second.selected[0].left);
+});
+test("secondary coverage is checked on the primary time axis, no silent re-zeroing", () => {
+  const r = dual.compare([series(() => 0.4), series(() => 0.4, 1)], { fraction: 1 });
+  assert.equal(r.selected[0].state, "missing");
+  assert.equal(r.selected[0].disagree, null);
+  assert.equal(r.selected[1].state, "agree");
+});
+test("window boundary counterexample triggers bounded follow-up", () => {
+  const r = dual.compare([series(() => 0.31), series((t) => (t === 0 ? 0.27 : 0.32))], { fraction: 1 });
+  const x = r.selected.find((q) => q.start === 0);
+  assert(x.disagree);
+  assert.equal(x.trims[0].ms, 50);
+  assert.equal(x.trims[0].disagree, false);
+  assert.equal(r.selected.find((q) => q.start === 5).trims, undefined);
+  assert.throws(() => dual.compare([series(() => 0), series(() => 1)], { fraction: 2 }));
+});
+test("published cross-tracker audit can be recounted without raw match logs", () => {
+  const summaries = JSON.parse(fs.readFileSync("results/transfer/summary.json"));
+  const rows = fs
+    .readFileSync("results/transfer/cases.csv", "utf8")
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map((s) => s.split(","));
+  const verified = JSON.parse(fs.readFileSync("results/transfer/verification.json"));
+  assert.equal(rows.length, 5166);
+  for (const s of summaries.filter((s) => s.radius === 0.3 && !s.reverse)) {
+    const group = rows.filter((x) => Number(x[0]) === s.game);
+    assert.equal(group.length, s.eligible);
+    assert.equal(group.filter((x) => x[9] === "true").length, s.base.disagree);
+    assert.equal(group.filter((x) => x[10] === "conflict").length, s.base.conflict);
+    assert.equal(verified[s.game - 1].offset_checks, 10 * group.length);
+    assert(verified[s.game - 1].max_nominal_delta_m < 1e-8);
+    for (const b of s.budgets)
+      assert.equal(
+        group.slice(0, Math.ceil(group.length * b.fraction)).filter((x) => x[9] === "true").length,
+        b.boundary.disagree,
+      );
   }
 });

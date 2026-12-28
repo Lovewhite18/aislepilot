@@ -1,0 +1,65 @@
+[
+  {
+    "game": 1,
+    "name": "2024-07-18_07-18_GROUP_PHASE_ITAndroids-vs-Delft_Mercurians",
+    "prefix_sha256": "be1c1d889103e749f00c705b404be22fb775b0654220039c0ef9cc4b21d99f59",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 137584,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000302,
+        "residual_p95_ms": 0.558,
+        "duplicate_frames": 18100
+      },
+      "TIGERs": {
+        "rows": 96413,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -535.777154,
+        "residual_p95_ms": 12.671,
+        "duplicate_frames": 2387
+      }
+    }
+  },
+  {
+    "game": 2,
+    "name": "2024-07-18_09-04_GROUP_PHASE_A-Team-vs-Ri-one",
+    "prefix_sha256": "32f6c4fade3e3aa34277665a380b09563a9591959c02eeb12586bfd374a895b1",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 217041,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000325,
+        "residual_p95_ms": 0.634,
+        "duplicate_frames": 18100
+      },
+      "TIGERs": {
+        "rows": 121004,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -535.734563,
+        "residual_p95_ms": 11.418,
+        "duplicate_frames": 4395
+      }
+    }
+  },
+  {
+    "game": 3,
+    "name": "2024-07-18_11-01_GROUP_PHASE_RoboFEI-vs-Delft_Mercurians",
+    "prefix_sha256": "1784bd92147e5ef4ad46a9b6bd3567a1580a158b4732ccea7a0c1a537f9aa091",
+    "sources": {
+      "ER-FORCE": {
+        "rows": 199100,
+        "calibration_frames": 2000,
+        "receiver_minus_native_s": 0.000354,
+        "residual_p95_ms": 0.657,
+        "duplicate_frames": 18100
+      },
+      "TIGERs": {
+        "rows": 112167,
+        "calibration_frames": 800,
+        "receiver_minus_native_s": -535.657393,
+        "residual_p95_ms": 10.644,
+        "duplicate_frames": 4283
+      }
+    }
+  }
+]

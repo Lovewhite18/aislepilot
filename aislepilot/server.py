@@ -15,6 +15,7 @@ ASSETS = {
     "/field.css": ("field.css", "text/css"),
     "/field.js": ("field.js", "text/javascript"),
     "/audit.js": ("audit.js", "text/javascript"),
+    "/review.js": ("review.js", "text/javascript"),
     "/": ("index.html", "text/html"),
     "/twins": ("twins.html", "text/html"),
     "/twins.js": ("twins.js", "text/javascript"),

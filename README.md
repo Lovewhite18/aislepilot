@@ -1,8 +1,18 @@
-# AislePilot · Can you trust the replay?
+# AislePilot · Robot trajectory audit agent
 
-**Robot logs can support a conclusion, contradict it or leave it unresolved.** Field Lab audits a fleet's real-world position logs. The simulation lab separately studies intervention claims under hidden controller preferences.
+**Two trackers watched the same robots. One measured 30.15 cm, the other 29.69 cm. Should a 30 cm alert stand?** On a real RoboCup sequence the answer changed when we trimmed 50 ms from each end of the review window. AislePilot traces a claim to the original rows, probes clock offsets and asks for more evidence when the verdict is unstable.
 
-[Open the offline workspace](docs/twin-lab.html) · [中文操作与方法](docs/field.zh.md) · [CSV template](examples/crossing.csv) · [Results](results/field/audit.json) · [MCP tools](docs/mcp.md)
+[Download standalone HTML](https://github.com/Lovewhite18/aislepilot/raw/refs/heads/main/docs/twin-lab.html) · [中文操作与方法](docs/field.zh.md) · [Cross-tracker study](docs/transfer.md) · [CSV template](examples/crossing.csv) · [MCP tools](docs/mcp.md)
+
+**Try it in a minute.** Save the HTML and open it locally. Choose **双源复核 → 试用教学反例** for a synthetic contradiction. Move the threshold from 0.30 to 0.40 m and run again. For the real example, clone the repo and [prepare the two tracker streams](docs/transfer.md#reproduce). Custom CSV import and teaching examples work without an install.
+
+| Evidence | Engineering decision |
+| --- | --- |
+| 435,114 pose rows from five UTIAS robots | Find continuous closest approaches between samples and bound the effect of clock offsets. |
+| 883,309 tracker rows from three RoboCup game excerpts | Prioritize windows using the primary stream alone. Request secondary evidence, check disagreement and challenge window boundaries. |
+| 5,166 comparable pair-windows at 0.30 m | One nominal disagreement and zero opposing stable verdicts. Independent NumPy checks cover both streams at five offsets. |
+
+**Stack** · Python, NumPy, Protobuf, JavaScript, Node.js, Web Workers, MCP, pytest, Playwright, GitHub Actions. Field decisions come from a deterministic controller. The optional Qwen model routes commands in the separate dispatch simulator.
 
 ![Field Lab on five UTIAS robot tracks](docs/field.png)
 
@@ -164,13 +174,14 @@ python -m playwright install chromium
 python -m bench.browser
 ```
 
-Regenerate both standalone pages with `python -m bench.demo`. Regenerate the dispatch artifacts with `python -m bench.fleet`, `python -m bench.recovery` and, after model setup, `python -m bench.language .models/qwen3-0.6b`. Timings are machine-dependent. [Run the nine MCP tools](docs/mcp.md) with a local client or use the integration test.
+Regenerate both standalone pages with `python -m bench.demo`. Regenerate the dispatch artifacts with `python -m bench.fleet`, `python -m bench.recovery` and, after model setup, `python -m bench.language .models/qwen3-0.6b`. Timings are machine-dependent. [Run the ten MCP tools](docs/mcp.md) with a local client or use the integration test.
 
 ## Source map
 
 | Area | Entry points |
 | --- | --- |
 | Field audit | [Trajectory engine](aislepilot/static/audit.js), [worker and UI](aislepilot/static/field.js), [CLI](aislepilot/static/field-cli.cjs) |
+| Cross-tracker review | [Protobuf reader](bench/robocup.py), [review policy](aislepilot/static/review.js), [benchmark](bench/transfer.cjs), [NumPy verifier](bench/verify_transfer.py) |
 | Counterfactual identification | [Constraint extraction](aislepilot/twins.py), [version changes](aislepilot/epochs.py) |
 | Active tests and witnesses | [Probe selection](aislepilot/probes.py), [evidence](aislepilot/evidence.py) |
 | Shift generation & replay | [world.py](aislepilot/world.py), [simulation.py](aislepilot/simulation.py) |

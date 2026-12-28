@@ -114,12 +114,6 @@ def audit_trajectories(
     Use aligned tracks in one XY frame. Reports centre distances under constant
     clock offsets, never collision labels. For large files use the offline UI.
     """
-    if len(csv.encode("utf8")) > 65536:
-        raise ValueError("Use at most 64 KiB of CSV")
-    node = shutil.which("node")
-    if not node:
-        raise ValueError("The trajectory tool requires Node.js 20+")
-    cli = Path(__file__).parent / "static" / "field-cli.cjs"
     request = {
         "csv": csv,
         "radius": radius_m,
@@ -128,6 +122,40 @@ def audit_trajectories(
         "error": error_m,
         "budget": budget,
     }
+    return _field_call(request)
+
+
+@mcp.tool()
+def review_trackers(
+    primary_csv: str,
+    secondary_csv: str,
+    radius_m: float = 0.3,
+    review_fraction: float = 0.1,
+    start_s: float | None = None,
+) -> dict[str, Any]:
+    """Cross-check two aligned time,robot_id,x,y logs with the same clock, ID and XY frame.
+
+    Prioritize 5 s windows by primary distance to threshold. Test alternate
+    evidence under ±50 ms skew. Inspect trims on disagreement. No collision labels.
+    """
+    return _field_call(
+        {
+            "csv": primary_csv,
+            "other": secondary_csv,
+            "radius": radius_m,
+            "fraction": review_fraction,
+            "start": start_s,
+        }
+    )
+
+
+def _field_call(request):
+    if sum(len(request.get(k, "").encode("utf8")) for k in ("csv", "other")) > 65536:
+        raise ValueError("Use at most 64 KiB of CSV")
+    node = shutil.which("node")
+    if not node:
+        raise ValueError("The trajectory tools require Node.js 20+")
+    cli = Path(__file__).parent / "static" / "field-cli.cjs"
     response = subprocess.run(
         [node, str(cli), "--inline"],
         input=json.dumps(request, allow_nan=False),

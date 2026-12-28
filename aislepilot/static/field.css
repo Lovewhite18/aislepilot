@@ -1,6 +1,59 @@
 * {
   box-sizing: border-box;
 }
+#dual {
+  width: min(94vw, 940px);
+  max-width: 94vw;
+}
+#dual h2 {
+  font-size: 21px;
+}
+#dual .tableWrap {
+  max-height: 220px;
+}
+#dual .dualSamples {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+#dual .dualInputs {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+#dual .dualInputs label {
+  min-width: 100px;
+}
+#dual #sources article {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#dual #sources b {
+  font:
+    bold 24px/1.7 Consolas,
+    monospace;
+}
+#dual #sources div {
+  font-size: 12px;
+  color: var(--muted);
+}
+#dual #dualNote {
+  color: var(--ink);
+  padding: 10px;
+  background: #eef5fb;
+  border-left: 3px solid #3974af;
+}
+#dualMessage {
+  font-size: 13px;
+  color: #95411e;
+}
+#dualLimit {
+  font-size: 12px;
+}
+#dualOpen {
+  margin-bottom: 9px;
+}
 :root {
   --ink: #14273c;
   --muted: #607185;

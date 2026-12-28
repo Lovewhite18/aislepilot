@@ -1,0 +1,32 @@
+[
+  {
+    "game": 1,
+    "compared": 821,
+    "offset_checks": 8210,
+    "max_nominal_delta_m": 2.4424906541753444e-15,
+    "nominal_windows_with_positive_width": 16,
+    "nominal_width_sum_m": 0.32028538301970366,
+    "windows_with_separated_bounds": 0,
+    "guaranteed_width_sum_m": 0.0
+  },
+  {
+    "game": 2,
+    "compared": 2365,
+    "offset_checks": 23650,
+    "max_nominal_delta_m": 1.7319479184152442e-14,
+    "nominal_windows_with_positive_width": 54,
+    "nominal_width_sum_m": 0.07801716278543014,
+    "windows_with_separated_bounds": 0,
+    "guaranteed_width_sum_m": 0.0
+  },
+  {
+    "game": 3,
+    "compared": 1980,
+    "offset_checks": 19800,
+    "max_nominal_delta_m": 1.1102230246251565e-15,
+    "nominal_windows_with_positive_width": 124,
+    "nominal_width_sum_m": 0.12259562876882002,
+    "windows_with_separated_bounds": 0,
+    "guaranteed_width_sum_m": 0.0
+  }
+]

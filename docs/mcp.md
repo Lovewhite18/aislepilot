@@ -19,6 +19,12 @@ Install Node.js 20+ on the host PATH. Send `audit_trajectories` up to 64 KiB of 
 
 Expect `pairs[0].status == "flip"`. Inspect the probes' times, offsets in seconds and brackets before making a claim. Preserve `unknown` and `missing` as unresolved. The browser and CLI accept larger logs. The MCP tool limits response size to 100,000 characters. Your MCP host may forward arguments and results to its model provider. Use the offline page for sensitive logs.
 
+## Compare two aligned sources
+
+Pass `primary_csv`, `secondary_csv` (combined maximum 64 KiB), optional `radius_m` (0.30), `review_fraction` (0.10) and `start_s` (first primary sample) to `review_trackers`. Include at least five seconds of coverage for both robots, with gaps no larger than 0.2 seconds. The secondary stream cannot influence the ranking. Each selected pair-window includes the source rows bracketing the minima. A nominal disagreement triggers up to three follow-up checks inside that window. Preserve the distinction between `disagree` at zero offset and `state == "conflict"` across the allowed offsets. See [the protocol](transfer.md).
+
+## Host configuration
+
 ```json
 {
   "mcpServers": {
@@ -58,4 +64,4 @@ python -m pip install -e ".[dev,mcp]"
 python -m pytest tests/test_mcp.py -q
 ```
 
-The test opens a real subprocess, negotiates a session, lists and invokes all nine tools, checks the recovery and audit responses, and sends an invalid gate ID. It does not require an LLM or a cloud account.
+The test opens a real subprocess, negotiates a session, lists and invokes all ten tools, checks the recovery and audit responses, and sends an invalid gate ID. It does not require an LLM or a cloud account.

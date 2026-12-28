@@ -83,7 +83,7 @@ function cancel() {
   $("progress").hidden = true;
 }
 async function workerMain() {
-  self.onmessage = async ({ data: { files, opts } }) => {
+  self.onmessage = async ({ data: { files, opts, dual } }) => {
     try {
       const data = [];
       for (const file of files) {
@@ -100,7 +100,9 @@ async function workerMain() {
           sha256,
         });
       }
-      const result = fieldEngine().analyze(data, opts, (progress) => self.postMessage({ progress }));
+      const result = dual
+        ? reviewEngine(fieldEngine()).compare(data, opts)
+        : fieldEngine().analyze(data, opts, (progress) => self.postMessage({ progress }));
       self.postMessage({ result });
     } catch (e) {
       self.postMessage({ error: e.message });
@@ -717,3 +719,184 @@ $("slice").onclick = () =>
         .map((p) => [p.t, a.id, p.x, p.y, report.meta.files[p.file].name, p.line]),
     ),
   ]);
+
+// Compare independent tracker outputs without pooling their rows.
+let dualFiles, dualReport, dualWorker;
+const reviews = {
+  missing: "缺少记录",
+  conflict: "稳定但相反",
+  agree: "稳定且一致",
+  unresolved: "待补证",
+};
+function clearReview() {
+  dualWorker?.terminate();
+  dualWorker = null;
+  dualReport = null;
+  $("dualResult").hidden = true;
+  txt("dualMessage", "");
+}
+function displayReview(result) {
+  dualReport = result;
+  const rows = result.selected;
+  const n = (state) => rows.filter((q) => q.state === state).length;
+  txt(
+    "dualMessage",
+    `主记录有 ${nice(result.eligible)} 个完整配对窗口，排除 ${nice(result.excluded)} 个。已复核 ${nice(rows.length)} 个，零时差分歧 ${rows.filter((q) => q.disagree).length} 个，稳定但相反 ${n("conflict")} 个，待补证 ${n("unresolved")} 个，缺少记录 ${n("missing")} 个。`,
+  );
+  $("dualResult").hidden = false;
+  function show(q, i) {
+    txt(
+      "dualTitle",
+      `#${i + 1}　${nameOf(q)}　·　${q.start.toFixed(3)} – ${(q.start + result.options.window).toFixed(3)} s`,
+    );
+    $("sources").replaceChildren(
+      ...[q.left, q.right].map((x, j) => {
+        const card = el("article");
+        card.append(el("small", result.sources[j].files[0].name));
+        if (!x) card.append(el("p", "无完整覆盖"));
+        else {
+          card.append(
+            el("b", fmt(x.min, 6) + " m　"),
+            badge(x.status),
+            el("div", `零时差最近时刻 ${fmt(x.time, 5)} s　·　${x.probes} 次探测`),
+            el(
+              "div",
+              `原始行 ${q.ids[0]} #${x.lines[0].join("–")}　${q.ids[1]} #${x.lines[1].join("–")}`,
+            ),
+          );
+        }
+        return card;
+      }),
+    );
+    const explain = {
+      missing: "第二份记录未覆盖这对车的完整窗口。请核对 ID、时间起点或丢帧。",
+      conflict: "两套结果各自对时差稳定，却给出相反结论。应回查传感器和标定，不能指定任一套为真值。",
+      agree: "两套记录的判断在当前时差模型内一致。仍需机身轮廓和独立观测才能判断实际接触。",
+      unresolved: "至少一套记录无法排除时差影响。建议复查时间对齐和位置误差，保留判断。",
+    };
+    const trim = q.trims?.find((item) => !item.disagree);
+    let note = "";
+    if (trim) {
+      note =
+        " 追加复核发现，窗口两端各缩短 " +
+        trim.ms +
+        " ms 后，两份记录的最小距离分别为 " +
+        trim.minima.map((x) => fmt(x, 6)).join(" 和 ") +
+        " m，零时差分歧消失。请优先查看窗口边缘。";
+    } else if (q.trims?.length) {
+      note = " 追加复核了 " + q.trims.length + " 种窗口裁剪，零时差分歧依然存在。";
+    }
+    txt(
+      "dualNote",
+      (q.right ? (q.disagree ? "零时差下两套追踪器给出相反判断。" : "零时差下判断一致。") : "") +
+        explain[q.state] +
+        note,
+    );
+    [...$("dualRows").rows].forEach((tr, j) => tr.classList.toggle("chosen", i === j));
+  }
+  const top = rows.slice(0, 200);
+  $("dualRows").replaceChildren(
+    ...top.map((q, i) => {
+      const tr = el("tr"),
+        td = el("td"),
+        b = el("button", `#${i + 1} ↗`, "link");
+      b.type = "button";
+      b.onclick = () => show(q, i);
+      td.append(b);
+      tr.append(
+        td,
+        el("td", fmt(q.start)),
+        el("td", nameOf(q)),
+        el("td", fmt(q.left.min, 5)),
+        el("td", q.right ? fmt(q.right.min, 5) : "—"),
+        el("td", !q.right ? "—" : q.disagree ? "分歧" : "一致"),
+        el("td", reviews[q.state]),
+      );
+      return tr;
+    }),
+  );
+  txt(
+    "dualLimit",
+    `表中显示前 ${top.length} 项。时段列为起始秒数，每段 5 秒。复核结果仅代表本次选择的窗口。`,
+  );
+  show(rows[0], 0);
+}
+function launchReview() {
+  clearReview();
+  if (!dualFiles?.[0] || !dualFiles?.[1])
+    return txt("dualMessage", "请先选择两份 CSV，或点击上方样例。");
+  if (dualFiles.reduce((s, f) => s + (f.size ?? f.text.length), 0) > engine.maxBytes)
+    return txt("dualMessage", "两份文件合计需小于等于 64 MiB。");
+  const opts = { radius: Number($("dualRadius").value), fraction: Number($("dualBudget").value) };
+  if ($("dualStart").value) opts.start = Number($("dualStart").value);
+  txt("dualMessage", "正在校验文件，并按主记录排定复核顺序…");
+  const url = URL.createObjectURL(
+    new Blob(
+      [fieldEngine.toString(), "\n", reviewEngine.toString(), "\n(", workerMain.toString(), ")()"],
+      { type: "text/javascript" },
+    ),
+  );
+  dualWorker = new Worker(url);
+  URL.revokeObjectURL(url);
+  dualWorker.onerror = () => {
+    clearReview();
+    txt("dualMessage", "无法启动计算线程。请用新版桌面浏览器重试。");
+  };
+  dualWorker.onmessage = ({ data }) => {
+    clearReview();
+    if (data.error) return txt("dualMessage", data.error);
+    displayReview(data.result);
+  };
+  dualWorker.postMessage({ files: dualFiles, opts, dual: true });
+}
+$("dualOpen").onclick = () => $("dual").showModal();
+$("dual").onclose = () => {
+  if (dualWorker) clearReview();
+};
+$("dualExport").onclick = () =>
+  save("aislepilot-cross-check.json", JSON.stringify(dualReport, null, 2), "application/json");
+$("dualForm").onsubmit = (e) => {
+  e.preventDefault();
+  launchReview();
+};
+$("dualForm").oninput = (e) => {
+  clearReview();
+  if (e.target.type === "file") {
+    dualFiles = [$("primaryFile").files[0], $("otherFile").files[0]];
+  }
+};
+function demoReview(files, start) {
+  $("dualForm").reset();
+  $("dualStart").value = start;
+  dualFiles = files;
+  launchReview();
+}
+$("dualToy").onclick = () => {
+  const toy = (width) =>
+    [
+      "time,robot_id,x,y",
+      ...Array.from({ length: 51 }, (_, i) => `${i / 10},A,0,0\n${i / 10},B,${width},0`),
+    ].join("\n");
+  demoReview(
+    [
+      { name: "教学 A.csv", text: toy(0.28) },
+      { name: "教学 B.csv", text: toy(0.32) },
+    ],
+    0,
+  );
+};
+$("sslSample").onclick = () => {
+  const load = () => demoReview(window.sslData, 10.5);
+  if (window.sslData) return load();
+  clearReview();
+  if (!offline)
+    return txt("dualMessage", "本地服务请手动导入两份追踪 CSV。离线 HTML 可加载已准备的实测包。");
+  const script = el("script");
+  script.src = "../.local/ssl.js";
+  script.onload = load;
+  script.onerror = () => {
+    txt("dualMessage", "尚未准备比赛日志，请按数据准备说明操作。");
+    $("dual").querySelector("details").open = true;
+  };
+  document.head.append(script);
+};

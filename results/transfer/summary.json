@@ -1,0 +1,1798 @@
+[
+  {
+    "game": 1,
+    "radius": 0.3,
+    "reverse": false,
+    "eligible": 821,
+    "excluded": 187,
+    "base": {
+      "requested": 821,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 2
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "uncertainty": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "closest": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "closest": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "chronological": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 1,
+    "radius": 0.3,
+    "reverse": true,
+    "eligible": 994,
+    "excluded": 14,
+    "base": {
+      "requested": 994,
+      "missing": 173,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 2
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 10,
+          "missing": 5,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 10,
+          "missing": 6,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "closest": {
+          "requested": 10,
+          "missing": 3,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 10,
+          "missing": 1,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "uncertainty": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "closest": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "chronological": {
+          "requested": 100,
+          "missing": 40,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 1,
+    "radius": 0.2,
+    "reverse": false,
+    "eligible": 821,
+    "excluded": 187,
+    "base": {
+      "requested": 821,
+      "missing": 0,
+      "disagree": 1,
+      "conflict": 0,
+      "unresolved": 5
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0.010962241169305725,
+        "boundary": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 3
+        },
+        "uncertainty": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 3
+        },
+        "closest": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0.10109622411693057,
+        "boundary": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 4
+        },
+        "uncertainty": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 4
+        },
+        "closest": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 4
+        },
+        "chronological": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": [
+      {
+        "start": 95.5,
+        "ids": [
+          "B2",
+          "B5"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              0.19748770909110558,
+              0.2342760069408736
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 100,
+            "minima": [
+              0.19748770909110558,
+              0.2342760069408736
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 250,
+            "minima": [
+              0.19748770909110558,
+              0.2342760069408736
+            ],
+            "disagree": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 1,
+    "radius": 0.2,
+    "reverse": true,
+    "eligible": 994,
+    "excluded": 14,
+    "base": {
+      "requested": 994,
+      "missing": 173,
+      "disagree": 1,
+      "conflict": 0,
+      "unresolved": 5
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0.01006036217303823,
+        "boundary": {
+          "requested": 10,
+          "missing": 1,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "uncertainty": {
+          "requested": 10,
+          "missing": 3,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "closest": {
+          "requested": 10,
+          "missing": 3,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 10,
+          "missing": 1,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0.1006036217303823,
+        "boundary": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 5
+        },
+        "uncertainty": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 5
+        },
+        "closest": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 5
+        },
+        "chronological": {
+          "requested": 100,
+          "missing": 40,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": [
+      {
+        "start": 95.5,
+        "ids": [
+          "B2",
+          "B5"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              0.2342760069408736,
+              0.19748770909110558
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 100,
+            "minima": [
+              0.2342760069408736,
+              0.19748770909110558
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 250,
+            "minima": [
+              0.2342760069408736,
+              0.19748770909110558
+            ],
+            "disagree": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 1,
+    "radius": 0.5,
+    "reverse": false,
+    "eligible": 821,
+    "excluded": 187,
+    "base": {
+      "requested": 821,
+      "missing": 0,
+      "disagree": 2,
+      "conflict": 0,
+      "unresolved": 2
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0.02192448233861145,
+        "boundary": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "uncertainty": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "closest": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 9,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0.20219244823386115,
+        "boundary": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "closest": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "chronological": {
+          "requested": 83,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": [
+      {
+        "start": 40.5,
+        "ids": [
+          "B1",
+          "B3"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              1.2979983341364136,
+              0.3480825411848229
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 100,
+            "minima": [
+              1.2979983341364136,
+              0.3480825411848229
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 250,
+            "minima": [
+              1.29836635309762,
+              1.2985881027870116
+            ],
+            "disagree": false
+          }
+        ]
+      },
+      {
+        "start": 40.5,
+        "ids": [
+          "B1",
+          "B4"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              1.4501339384087155,
+              0.49590176012978654
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 100,
+            "minima": [
+              1.4501339384087155,
+              0.49590176012978654
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 250,
+            "minima": [
+              1.4501339384087155,
+              1.4504900325464345
+            ],
+            "disagree": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 1,
+    "radius": 0.5,
+    "reverse": true,
+    "eligible": 994,
+    "excluded": 14,
+    "base": {
+      "requested": 994,
+      "missing": 173,
+      "disagree": 2,
+      "conflict": 0,
+      "unresolved": 2
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0.02012072434607646,
+        "boundary": {
+          "requested": 10,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 10,
+          "missing": 0,
+          "disagree": 2,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "closest": {
+          "requested": 10,
+          "missing": 3,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 10,
+          "missing": 1,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0.2012072434607646,
+        "boundary": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 2,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "uncertainty": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 2,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "closest": {
+          "requested": 100,
+          "missing": 21,
+          "disagree": 2,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "chronological": {
+          "requested": 100,
+          "missing": 40,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": [
+      {
+        "start": 40.5,
+        "ids": [
+          "B1",
+          "B4"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              0.49590176012978654,
+              1.4501339384087155
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 100,
+            "minima": [
+              0.49590176012978654,
+              1.4501339384087155
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 250,
+            "minima": [
+              1.4504900325464345,
+              1.4501339384087155
+            ],
+            "disagree": false
+          }
+        ]
+      },
+      {
+        "start": 40.5,
+        "ids": [
+          "B1",
+          "B3"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              0.3480825411848229,
+              1.2979983341364136
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 100,
+            "minima": [
+              0.3480825411848229,
+              1.2979983341364136
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 250,
+            "minima": [
+              1.2985881027870116,
+              1.29836635309762
+            ],
+            "disagree": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 2,
+    "radius": 0.3,
+    "reverse": false,
+    "eligible": 2365,
+    "excluded": 11,
+    "base": {
+      "requested": 2365,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 1
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "closest": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "closest": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "chronological": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 2,
+    "radius": 0.3,
+    "reverse": true,
+    "eligible": 2365,
+    "excluded": 11,
+    "base": {
+      "requested": 2365,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 1
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "closest": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "closest": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "chronological": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 1
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 2,
+    "radius": 0.2,
+    "reverse": false,
+    "eligible": 2365,
+    "excluded": 11,
+    "base": {
+      "requested": 2365,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 6
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 3
+        },
+        "chronological": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "chronological": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 2,
+    "radius": 0.2,
+    "reverse": true,
+    "eligible": 2365,
+    "excluded": 11,
+    "base": {
+      "requested": 2365,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 6
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 3
+        },
+        "chronological": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "chronological": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 2,
+    "radius": 0.5,
+    "reverse": false,
+    "eligible": 2365,
+    "excluded": 11,
+    "base": {
+      "requested": 2365,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 6
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "chronological": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 2
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 2,
+    "radius": 0.5,
+    "reverse": true,
+    "eligible": 2365,
+    "excluded": 11,
+    "base": {
+      "requested": 2365,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 6
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 24,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "chronological": {
+          "requested": 237,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 2
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 3,
+    "radius": 0.3,
+    "reverse": false,
+    "eligible": 1980,
+    "excluded": 0,
+    "base": {
+      "requested": 1980,
+      "missing": 0,
+      "disagree": 1,
+      "conflict": 0,
+      "unresolved": 2
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0.010101010101010102,
+        "boundary": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "uncertainty": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 1
+        },
+        "closest": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0.1,
+        "boundary": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "uncertainty": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "closest": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "chronological": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": [
+      {
+        "start": 25.5,
+        "ids": [
+          "Y3",
+          "Y4"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              0.3014928722273011,
+              0.3023514900146791
+            ],
+            "disagree": false
+          },
+          {
+            "ms": 100,
+            "minima": [
+              0.3014928722273011,
+              0.3023514900146791
+            ],
+            "disagree": false
+          },
+          {
+            "ms": 250,
+            "minima": [
+              0.3014928722273011,
+              0.3023514900146791
+            ],
+            "disagree": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "radius": 0.3,
+    "reverse": true,
+    "eligible": 1980,
+    "excluded": 0,
+    "base": {
+      "requested": 1980,
+      "missing": 0,
+      "disagree": 1,
+      "conflict": 0,
+      "unresolved": 2
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0.010101010101010102,
+        "boundary": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "uncertainty": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "closest": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0.1,
+        "boundary": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "uncertainty": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "closest": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 2
+        },
+        "chronological": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": [
+      {
+        "start": 25.5,
+        "ids": [
+          "Y3",
+          "Y4"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              0.3023514900146791,
+              0.3014928722273011
+            ],
+            "disagree": false
+          },
+          {
+            "ms": 100,
+            "minima": [
+              0.3023514900146791,
+              0.3014928722273011
+            ],
+            "disagree": false
+          },
+          {
+            "ms": 250,
+            "minima": [
+              0.3023514900146791,
+              0.3014928722273011
+            ],
+            "disagree": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "radius": 0.2,
+    "reverse": false,
+    "eligible": 1980,
+    "excluded": 0,
+    "base": {
+      "requested": 1980,
+      "missing": 0,
+      "disagree": 1,
+      "conflict": 0,
+      "unresolved": 6
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0.010101010101010102,
+        "boundary": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 4
+        },
+        "uncertainty": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0.1,
+        "boundary": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "chronological": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": [
+      {
+        "start": 185.5,
+        "ids": [
+          "Y2",
+          "Y3"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              0.19968498926949127,
+              0.20188682546409456
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 100,
+            "minima": [
+              0.19968498926949127,
+              0.20188682546409456
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 250,
+            "minima": [
+              0.19968498926949127,
+              0.20188682546409456
+            ],
+            "disagree": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "radius": 0.2,
+    "reverse": true,
+    "eligible": 1980,
+    "excluded": 0,
+    "base": {
+      "requested": 1980,
+      "missing": 0,
+      "disagree": 1,
+      "conflict": 0,
+      "unresolved": 6
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0.010101010101010102,
+        "boundary": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0.1,
+        "boundary": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "uncertainty": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "closest": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 1,
+          "conflict": 0,
+          "unresolved": 6
+        },
+        "chronological": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": [
+      {
+        "start": 185.5,
+        "ids": [
+          "Y2",
+          "Y3"
+        ],
+        "trims": [
+          {
+            "ms": 50,
+            "minima": [
+              0.20188682546409456,
+              0.19968498926949127
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 100,
+            "minima": [
+              0.20188682546409456,
+              0.19968498926949127
+            ],
+            "disagree": true
+          },
+          {
+            "ms": 250,
+            "minima": [
+              0.20188682546409456,
+              0.19968498926949127
+            ],
+            "disagree": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "radius": 0.5,
+    "reverse": false,
+    "eligible": 1980,
+    "excluded": 0,
+    "base": {
+      "requested": 1980,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 0
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "uncertainty": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "closest": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "uncertainty": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "closest": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": []
+  },
+  {
+    "game": 3,
+    "radius": 0.5,
+    "reverse": true,
+    "eligible": 1980,
+    "excluded": 0,
+    "base": {
+      "requested": 1980,
+      "missing": 0,
+      "disagree": 0,
+      "conflict": 0,
+      "unresolved": 0
+    },
+    "budgets": [
+      {
+        "fraction": 0.01,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "uncertainty": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "closest": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 20,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "fraction": 0.1,
+        "randomExpected": 0,
+        "boundary": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "uncertainty": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "closest": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        },
+        "chronological": {
+          "requested": 198,
+          "missing": 0,
+          "disagree": 0,
+          "conflict": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "followups": []
+  }
+]

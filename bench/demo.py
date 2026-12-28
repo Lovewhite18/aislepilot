@@ -25,8 +25,9 @@ def build():
 def field():
     page = (ROOT / "field.html").read_text(encoding="utf8")
     css = (ROOT / "field.css").read_text(encoding="utf8")
-    scripts = [(ROOT / name).read_text(encoding="utf8") for name in ("audit.js", "field.js")]
-    for name in ("audit", "field"):
+    names = ("audit", "review", "field")
+    scripts = [(ROOT / f"{name}.js").read_text(encoding="utf8") for name in names]
+    for name in names:
         page = page.replace(f'<script defer src="/{name}.js"></script>', "")
     js = "\n".join(scripts)
     return page.replace(

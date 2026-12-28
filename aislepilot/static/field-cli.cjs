@@ -14,8 +14,12 @@ function run(args) {
   let files,
     options = {};
   if (args.length === 1 && args[0] === "--inline") {
-    const { csv, ...params } = JSON.parse(fs.readFileSync(0, "utf8"));
+    const { csv, other, ...params } = JSON.parse(fs.readFileSync(0, "utf8"));
     files = [file("input.csv", Buffer.from(csv))];
+    if (other !== undefined) {
+      files.push(file("other.csv", Buffer.from(other)));
+      return require("./review.js").compare(files, params);
+    }
     options = params;
   } else {
     const paths = [];

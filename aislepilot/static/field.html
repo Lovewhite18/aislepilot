@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AislePilot · 机器人轨迹审计</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/field.css">
-<script defer src="/audit.js"></script><script defer src="/field.js"></script>
+<script defer src="/audit.js"></script><script defer src="/review.js"></script><script defer src="/field.js"></script>
 </head><body>
 <header><div class="wrap row top"><div class="brand"><svg viewBox="0 0 36 36" width="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#fa5a2a"/><path d="M6 27 16 8h5L11 27zm10 0 7-13 7 13h-5l-2-4-2 4z" fill="white"/></svg>AislePilot</div>
 <nav><b>轨迹审计</b><a id="sim" href="/twins">仿真实验 ↗</a></nav>
@@ -16,6 +16,7 @@
 <h1>两台机器人，<br>到底靠得有多近<span>？</span></h1>
 <p>导入多车定位记录，让 Agent 找到最近时刻，再主动改变时间对齐方式。找出经得起复查的结果，以及还需要补证的片段。</p>
 <div class="row actions"><button class="primary pick">＋　导入我的轨迹</button><button class="dark sample">▶　运行 UTIAS 实测</button></div>
+<button class="link" id="dualOpen">两份记录给出不同判断？试试双源复核　↗</button>
 <div class="footnote">无需登录或模型密钥　·　文件在当前浏览器处理</div>
 </div>
 <div class="art">
@@ -110,4 +111,26 @@
 <p>最多 32 个文件、64 MiB、60 万行、24 台机器人。请先确认所有轨迹共享坐标系与时基。</p>
 <button class="primary full" id="submitFiles" disabled>按当前审计条件运行 →</button></form>
 </dialog>
+<dialog id="dual">
+<div class="row"><div><small>FIELD LAB　/　SECOND OPINION</small><h2>双源复核 · 同一时段，两套追踪器</h2></div><button class="close">关闭 ×</button></div>
+<p>先用主记录找出最接近筛查线的配对窗口，锁定复核名单，再用第二份记录检查。两份 CSV 需共用机器人 ID、坐标系和时间原点，单位为秒和米。</p>
+<div class="row dualSamples"><button class="dark" id="sslSample">▶　复现 RoboCup 第三场</button><button class="link" id="dualToy">试用教学反例 →</button></div>
+<details><summary>数据准备与实验边界</summary>
+<p>在仓库根目录运行下列命令，再从本地打开 docs/twin-lab.html。也可手动导入两份 time,robot_id,x,y 日志。两份文件总计不超过 64 MiB。比赛案例使用 2024 小型组 B 组的 RoboFEI 与 Delft Mercurians 比赛片段，两套追踪器共享观测，均无碰撞真值。</p>
+<pre>python -m pip install -e ".[transfer]"
+python -m bench.robocup --download</pre>
+<p>固定使用 ±50 ms 相对时差、0.2 秒最大插值间隔、零位置误差和每对每源 9 次探测。保留覆盖完整五秒的窗口，主记录按阈值距离排序。复核比例限制的是检查的配对窗口数，两个文件均需加载。点击行查看证据，JSON 会保留所有已复核结果。</p></details>
+<form id="dualForm">
+<div class="fields"><label>01　主记录<input type="file" id="primaryFile" accept=".csv"></label><label>02　复核记录<input type="file" id="otherFile" accept=".csv"></label></div>
+<div class="row dualInputs"><label>筛查线 · m<input id="dualRadius" type="number" value="0.30" min=".001" max="10000" step="any" required></label>
+<label>起始秒数<input id="dualStart" type="number" step="any" placeholder="首条主记录"></label>
+<label>复核比例<select id="dualBudget"><option value="0.01">1%</option><option value="0.1">10%</option><option value="1">100%</option></select></label>
+<button class="primary">执行复核 →</button></div></form>
+<p id="dualMessage" role="status"></p>
+<section id="dualResult" hidden>
+<div class="row"><h3 id="dualTitle"></h3><button class="link" id="dualExport">证据 JSON ↓</button></div>
+<div class="fields" id="sources"></div><p id="dualNote"></p>
+<div class="tableWrap"><table><thead><tr><th>优先级</th><th>时段 · s</th><th>机器人对</th><th>主记录 · m</th><th>复核 · m</th><th>零时差</th><th>综合判断</th></tr></thead><tbody id="dualRows"></tbody></table></div>
+<p id="dualLimit"></p>
+</section></dialog>
 </body></html>

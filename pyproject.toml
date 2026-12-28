@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aislepilot"
-version = "0.3.0"
+version = "0.4.0"
 description = "Clock-sensitive trajectory audits and counterfactual tests for robot fleets"
 requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
+transfer = ["protobuf>=5.29,<8", "numpy>=1.26"]
 mcp = ["mcp>=1.22,<2"]
 model = ["torch>=2.6", "transformers>=4.56,<6"]
 dev = ["pytest>=8", "ruff>=0.12", "playwright>=1.50"]
